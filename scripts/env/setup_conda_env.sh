@@ -12,64 +12,17 @@ fi
 
 env_name="$(awk '/^name:/{print $2; exit}' "${env_file}")"
 
-if conda env list | awk '{print $1}' | grep -qx "${env_name}"; then
-  conda env update -f "${env_file}" --prune
+if conda env list | awk -v name="$env_name" '$1 == name {found=1} END {exit !found}'; then
+  conda env update -n "$env_name" -f "$env_file"
 else
-  conda env create -f "${env_file}"
+  conda env create -f "$env_file"
 fi
 
-env_prefix="$(conda env list | awk -v env="${env_name}" '$1 == env {print $NF; exit}')"
+env_prefix="$(conda run -n "$env_name" python -c 'import sys; print(sys.prefix)')"
+env_bin="$env_prefix/bin"
+export PATH="$env_bin:$PATH"
 
-if [[ -z "${env_prefix}" ]]; then
-  echo "Failed to resolve conda env prefix for ${env_name}." >&2
-  exit 1
-fi
-
-tinytex_bin="${HOME}/.TinyTeX/bin/x86_64-linux"
-tlmgr="${tinytex_bin}/tlmgr"
-texcount_script="${HOME}/.TinyTeX/texmf-dist/scripts/texcount/texcount.pl"
-env_bin="${env_prefix}/bin"
-
-if [[ ! -x "${tinytex_bin}/latexmk" ]]; then
-  curl -sL https://yihui.org/tinytex/install-bin-unix.sh | sh
-fi
-
-texlive_packages=(
-  texcount
-  synctex
-  siunitx
-  pgf
-  tikz-feynman
-  mathtools
-  microtype
-  caption
-  float
-  placeins
-  enumitem
-  xcolor
-  cleveref
-  csquotes
-  threeparttable
-  multirow
-  makecell
-  grfext
-  pdflscape
-)
-
-"${tlmgr}" install "${texlive_packages[@]}"
-
-cat > "${env_bin}/texcount" <<EOF
-#!/usr/bin/env bash
-set -euo pipefail
-exec "${env_bin}/perl" "${texcount_script}" "\$@"
-EOF
-
-cat > "${env_bin}/synctex" <<EOF
-#!/usr/bin/env bash
-set -euo pipefail
-exec "${tinytex_bin}/synctex" "\$@"
-EOF
-
+"$repo_root/scripts/env/setup_tex.sh" "$env_bin"
 cat > "${env_bin}/lw-open-pdf-external" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
@@ -86,14 +39,23 @@ if [[ ! -e "${pdf_path}" ]]; then
   exit 1
 fi
 
-windows_pdf="$(wslpath -w "${pdf_path}")"
-exec powershell.exe -NoProfile -NonInteractive -Command "Start-Process -FilePath '${windows_pdf}'"
+if command -v wslview >/dev/null; then
+  exec wslview "$pdf_path"
+elif command -v wslpath >/dev/null && command -v powershell.exe >/dev/null; then
+  exec powershell.exe -NoProfile -NonInteractive -Command "Start-Process -FilePath '$(wslpath -w "$pdf_path" | sed "s/'/''/g")'"
+elif [[ "$(uname)" == Darwin ]]; then
+  exec open "$pdf_path"
+else
+  exec xdg-open "$pdf_path"
+fi
 EOF
 
-chmod +x "${env_bin}/texcount" "${env_bin}/synctex" "${env_bin}/lw-open-pdf-external"
+chmod +x "${env_bin}/lw-open-pdf-external"
 
 "${repo_root}/scripts/env/create_playground.sh"
-"${repo_root}/scripts/env/configure_vscode_settings.sh"
+if [[ ! -e "$repo_root/.vscode/settings.json" ]]; then
+  "$repo_root/scripts/env/configure_vscode_settings.sh"
+fi
 
 echo "Conda env ready at: ${env_prefix}"
 echo "Activate with: conda activate ${env_name}"

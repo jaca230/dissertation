@@ -3,7 +3,7 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-playground_dir="${repo_root}/.playground"
+playground_dir="${repo_root}/.artifacts"
 overwrite=0
 
 if [[ "${1:-}" == "--force" ]]; then

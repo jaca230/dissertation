@@ -8,9 +8,9 @@ playground:
 	./scripts/env/create_playground.sh
 
 examples: playground
-	$(MAKE) -C .playground all
+	MPLBACKEND=Agg $(MAKE) -C .artifacts all
 
 clean:
 	cd src && latexmk -C -output-directory=../build main.tex
-	if [ -d .playground ]; then $(MAKE) -C .playground clean; fi
+	if [ -d .artifacts ]; then $(MAKE) -C .artifacts clean; fi
 	rm -rf build

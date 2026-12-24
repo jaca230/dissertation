@@ -1,59 +1,60 @@
-# Dissertation Workspace
+# Dissertation workspace
 
-Git repository for housing my disseration work.
+## First build on a new computer
 
-## Setup
-
-Run the environment/bootstrap script:
+Use Bash on Linux, WSL (Ubuntu on Windows), or macOS with Git, Conda,
+`tar`, and internet access. Run from the repository root. If you have a
+private ZIP, extract it here **before setup** to restore your local files.
 
 ```bash
 ./scripts/env/setup_conda_env.sh
-```
-
-This also writes a local `.vscode/settings.json` with the correct absolute paths for the current machine.
-It provisions the conda analysis environment, installs the common TinyTeX
-packages used by the template, refreshes the editor helper commands, and
-creates a local `.playground/` for experiments and writing templates.
-
-Activate the conda environment when you want the helper tools available in a shell:
-
-```bash
 conda activate dissertation-tools
-```
-
-## Build
-
-Compile the dissertation PDF with:
-
-```bash
 make
 ```
 
-The output PDF is written to `build/main.pdf`.
+The PDF is `build/main.pdf`. For an agent or a shell without Conda activation,
+use `conda run --no-capture-output -n dissertation-tools make` after setup.
 
-Build the example style guide with:
+The script creates or updates the named environment from `environment.yml`.
+It installs Python 3.11, Jupyter, the analysis and figure tools, Make and Perl.
+It reuses TinyTeX in `~/.TinyTeX` (macOS uses `~/Library/TinyTeX`) or downloads
+it using the upstream installer. It adds missing TeX packages and puts the
+build commands in the Conda environment. Rerun setup after dependency changes.
+Package versions can change over time. This is a portable specification,
+not a byte-for-byte snapshot.
+
+For VS Code, launch `code .` from the activated shell so LaTeX Workshop
+can find the commands. Setup creates local settings only if missing.
+Run `./scripts/env/configure_vscode_settings.sh` to replace them explicitly.
+
+## Private files
+
+Git ignores `.context/` (reference material), `.artifacts/` (local experiments
+and examples), and the archives below. The dissertation builds without these
+files. On an older checkout, rename `ai_context` to `.context` and
+`.playground` to `.artifacts` before running setup.
+
+With `zip` and `unzip` installed, run `./scripts/archive_private.sh` to create
+and test a timestamped ZIP in the repository root. It includes both directories
+and is unencrypted. Transfer it privately. On the new computer, run
+`unzip /path/to/dissertation-private-YYYYMMDD-HHMMSS.zip` in the clone.
+
+For email attachment limits, split the ZIP into 15 MiB pieces and send each
+separately. Replace the example filename with the one printed by the script.
 
 ```bash
-make examples
+archive=dissertation-private-YYYYMMDD-HHMMSS.zip
+split -b 15m "$archive" "$archive.part-"
+# In the new clone with all parts present, set archive to the same name.
+cat "$archive".part-* > "$archive"
+unzip -t "$archive" && unzip "$archive"
 ```
 
-That target builds the self-contained local playground document at
-`.playground/build/examples.pdf`.
+## Working files
 
-If you want to refresh the playground scaffold from the tracked template files,
-run:
-
-```bash
-./scripts/env/create_playground.sh --force
-```
-
-## Layout
-
-- `src/` contains the LaTeX source, including `src/main.tex`.
-- `src/preamble/macros.tex` contains reusable shorthand for references, units,
-  and common scientific notation.
-- `src/bibliography/` contains the BibTeX database.
-- `resources/` holds figures, tables, and data assets.
-- `scripts/env/` contains environment setup helpers.
-- `.playground/` is a gitignored, self-contained local sandbox for examples,
-  temporary notes, and compile experiments.
+- `src/main.tex` includes chapters, the preamble and `src/bibliography/references.bib`.
+- `resources/` holds figures, tables and data. Run `jupyter lab` in the activated
+  environment to work on the figure notebooks in `notebooks/`.
+- `make examples` builds `.artifacts/build/examples.pdf`. Setup preserves
+  existing examples. Run `./scripts/env/create_playground.sh --force` only
+  to overwrite the example files with fresh templates.

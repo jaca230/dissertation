@@ -1,6 +1,10 @@
-ai_context/
+/.context/
+/.artifacts/
+/dissertation-private*.zip*
+# Keep private files ignored on older checkouts during migration.
+/ai_context/
+/.playground/
 build/
-.playground/
 .skills/
 
 # LaTeX
