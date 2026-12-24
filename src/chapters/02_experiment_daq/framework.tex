@@ -1,1 +1,208 @@
-\section{Framework}
+\section{Data Acquisition (DAQ) Design}
+
+The PIONEER data acquisition (DAQ) system is an ongoing development effort. The
+Phase-I \(R_{e/\mu}\) measurement drives the DAQ requirements because it combines
+a high stopped-pion rate with a precision goal near \(10^{-4}\)
+\cite{pioneer_proposal_2022,pioneer_rare_2022}. This section describes the
+conceptual DAQ design rather than a completed implementation. The DAQ must do
+more than write digitized waveforms to storage: it must use coordinated trigger
+information to read out detector channels in the calorimeter, active target, and
+potential tracker, while also folding timing references, trigger records, slow
+control information, and calibration or monitoring channels into synchronized
+events \cite{pioneer_proposal_2022,pioneer_rare_2022}.
+
+\subsection{Physics and Detector Requirements Driving the Design}
+
+The Phase-I \(R_{e/\mu}\) measurement sets the immediate DAQ design point. The
+experiment is designed around a continuous low-momentum pion beam with roughly
+\(\withunit{300}{\kilo\hertz}\) pion stops in the active target. At this rate,
+recording every pion stop as a full waveform event would be impractical, so the
+physics-trigger stream is reduced to the
+\(\order{\withunit{10}{\kilo\hertz}}\) scale while preserving the statistics
+needed for the Phase-I \(R_{e/\mu}\) and systematic-control measurements
+\cite{pioneer_proposal_2022,kammel_pioneer_trigger,pioneer_combined_slides_2025}.
+
+The trigger design must preserve the \(R_{e/\mu}\) measurement while
+reducing the data rate. In particular, the trigger logic must not bias the ratio of
+\(\pi\to e\nu\) to \(\pi\to\mu\to e\) events. At minimum, the experiment
+therefore needs triggered samples that can:
+\begin{itemize}[itemsep=1pt, topsep=3pt, parsep=0pt, partopsep=0pt]
+  \item provide an unbiased reference to the incident pion rate
+  \item select high-energy positrons used to count direct \(\pi\to e\nu\) decays
+  \item collect positron events used to normalize to the dominant \(\pi\to\mu\to e\) chain
+  \item isolate prompt low-energy positron candidates needed for the \(\pi\to e\nu\) tail correction
+\end{itemize}
+These requirements motivate a DAQ system that can handle multiple trigger
+types with different rates, prescales, timing windows, and detector readout
+needs. The planned trigger classes and their specific roles are discussed in
+\secref{sec:daq-trigger-timing-control}
+\cite{pioneer_proposal_2022,pioneer_rare_2022,kammel_pioneer_trigger}.
+
+Although Phase I drives the first implementation, the DAQ should not be designed
+as a single-purpose \(\withunit{300}{\kilo\hertz}\) system. The later pion-beta
+decay phases require substantially higher beam intensity, with pion stopping
+rates at the \(\gtrsim\withunit{10}{\mega\hertz}\) scale. The Phase-I DAQ does
+not need to operate immediately at the Phase-II/III rate, but the architecture
+should preserve a feasible path toward higher-rate operation through
+configurable triggering, modular detector readout, and scalable event building
+\cite{pioneer_proposal_2022,pioneer_rare_2022}.
+
+\subsection{Layered DAQ Architecture}
+
+The DAQ can be organized into four conceptual layers connected by trigger
+decisions, synchronized timing information, detector-specific event fragments,
+and assembled event records:
+\begin{itemize}[itemsep=1pt, topsep=3pt, parsep=0pt, partopsep=0pt]
+  \item hardware and trigger
+  \item frontend readout
+  \item backend event building
+  \item analysis, monitoring, and storage
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\textwidth]{../resources/figures/chapters/02_experiment_daq/pioneer_daq_layers.png}
+  \caption{Conceptual layered organization of the PIONEER DAQ. Data progresses from low level digitized detector signals to 
+  fully reconstructed events as it traverses through the DAQ layers.}
+  \label{fig:pioneer-daq-layers}
+\end{figure}
+
+The hardware and trigger layer is responsible for the digitization and processing of detector signals to form triggers. 
+Detector signals from the calorimeter, active target, and auxiliary
+detectors must be digitized with enough timing and waveform information to
+support the \(R_{e/\mu}\) analysis. Triggers are formed from detector
+information such as pion-incidence timing, calorimeter energy, and charged-track
+activity. The resulting trigger decisions are distributed with clock and
+control information so that detector subsystems and frontend machines read out
+the appropriate time windows
+\cite{pioneer_proposal_2022,pioneer_combined_slides_2025}.
+
+The frontend layer turns detector readout into structured event fragments.
+Its tasks include hardware communication, low-level detector-specific unpacking,
+data formatting, and timestamp or trigger matching. This is also where
+compression can enter the DAQ: waveform-heavy systems may require zero
+suppression, pulse finding, or more general GPU-assisted reduction before
+permanent storage. The detailed compression studies are discussed separately in
+\secref{sec:daq-compression}
+\cite{pioneer_proposal_2022,carlton_oral_qual_2023,carlton_annual_update_2024}.
+
+The backend layer is responsible for turning detector fragments into coherent
+events. MIDAS is a framework designed for this role; it provides run
+control, frontend organization, event handling, data logging, slow-control
+integration, alarms, and experiment-state management. In this layer, fragments
+from independent detector frontends are collected, checked for consistency, and
+assembled into event records that can be written to disk or passed to nearline
+services. This layer is also where storage preparation belongs; event records can be 
+written into fragment files, enabling safe and fast parallel transfer to
+permanent storage \cite{pioneer_proposal_2022,carlton_oral_qual_2023}.
+
+The analysis and monitoring layer provides feedback while data are being taken
+and produces the formats used offline. During a run, events can be sampled from
+the MIDAS event buffer without blocking data taking. ROOT is used to organize
+sampled events for online and nearline analysis. Data quality monitoring is
+therefore part of the DAQ design rather than a separate add-on: the system must
+publish enough information online to diagnose detector response, trigger
+behavior, synchronization, and storage problems during a run
+\cite{pioneer_proposal_2022,carlton_annual_update_2026}.
+
+\subsection{Trigger, Timing, and Control}
+\label{sec:daq-trigger-timing-control}
+
+Phase-I will use a set of triggers that are in order to gather complementary event samples. 
+The representative trigger classes are
+summarized in \tabref{tab:pioneer-trigger-rates}: a prescaled pion-incidence
+trigger (PI), a high-energy calorimeter trigger (CaloH), a charged-particle
+trigger based on tracker or low-energy activity (TRACK), and an early-time
+prompt trigger (PROMPT).
+
+The PI trigger is used as a reference stream. It is tied to the pion
+arrival or stopping-time reference and is heavily prescaled because the stopped
+pion rate is expected to be near
+\(\withunit{300}{\kilo\hertz}\). Its purpose is not to provide the primary
+physics statistics, but to provide a monitor of beam and detector conditions.
+Because the PI trigger is not selected by calorimeter energy, track activity,
+or prompt positron topology, it provides a reference sample against which those
+more selective triggers can be checked. For example, one can ask whether an
+event in the PI stream would also have satisfied the CaloH, TRACK, or PROMPT
+logic, giving a direct handle on trigger turn-on behavior, prescale validation,
+and relative trigger efficiencies. The same sample is useful for measuring
+accidental activity because detector hits, calorimeter pulses, and pileup
+unrelated to the physics selection can be studied in randomly sampled pion-stop
+windows rather than in events already biased toward a particular trigger
+condition
+\cite{kammel_pioneer_trigger,pioneer_proposal_2022}.
+
+The CaloH trigger selects high-energy calorimeter activity in a time window
+around the pion stop. Its threshold is chosen above the Michel endpoint so that
+accepted events are very likely to be direct \(\pi\to e\nu\) decays rather
+than ordinary \(\pi\to\mu\to e\) positrons. Since the direct electronic decay is
+rare, this trigger is expected to run without a large prescale while still
+contributing only a modest rate compared with the full stopped-pion rate \cite{pioneer_proposal_2022,kammel_pioneer_trigger}.
+
+The TRACK trigger records events with charged-particle activity in a broad time
+window around the pion stop. This stream is dominated by the much more common
+\(\pi\to\mu\to e\) chain and is therefore prescaled to keep the accepted rate
+manageable. Its role is to provide normalization statistics and cross-checks
+for efficiencies, accidental positrons, pileup, and detector matching. In
+practice, the exact formulation of this trigger will depend on if a tracker
+is used in the experiment or not. For instance, it may be possible to create
+a similar trigger using ATAR information alone.
+\cite{kammel_pioneer_trigger,pioneer_combined_slides_2025}.
+
+The PROMPT trigger targets early-time activity shortly after the pion stop. Its
+main role is to isolate prompt low-energy positron candidates that can be used
+to study the \(\pi\to e\nu\) response tail below the high-energy analysis
+threshold. This sample is important because direct pion decays whose measured
+energy falls into the Michel region must be corrected when extracting
+\(R_{e/\mu}\). The trigger is therefore designed to emphasize prompt timing and
+topology information rather than simply high calorimeter energy, allowing the
+active target and other charged-particle information to help suppress ordinary
+\(\pi\to\mu\to e\) backgrounds \cite{pioneer_proposal_2022,kammel_pioneer_trigger}.
+
+Timing distribution is a DAQ requirement because the physics separation depends
+on nanosecond-scale timing while the event builder must combine data from
+independently digitized subsystems. The planned timing and command layer uses
+a Command Module from the APOLLO Advanced Telecommunications Computing
+Architecture (ATCA) platform as the hardware-facing interface for clock,
+trigger, and control distribution; the APOLLO hardware concept is summarized in
+\secref{sec:appendix-apollo-command-modules}. A common clock and timing
+reference must be distributed to the calorimeter, active target, auxiliary
+detectors, trigger logic, and frontend computers so that waveform samples,
+trigger decisions, and event fragments can be assigned to the same pion-stop
+time window. The timing system must therefore support stable clock fanout as well as enough metadata for the backend to
+identify mismatched fragments or synchronization failures during a run
+\cite{pioneer_proposal_2022,gibbons_pcie_clock_2026,gibbons_electronics_status_2024,pioneer_combined_slides_2025}.
+
+Control follows a similar layered structure as the data path. User-level run
+configuration and commands originate from the DAQ control software on frontend
+or control computers, are passed to the APOLLO Command Module, and are then
+distributed to the relevant detector electronics and trigger subsystems. The
+command module provides the hardware-facing interface for configuration, 
+while the frontend software exposes those operations to the run
+control system (MIDAS). The complementary role of Cornell waveform
+digitizers is described in \secref{sec:appendix-cornell-waveform-digitizers}
+\cite{pioneer_proposal_2022,gibbons_electronics_status_2024,pioneer_combined_slides_2025}.
+
+\subsection{Readout Hardware Concepts}
+
+\begin{itemize}[itemsep=1pt, topsep=3pt, parsep=0pt, partopsep=0pt]
+  \item APOLLO Command Modules provide the planned hardware basis for the timing,
+  control, routing, and FPGA-processing layer of the DAQ; the hardware concept
+  is summarized in \secref{sec:appendix-apollo-command-modules}
+  \cite{hazen_apollo_atca_platform_2019,albert_apollo_atca_design_2021,akpinar_apollo_design_testing_2025}.
+  \item The readout design space includes Firefly optical links,
+  FPGA-to-FPGA links, Ethernet options, PCIe adapter cards, and
+  command/control links \cite{gibbons_pcie_clock_2026,pioneer_combined_slides_2025}.
+  \item The calorimeter readout concept uses fast waveform digitization and
+  FPGA preprocessing, including energy sums for triggering and buffered
+  waveform readout for accepted events
+  \cite{pioneer_proposal_2022,pioneer_combined_slides_2025}.
+  \item ATAR readout is tied to FAST-family front-end ASICs and external
+  digitizers such as HDSoC or SAMPIC during R\&D and demonstrator work
+  \cite{pioneer_combined_slides_2025}.
+  \item Cornell waveform digitizers provide the complementary ADC and buffering
+  layer for detector waveforms; their role is summarized in
+  \secref{sec:appendix-cornell-waveform-digitizers}
+  \cite{gibbons_electronics_status_2024}.
+  \item Important contrast to explain: test-stand DAQs can use available digitizers and simpler synchronization, while the full experiment requires a coherent multi-detector backbone.
+\end{itemize}

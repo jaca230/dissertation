@@ -325,3 +325,102 @@ response, all of which vary with positron direction. Once these corrections
 are determined, their uncertainties and correlations must be propagated into
 the final \(R_{e/\mu}\) result.
 
+\subsection{Correction Precision Requirements}
+\label{subsec:remu-correction-precision}
+
+The correction factors must be known with a precision comparable to the target
+precision of the final measurement. To see this, write the corrected estimator
+schematically as
+\begin{equation}
+  R_{e/\mu}
+  \simeq
+  \frac{N_H}{N_L}
+  F,
+  \qquad
+  F \equiv
+  \left(1+C_T\right)R^\varepsilon
+  \prod_k C_k ,
+  \label{eq:remu-correction-product}
+\end{equation}
+where the \(C_k\) represent any additional multiplicative corrections. The
+tail correction \(C_T\) is determined from a separate tail-control data set,
+not from the same events used to form the final \(N_H/N_L\) ratio, so its
+statistical uncertainty is uncorrelated with the high- and low-energy count
+fluctuations. The same treatment applies to other correction factors when they
+are determined from independent calibration, control, or simulation samples.
+
+The high- and low-energy counts may be viewed either as independent Poisson
+counts under Poisson splitting, or as correlated categories after conditioning
+on a fixed total event count. The conditioning changes the covariance between
+\(N_H\) and \(N_L\), but the leading uncertainty on the ratio is the same:
+\begin{equation}
+  \left(
+    \frac{\sigma_{N_H/N_L}}{N_H/N_L}
+  \right)^2
+  \simeq
+  \frac{1}{N_H}
+  +
+  \frac{1}{N_L}.
+  \label{eq:high-low-ratio-stat-uncertainty}
+\end{equation}
+This is the statistical contribution associated with the measured high/low
+ratio.
+
+For independent correction inputs, logarithmic error propagation gives
+\begin{equation}
+  \left(
+    \frac{\sigma_{R_{e/\mu}}}{R_{e/\mu}}
+  \right)^2
+  \simeq
+  \frac{1}{N_H}
+  +
+  \frac{1}{N_L}
+  +
+  \left(
+    \frac{\sigma_{C_T}}{1+C_T}
+  \right)^2
+  +
+  \left(
+    \frac{\sigma_{R^\varepsilon}}{R^\varepsilon}
+  \right)^2
+  +
+  \sum_k
+  \left(
+    \frac{\sigma_{C_k}}{C_k}
+  \right)^2 .
+  \label{eq:correction-factor-error-budget}
+\end{equation}
+If any correction factors are correlated, covariance terms must be added to
+\eqnref{eq:correction-factor-error-budget}. The uncorrelated expression is
+therefore the useful baseline requirement, not a substitute for the final
+systematic covariance model.
+
+The PIONEER Phase-I goal is a relative precision below \(0.01\%\),
+\begin{equation}
+  \delta_{\mathrm{goal}}
+  \simeq
+  1.0\times10^{-4}.
+\end{equation}
+This is comparable to the relative Standard Model uncertainty,
+\begin{equation}
+  \frac{0.00015}{1.23524}
+  \simeq
+  1.2\times10^{-4},
+\end{equation}
+from \(R_{e/\mu}^{\mathrm{SM}}=1.23524(15)\times10^{-4}\). Therefore, after
+the statistical contribution and other systematic terms are allocated, each
+multiplicative correction contribution must be at or below the \(10^{-4}\)
+scale. For the two correction examples above, this means
+\begin{align}
+  \frac{\sigma_{C_T}}{1+C_T}
+  &\lesssim
+  10^{-4},
+  \\
+  \frac{\sigma_{R^\varepsilon}}{R^\varepsilon}
+  &\lesssim
+  10^{-4},
+\end{align}
+up to the detailed allocation of the total uncertainty budget. If several
+corrections contribute at comparable size, each individual allocation must be
+smaller than \(10^{-4}\) so that their quadrature sum remains within the
+measurement goal.

@@ -1,4 +1,73 @@
 \section{Readout Electronics}
 
-This appendix documents digitizer settings, firmware versions, trigger paths,
-clocking assumptions, cabling maps, and readout-electronics details.
+This appendix documents readout-electronics concepts that support the DAQ
+discussion in \chapref{chap:experiment-daq}.
+
+\subsection{APOLLO Command Modules}
+\label{sec:appendix-apollo-command-modules}
+
+The DAQ architecture separates waveform digitization from timing, control, and
+data routing. In this organization, command modules from the APOLLO Advanced
+Telecommunications Computing Architecture (ATCA) platform provide a natural
+hardware abstraction for the latter role. APOLLO is a platform name, not an
+expanded technical acronym; the name is inherited from the Apollo space
+program. The APOLLO platform was developed for high-rate trigger and readout
+applications in CMS. Its design separates a generic Service Module from an
+application-specific Command Module: the Service
+Module supplies ATCA infrastructure, power, clocking, monitoring, and embedded
+control, while the Command Module carries large FPGAs and high-density optical
+links for detector-specific trigger, readout, and control tasks
+\cite{hazen_apollo_atca_platform_2019,albert_apollo_atca_design_2021,akpinar_apollo_design_testing_2025}.
+
+\begin{center}
+  \centering
+  \includegraphics[width=0.62\textwidth]{../resources/figures/appendicies/hardware/apollo_labled}
+  \captionsetup{hypcap=false}
+  \captionof{figure}{Labeled APOLLO ATCA blade showing the separation between the
+  Service Module and Command Module. The Service Module provides common ATCA
+  infrastructure, while the Command Module carries the application-specific
+  FPGA and optical-link resources used for trigger, readout, and control
+  applications \cite{albert_apollo_atca_design_2021}.}
+  \label{fig:appendix-apollo-labeled}
+\end{center}
+
+A command module can act as the hardware-facing
+interface between DAQ control software and detector electronics. Run-control
+commands, trigger masks, timing settings, status requests, and configuration
+messages can be issued from frontend computers, passed to command modules, and
+distributed to downstream digitizers or detector-specific electronics. In the
+opposite direction, the same hardware can return status information and route
+accepted data toward the frontend and backend DAQ layers.
+
+The FPGA resources and optical-link density of APOLLO-style hardware also make
+it suitable for trigger and timing applications. Trigger primitives from
+detector subsystems can be received, combined, prescaled, and distributed with
+controlled latency. Clock and timing references can be fanned out to digitizers
+so that waveform samples and trigger decisions share a common event time.
+
+\subsection{Cornell Waveform Digitizers}
+\label{sec:appendix-cornell-waveform-digitizers}
+
+The waveform digitizers under development at Cornell address the complementary
+problem: converting analog detector signals into buffered digital waveforms.
+The representative ADC-board concept uses multiple FPGA--ADC blocks, with
+\(\withunit{1}{\giga sample/\second}\), 12-bit digitization and dedicated DDR4
+memory associated with each FPGA. The intended data path is from analog
+front-end electronics to ADCs, then to FPGA logic and local memory, allowing
+triggered time windows to be buffered and read out without requiring every raw
+sample to be transferred immediately \cite{gibbons_electronics_status_2024}.
+
+\begin{center}
+  \centering
+  \includegraphics[width=0.76\textwidth]{../resources/figures/appendicies/hardware/wfd_cornell_schematic}
+  \captionsetup{hypcap=false}
+  \captionof{figure}{Representative Cornell waveform-digitizer schematic. The board
+  concept places ADCs, FPGA logic, and local memory close to the detector
+  waveform stream so that accepted time windows can be buffered before DAQ
+  readout \cite{gibbons_electronics_status_2024}.}
+  \label{fig:appendix-cornell-wfd-schematic}
+\end{center}
+
+In the full DAQ concept, these digitizers receive timing, trigger, and control
+information from the command-module layer and return detector-specific event
+fragments to the frontend layer.

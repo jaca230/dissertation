@@ -1,1 +1,115 @@
-\section{Compression}
+\section{Data Compression}
+\label{sec:daq-compression}
+
+Compression is motivated by the difference between the detector waveform rate
+and the rate that can realistically be stored for offline analysis. Proposal-level
+estimates quote a raw DAQ data rate around \(3.5~\mathrm{GB/s}\), dominated by
+waveform-heavy detector systems, especially the calorimeter. The target stored
+rate is much lower, at roughly the few-hundred-\(\mathrm{MB/s}\) scale, so the
+DAQ design must include online or nearline data reduction rather than treating
+storage as a passive endpoint \cite{pioneer_proposal_2022,carlton_annual_update_2024}.
+
+The compression problem is not only a disk-space problem. Raw throughput,
+compression throughput, event-building throughput, and long-term archive rate
+can each become separate bottlenecks. The storage pressure also depends on the
+detector configuration: a larger waveform channel count, longer readout windows,
+or a calorimeter option with more readout channels increases the importance of
+early data reduction. The goal of the compression studies is therefore to test
+whether waveform information can be reduced enough for practical storage while
+preserving the timing, energy, and pulse-shape information needed by the
+\(R_{e/\mu}\) analysis \cite{pioneer_proposal_2022}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l c c c|c c c|c c c|c c@{}}
+\toprule
+\multicolumn{1}{c}{triggers} &
+\multicolumn{1}{c}{prescale} &
+\multicolumn{1}{c}{range} &
+\multicolumn{1}{c|}{rate} &
+\multicolumn{3}{c|}{CALO} &
+\multicolumn{3}{c|}{ATAR digitizer} &
+\multicolumn{2}{c}{ATAR high thres}
+\\
+\multicolumn{1}{c}{} &
+\multicolumn{1}{c}{} &
+\multicolumn{1}{c}{TR(ns)} &
+\multicolumn{1}{c|}{(kHz)} &
+\multicolumn{1}{c}{$\Delta T$(ns)} &
+\multicolumn{1}{c}{chan} &
+\multicolumn{1}{c|}{MB/s} &
+\multicolumn{1}{c}{$\Delta T$(ns)} &
+\multicolumn{1}{c}{chan} &
+\multicolumn{1}{c|}{MB/s} &
+\multicolumn{1}{c}{chan} &
+\multicolumn{1}{c}{MB/s}
+\\
+\midrule
+
+PI
+& 1000
+& $-300,700$
+& 0.3
+& 200
+& 19
+& 2.3
+& 30
+& 66
+& 2.4
+& 20
+& 0.012
+\\
+
+CaloH
+& 1
+& $-300,700$
+& 0.1
+& 200
+& 19
+& 0.8
+& 30
+& 66
+& 0.8
+& 20
+& 0.004
+\\
+
+TRACK
+& 50
+& $-300,700$
+& 3.4
+& 200
+& 19
+& 26
+& 30
+& 66
+& 27
+& 20
+& 0.014
+\\
+
+PROMPT
+& 1
+& $2,32$
+& 5
+& 200
+& 19
+& 38
+& 30
+& 66
+& 40
+& 20
+& 0.2
+\\
+
+\bottomrule
+\end{tabular}
+\caption{Estimated trigger rates and detector readout bandwidths assuming
+zero-suppressed CALO readout with up to 19 crystals per event, zero-suppressed
+ATAR digitizer readout, and the ATAR high-threshold stream.}
+
+\label{tab:lyso_rates}
+\end{table}
