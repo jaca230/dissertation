@@ -8,10 +8,10 @@ simulated events have been transported through detector-response models or real
 events have been converted into the same detector-level data products. For
 Phase I, the primary production mode is stopped \(\pi^+\) decay, but the
 Geant4 stage can also be configured for targeted studies of detector geometry,
-beam conditions, material effects, and specific event topologies. The practical
+beam conditions, material effects, and specific event topologies
+\cite[Sec.~IV]{pioneer_proposal_2022}. The practical
 requirement is that the analysis strategy should work on detector-level
-observables, with modeled detector response, before it is applied to data
-\cite{schwendimann_framework_status_2025,carlton_annual_update_2026}.
+observables, with modeled detector response, before it is applied to data.
 
 \subsection{End-to-End Software Chain}
 \label{subsec:simulation-software-chain}
@@ -52,15 +52,11 @@ represented within the simulation framework.
   \label{fig:simulation-geometry-renders}
 \end{figure}
 
-The detector-response and reconstruction stages are implemented in the Gaudi
-framework, which provides a configurable event-processing pipeline used widely
-in high-energy physics \cite{gaudi_2001}. Detector response converts simulated
-energy deposits and truth information into ROOT-based detector data structures.
-Reconstruction then consumes these detector-level objects and produces
-analysis quantities such as positron energy, time, and angle; pion-stop
-observables; ATAR event classifications; calorimeter clusters; and
-event-summary objects
-\cite{reconstruction_overview_2025,schwendimann_framework_status_2025}.
+The PIONEER collaboration uses Gaudi \cite{gaudi_2001} for detector
+response and reconstruction. The response stage converts simulated energy
+deposits into detector-level objects stored in ROOT format. Reconstruction
+uses these objects to identify the pion stop, classify the decay topology
+and estimate the positron energy, time and direction.
 
 This staged structure encourages modular detector R\&D and isolated studies.
 Geometry, response, or reconstruction stages can be replaced, removed, or
@@ -80,31 +76,41 @@ example, calorimeter response studies can include energy and timing
 resolution, shower leakage, low-energy response tails, and nearby-pulse
 separation. ATAR response studies can convert simulated energy deposits into
 strip-level hit information with modeled position, time, and energy
-resolution. As test-beam data become available, detector-response models can
-be tied to measured performance rather than only to idealized assumptions
-\cite{reconstruction_overview_2025,lyso_calo_intro_2025}.
+resolution. For the calorimeter, measured energy and timing resolutions
+from the rectilinear and tapered LYSO arrays provide benchmarks for the
+response model \cite{beesley_lyso_threshold_2024,tapered_lyso_pioneer_2026}.
 
-Reconstruction is developed in parallel with the detector-response model. For
-the ATAR, the observable-based chain can be described schematically as
-tracklet finding, tracklet fitting, pattern finding, and event classification.
-Tracklet finding groups nearby hits in space and time; fitting estimates local
-trajectories and endpoints; pattern finding associates reconstructed objects
-with a physics hypothesis such as a direct \(\pi\to e\nu\) decay or a
-sequential \(\pi\to\mu\to e\) chain. Calorimeter reconstruction provides
-positron energy, time, and position information, while tracker information may
-provide an additional direction or matching constraint if it is included in the
-final detector design \cite{reconstruction_overview_2025}.
+The ATAR plane number locates a hit along the beam axis. Strips parallel
+to \(y\) measure \(x\), and strips parallel to \(x\) measure \(y\).
+The strip width sets the spatial extent of each cell shown in
+\figref{fig:atar-reconstruction-chain}. Pulse times and amplitudes provide
+timing and energy information. In the example, strip \(X_{17}\) records
+two well-separated pulses, one from the stopping muon and one from the
+outgoing positron.
+
+Hits close in space and time form candidate tracklets. Fits to the two
+projections give local directions and endpoints. The pattern finder
+tests which tracklets can belong to the same decay chain. In this
+example, the incoming pion stops in plane 11. A short muon track
+connects the pion stop to the origin of the later positron track in
+plane 17. The separate track at smaller \(x\) does not share either
+vertex.
+
+Calorimeter reconstruction provides the positron energy, time and shower
+position. A tracker could help match the positron to its shower \cite[Sec.~3]{pioneer_strategy_2025}.
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{../resources/figures/chapters/01_introduction/atar_reco_algo-1}
+  \includegraphics[width=\textwidth]{../resources/figures/generated/atar/reconstruction.pdf}
   \caption{
-  Conceptual ATAR reconstruction workflow. Waveform pulses are converted into
-  time- and energy-calibrated hits, grouped into candidate particle segments,
-  fit to extract track-level features, and finally associated into event-level
-  topology hypotheses. The resulting patterns can be used to identify pion
-  stops, muon tracks, positrons, and background topologies relevant to the
-  \(R_{e/\mu}\) measurement.
+  Schematic ATAR reconstruction. (a) Selected strip waveforms in time
+  windows around the pion arrival, pion decay and muon decay. The letters
+  \(X\) and \(Y\) label the measured coordinate and subscripts identify
+  planes. (b) Hit positions in alternating \(x\) and \(y\)
+  planes, including activity on strips omitted from (a).
+  (c) Tracklet fits in the \(x\) projection. (d) One candidate topology
+  with a sequential decay, a secondary electron and an unrelated track.
+  The waveforms and positions are illustrative.
   }
   \label{fig:atar-reconstruction-chain}
 \end{figure}
@@ -116,34 +122,23 @@ targets, and to locate the origin of failures. Observable-based reconstruction
 uses only detector quantities that would be available in data. The goal is not
 to make the analysis depend on truth, but to use truth during development to
 understand biases, inefficiencies, and topology-dependent failures before
-transitioning to data-like reconstruction
-\cite{schwendimann_framework_status_2025,carlton_annual_update_2026}.
+transitioning to data-like reconstruction.
 
 \subsection{Machine-Learning Interface}
 \label{subsec:simulation-ml-interface}
 
-Machine-learning reconstruction uses the same simulation chain but adds an
-interface between detector response and model training. A Gaudi algorithm
-writes ML-ready parquet datasets containing detector-response objects together
-with optional truth targets. This allows the simulation to provide both the
-inputs that a model would see in data and the labels needed for supervised
-training. The separate \texttt{pioneerML} framework then handles
-model-specific data loading, preprocessing, training, evaluation, and
-inference through a plugin-based workflow.
+For the machine-learning studies in this dissertation, a Gaudi algorithm
+writes detector-response quantities to Parquet files. The files can also
+include Monte Carlo truth labels for supervised training. Keeping the labels
+separate from the input features allows the model to use quantities that
+can also be reconstructed from experimental data.
 
-The ATAR is a natural target for graph-based learning because each event is a
-set of sparse strip hits with geometry, timing, and energy information. The
-\texttt{pioneerML} framework is intended to support multiple appended
-reconstruction models rather than a single fixed architecture. As one example,
-the plugin housing the PURITY model can form graph representations from event
-data, supply nodes carrying hit features such as position, view, time, and
-deposited energy, and optionally include calorimeter information. Similar
-plugins can target tasks such as classification, pattern finding, endpoint
-regression, pion-stop regression, or positron-angle estimation. In this sense,
-the ML framework does not replace the simulation; it appends to it, using
-simulated truth to bootstrap reconstruction methods that can later be compared
-with, or combined with, rule-based algorithms
-\cite{carlton_annual_update_2026,reconstruction_overview_2025}.
+The \texttt{pioneerML} framework uses plugins to define how each model loads
+and processes these data. For example, the PURITY plugin represents an
+event as a graph. Each ATAR hit contributes a node with position, strip
+view, time and deposited energy. The plugin can also include calorimeter
+information. Other plugins can use the same simulated events to train and
+evaluate different reconstruction models.
 
 \subsection{Simulation Challenges}
 \label{subsec:simulation-challenges}

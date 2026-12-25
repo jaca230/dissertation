@@ -7,7 +7,7 @@ estimates quote a raw DAQ data rate around \(3.5~\mathrm{GB/s}\), dominated by
 waveform-heavy detector systems, especially the calorimeter. The target stored
 rate is much lower, at roughly the few-hundred-\(\mathrm{MB/s}\) scale, so the
 DAQ design must include online or nearline data reduction rather than treating
-storage as a passive endpoint \cite{pioneer_proposal_2022,carlton_annual_update_2024}.
+storage as a passive endpoint \cite[Sec.~III G]{pioneer_proposal_2022}.
 
 The compression problem is not only a disk-space problem. Raw throughput,
 compression throughput, event-building throughput, and long-term archive rate
@@ -109,7 +109,9 @@ PROMPT
 \end{tabular}
 \caption{Estimated trigger rates and detector readout bandwidths assuming
 zero-suppressed CALO readout with up to 19 crystals per event, zero-suppressed
-ATAR digitizer readout, and the ATAR high-threshold stream.}
+ATAR digitizer readout, and the ATAR high-threshold stream. The trigger
+rates and ATAR estimates follow the proposal \cite[Table~III]{pioneer_proposal_2022}.
+The CALO estimate here uses 19 channels in place of the proposal's 1000.}
 
 \label{tab:lyso_rates}
 \end{table}

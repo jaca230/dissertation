@@ -14,3 +14,34 @@ clean:
 	cd src && latexmk -C -output-directory=../build main.tex
 	if [ -d .artifacts ]; then $(MAKE) -C .artifacts clean; fi
 	rm -rf build
+
+.PHONY: vscode
+vscode:
+	python scripts/env/install_vscode_extensions.py
+
+.PHONY: index
+index:
+	python scripts/archive/context_index.py build
+
+.PHONY: sync
+sync:
+	python scripts/archive/sync_all.py
+
+.PHONY: semantic
+semantic:
+	python scripts/archive/context_index.py setup-model
+	python scripts/archive/context_index.py build
+
+.PHONY: github
+github:
+	python scripts/archive/sync_github.py
+	python scripts/archive/context_index.py build
+
+.PHONY: figures
+figures:
+	python scripts/figures/atar.py
+	python scripts/figures/history.py
+	python scripts/figures/measurement_strategy.py
+	python scripts/figures/pioneer_goal.py
+	python scripts/figures/daq_architecture.py
+	python scripts/figures/daq_triggers.py

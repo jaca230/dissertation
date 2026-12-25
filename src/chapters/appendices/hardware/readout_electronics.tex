@@ -50,12 +50,12 @@ so that waveform samples and trigger decisions share a common event time.
 
 The waveform digitizers under development at Cornell address the complementary
 problem: converting analog detector signals into buffered digital waveforms.
-The representative ADC-board concept uses multiple FPGA--ADC blocks, with
-\(\withunit{1}{\giga sample/\second}\), 12-bit digitization and dedicated DDR4
+The proposed calorimeter readout uses multiple FPGA--ADC blocks with
+\(\withunit{1}{\giga sample/\second}\), 12-bit digitization and local
 memory associated with each FPGA. The intended data path is from analog
 front-end electronics to ADCs, then to FPGA logic and local memory, allowing
 triggered time windows to be buffered and read out without requiring every raw
-sample to be transferred immediately \cite{gibbons_electronics_status_2024}.
+sample to be transferred immediately \cite[Fig.~17]{pioneer_proposal_2022}.
 
 \begin{center}
   \centering
@@ -64,7 +64,8 @@ sample to be transferred immediately \cite{gibbons_electronics_status_2024}.
   \captionof{figure}{Representative Cornell waveform-digitizer schematic. The board
   concept places ADCs, FPGA logic, and local memory close to the detector
   waveform stream so that accepted time windows can be buffered before DAQ
-  readout \cite{gibbons_electronics_status_2024}.}
+  readout. Board rendering from L.~Gibbons, \emph{PIONEER ADC Status},
+  March 2024, slide~1.}
   \label{fig:appendix-cornell-wfd-schematic}
 \end{center}
 

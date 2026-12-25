@@ -9,15 +9,14 @@ dependencies:
   - cairosvg
   - curl
   - make
-  - notebook
   - xz
   - chktex
   - ipython
-  - ipykernel
-  - jupyterlab
-  - jupytext
   - matplotlib
   - numpy
+  - onnxruntime
+  - tokenizers=0.22.2
+  - tesseract
   - openpyxl
   - pandas
   - pillow
@@ -25,6 +24,8 @@ dependencies:
   - poppler
   - pyarrow
   - pypdf
+  - python-dotenv
+  - requests
   - pyyaml
   - pytest
   - ruff

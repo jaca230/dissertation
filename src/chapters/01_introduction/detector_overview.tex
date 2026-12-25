@@ -1,7 +1,7 @@
 \section{Detector Overview}
 \label{sec:detector-overview}
 
-The PIONEER detector is organized around the stopped-pion target. The active
+The PIONEER detector shown in \figref{fig:pioneer-detector-render} is organized around the stopped-pion target. The active
 target sits at the beam focus and records the pion stop, possible intermediate
 muon track, and outgoing charged particle topology. A low-mass tracking layer
 outside the target may provide additional positron direction and matching
@@ -15,7 +15,7 @@ discussed in \secref{sec:measurement-strategy}.
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.50\textwidth]{../resources/figures/chapters/01_introduction/3d_detector_render}
-  \caption{Conceptual rendering of the PIONEER detector layout. The ATAR and tracker are surrounded by a segemented LYSO calorimeter calorimeter.}
+  \caption{Conceptual rendering of the PIONEER detector layout. The segmented LYSO calorimeter surrounds the ATAR and the proposed tracker.}
   \label{fig:pioneer-detector-render}
 \end{figure}
 
@@ -32,16 +32,13 @@ angular coverage to minimize shower leakage. Segmentation and timing are also
 needed to control pileup at the high stopped-pion rate. This is motivated in
 part by the PIENU measurement, for which the low-energy response tail was a
 dominant systematic limitation in the extraction of \(R_{e/\mu}\)
-\cite{AguilarArevalo:2015cdf,pioneer_proposal_2022}. Current calorimeter
-performance targets are set by simulations and include roughly
-\(19X_{0}\) depth, fiducial polar coverage near
-\(\withunit{120}{\degree}\), effective energy resolution near
-\(\withunit{1.85}{\percent}\) at \(\withunit{70}{\mega\electronvolt}\) and
-\(\withunit{2.2}{\percent}\) at \(\withunit{56}{\mega\electronvolt}\), timing
-near \(\withunit{200}{\pico\second}\) at
-\(\withunit{56}{\mega\electronvolt}\), and pulse-pair separation at the
-\(\order{\withunit{10}{\nano\second}}\) scale
-\cite{pioneer_proposal_2022,lyso_calo_intro_2025,tapered_lyso_pioneer_2026}.
+\cite{AguilarArevalo:2015cdf,pioneer_proposal_2022}. Simulations for the 2025 detector study indicated that a depth of
+\(19X_0\) limits leakage through the rear of the calorimeter
+\cite[Sec.~4]{pioneer_strategy_2025}. The tapered-crystal study specifies
+an energy resolution better than \(\withunit{2.5}{\percent}\) at
+\(\withunit{50}{\mega\electronvolt}\) for channel separation and a timing
+resolution better than \(\withunit{200}{\pico\second}\) to mitigate pileup
+\cite[Sec.~1]{tapered_lyso_pioneer_2026}.
 
 This dissertation focuses on the lutetium-yttrium oxyorthosilicate (LYSO)
 calorimeter program. LYSO is attractive because it is dense, fast, bright,
@@ -60,12 +57,12 @@ these properties allow a compact crystal calorimeter with fast response and
 substantial intrinsic light output at the positron energies relevant for
 PIONEER.
 
-The current LYSO concept uses a quasi-spherical pointing geometry based on a
-\((6,0)\) Goldberg polyhedron. In the full sphere this geometry contains 362
-crystals; with the beam entrance region removed, the Phase-I calorimeter
-contains 311 crystals. The crystal inventory consists of eight shapes: one
-class of tapered pentagon and seven classes of tapered hexagon
-\cite{tapered_lyso_pioneer_2026}. The pointing geometry is important because
+The initial LYSO design used for the tapered-crystal study was based on
+a \((6,0)\) Goldberg polyhedron. With the upstream opening, this design
+contained 311 crystals in eight shapes, one pentagonal and seven hexagonal.
+Beesley \etal also describe a transition to a modified \((5,1)\) geometry
+to make the crystal sizes more uniform and allow a common photomultiplier
+tube design \cite[Sec.~2]{tapered_lyso_pioneer_2026}. The pointing geometry is important because
 it reduces inactive material at the front face and provides nearly complete
 coverage around the target. The same geometry also defines several design
 requirements: large tapered crystals must preserve longitudinal response
@@ -85,7 +82,7 @@ crystals small.
     \includegraphics[width=\textwidth]{../resources/figures/chapters/01_introduction/LYSO_pent_segment}
     \caption{Goldberg polyhedron segment containing a pentagonal crystal}
   \end{subfigure}
-  \caption{Pointing LYSO calorimeter geometry. The tapered pentagonal and
+  \caption{Initial \((6,0)\) pointing LYSO calorimeter geometry. The tapered pentagonal and
   hexagonal crystals provide a nearly gapless calorimeter surface while
   preserving fine segmentation for pileup rejection.}
   \label{fig:lyso-goldberg-geometry}
@@ -98,31 +95,21 @@ position sensitivity in the energy range relevant for \(R_{e/\mu}\), while
 also testing the segmentation and pointing geometry needed for pileup
 rejection \cite{beesley_lyso_threshold_2024,tapered_lyso_pioneer_2026}. The
 rectilinear and tapered LYSO measurements are discussed in
-\chapref{chap:rect-lyso} and \chapref{chap:tapered-lyso}. A liquid-xenon
-calorimeter remains an official backup concept and is summarized separately
+\chapref{chap:lyso-tests}. A liquid-xenon
+calorimeter is also under consideration as a backup \cite{rohe_atar_2026}
+and is summarized separately
 in \appref{sec:appendix-lxe-calorimeter}.
 
 \subsection{Tracker}
 \label{subsec:detector-overview-tracker}
 
-The tracker is an active R\&D option for a low-mass charged-particle detector
-between the ATAR and the calorimeter. Its possible roles are to associate an
-ATAR topology with a calorimeter shower, provide an independent estimate of
-the positron direction, and supply trigger information with weaker dependence
-on calorimeter energy response than a purely calorimetric trigger. A key
-motivation is the region near transverse positron emission, where the ATAR
-geometry can make track reconstruction more ambiguous. A tracker could
-provide a complementary angular constraint there, but the final detector
-technology, geometry, and analysis role remain under study
-\cite{tracker_toward_pioneer_2025,pioneer_tracker_geometries}.
-
-Several technologies and geometries are being considered, including
-micro-pattern gaseous detector concepts and compact shapes compatible with the
-calorimeter and beam entrance. The detailed hardware requirements are still
-evolving, so the tracker is best viewed as an optional subsystem whose value
-depends on whether it adds information that cannot be recovered from the ATAR
-and calorimeter alone. A more detailed snapshot of the tracker R\&D status is
-given in \appref{sec:appendix-tracker-rd}.
+A low-mass tracker between the ATAR and the calorimeter could provide
+an independent estimate of the outgoing positron direction. Extrapolating
+the track to the calorimeter would help associate a shower with the correct
+pion stop in events with pileup \cite[Sec.~3]{pioneer_strategy_2025}.
+The proposed tracker could also supply a charged-particle trigger
+independent of the measured shower energy \cite[Sec.~III F]{pioneer_proposal_2022}.
+The detector options are discussed in \appref{sec:appendix-tracker-rd}.
 
 \begin{figure}[!htbp]
   \centering
@@ -135,18 +122,12 @@ given in \appref{sec:appendix-tracker-rd}.
 
 The main design question is whether the information gained from a separate
 tracker is sufficiently complementary to what can be extracted from the ATAR.
-Simulation studies have tested whether tracker hits, possibly combined with
-the last ATAR layers, improve trigger efficiency or reduce energy-dependent
-trigger bias. In the simplified studies available so far, a low-threshold
-calorimeter trigger dominates the combined efficiency
-\cite{rohe_track_trigger_2026,schwendimann_spa_tracker_2026}. A tracker may
-still be justified if it provides a more robust polar-angle estimate, better
-matching to the calorimeter, or cleaner trigger primitives than the ATAR can
-provide on its own. Conversely, improved ATAR reconstruction, including
-machine-learning approaches that bootstrap information from simulated or
-external tracking, may recover much of the same directional information
-without requiring a separate tracker. The tracker decision is therefore tied
-to ongoing reconstruction, trigger, and detector-optimization studies.
+For example, a comparison of trigger efficiencies as a function of
+positron energy and polar angle could establish whether tracker hits
+improve the selection in regions where the ATAR alone provides limited
+directional information. Such a comparison should also account for the
+additional material traversed by the positron before it reaches the
+calorimeter.
 
 \subsection{Active Target}
 \label{subsec:detector-overview-atar}
@@ -187,7 +168,7 @@ positrons
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.52\textwidth]{../resources/figures/chapters/01_introduction/atar_design}
-  \caption{Figure 1.10: Schematic ATAR stack concept. 
+  \caption{Schematic ATAR stack concept.
   Alternating strip orientations provide three-dimensional position reconstruction, precise timing, 
   and energy-deposition measurements while keeping inactive material low.}
   \label{fig:atar-design-overview}
@@ -197,13 +178,14 @@ The performance requirements follow from the physical separation of the pion
 and muon decay signatures. A \(\withunit{4.1}{\mega\electronvolt}\) muon from
 \(\pi\to\mu\nu\) travels only about \(\withunit{750}{\micro\meter}\) before
 stopping, so position resolution at the \(\order{\withunit{100}{\micro\meter}}\)
-scale is needed to separate the pion and muon stops. Current ATAR key
-performance parameters target single-hit spatial resolution of order
-\(\withunit{60}{\micro\meter}\), timing below
-\(\withunit{200}{\pico\second}\) per hit, positron energy-deposit resolution
-below about \(\withunit{20}{\percent}\), and separation of pulses spaced by
-roughly \(\withunit{1.5}{\nano\second}\)
-\cite{atar_kpp_2025,mazza_lgad_active_target_2022,mazza_high_granularity_atar_2023}.
+scale is needed to separate the pion and muon stops. The ATAR design described by Rohe targets spatial precision of
+about \(\withunit{60}{\micro\meter}\) and timing precision of
+\(\withunit{200}{\pico\second}\) \cite{rohe_atar_2026}.
+The original proposal called for a pulse-pair resolution of about
+\(\withunit{1.5}{\nano\second}\) \cite{pioneer_proposal_2022}.
+The later sensor and readout study describes the separation of two
+pulses in the same channel down to \(\withunit{2}{\nano\second}\)
+\cite[Sec.~3.2]{rohe_atar_2026}.
 The energy-deposit dynamic range is unusually large, spanning positron
 signals of order a few tens of \(\keV\) to multi-\(\MeV\) Bragg peaks from
 stopping pions and muons.
@@ -211,10 +193,10 @@ stopping pions and muons.
 These requirements drive the ATAR sensor program. The detector must resolve
 close-by hits in a high dynamic range environment while keeping inactive
 material low enough that it does not degrade the calorimeter measurement.
-Material-control targets include only tens of microns of dead material between
-active planes and a small amount of silicon and flex material around the ATAR,
-because inactive material directly affects the outgoing positron before it
-reaches the calorimeter \cite{atar_kpp_2025}. If achieved, the ATAR provides
+The design minimizes the material between sensor planes and routes signals
+to the readout boards on low-mass flexible circuits to limit the material
+traversed by the outgoing positron \cite[Sec.~3]{pioneer_strategy_2025}.
+If achieved, the ATAR provides
 event-by-event rejection of
 \(\pi\to\mu\to e\) backgrounds, identification of pion and muon decays in
 flight, pileup rejection, and an in situ handle on the low-energy positron

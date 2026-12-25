@@ -43,54 +43,42 @@ the intended readout geometry \cite{Kita2022ACLGAD,Giacomini2023LGADReview}.
 \subsection{Tracker R\&D Concepts}
 \label{sec:appendix-tracker-rd}
 
-The tracker design is still an R\&D topic, and the details are expected to
-evolve with simulations, trigger studies, and prototype measurements. The
-original detector concept used a cylindrical tracker based on micro-resistive
-WELL (\(\mu\)-RWELL) technology. A \(\mu\)-RWELL detector is a
-micro-pattern gaseous detector (MPGD) in which gas amplification occurs in a
-patterned amplification stage coupled through a resistive layer to the
-readout. Later geometry studies considered alternatives, including compact
-``bullet''-like or hemispherical tracker volumes surrounding the ATAR while
-respecting the calorimeter and beamline constraints
-\cite{pioneer_tracker_geometries,tracker_toward_pioneer_2025}.
+The tracker must locate the positron impact point on the calorimeter
+while adding little material in the positron path. The 2025 PIONEER
+design study specifies a hit efficiency above \(\withunit{99}{\percent}\)
+and nanosecond-scale timing for pileup identification
+\cite[Sec.~3]{pioneer_strategy_2025}.
 
-Current hardware studies include MPGD concepts such as \(\mu\)RGroove
-prototypes. Prototype detectors are being characterized with x rays to measure
-gain and gain uniformity, and available prototypes use different readout
-schemes, including \(xy\) and \(uv\) strip geometries. If an MPGD tracker is
-adopted, a \(uv\) readout scheme is attractive because it can keep the
-front-end electronics upstream of the positron acceptance. Planned test-beam
-measurements are intended to compare readout schemes and measure rate
-capability, timing resolution, and spatial resolution.
-
-Representative tracker requirements under discussion include hit resolution
-below \(\withunit{1}{\milli\meter}\), timing below
-\(\withunit{1}{\nano\second}\), efficiency above
-\(\withunit{99.5}{\percent}\) for two planes, low edge material budget, and a
-channel count compatible with trigger-path digitization. These numbers should
-be interpreted as design targets for ongoing optimization rather than final
-detector specifications \cite{atar_kpp_2025,tracker_toward_pioneer_2025}.
+The study compares two technologies. A micro-pattern gaseous detector
+using micro-resistive grooves (\(\mu\)RGroove) could surround the ATAR in
+a compact, bullet-shaped volume. Flexible cables would carry the analog
+signals to the front-end electronics. The silicon option uses depleted
+monolithic active pixel sensors (DMAPS) in a cylinder, with an optional
+flat end cap. Both designs target spatial resolution below
+\(\withunit{50}{\micro\meter}\). The quoted timing resolutions are below
+\(\withunit{5}{\nano\second}\) for the gaseous option and below
+\(\withunit{1}{\nano\second}\) for the silicon option
+\cite[Sec.~3]{pioneer_strategy_2025}. These estimates apply to the two
+sensor technologies. The efficiency of the complete tracker also depends
+on its geometric acceptance and inactive regions.
 \FloatBarrier
 
 \subsection{Liquid-Xenon Backup Calorimeter Concept}
 \label{sec:appendix-lxe-calorimeter}
 
-Liquid xenon is retained as an official backup calorimeter technology for
-PIONEER. Its role in the experiment is the same as the LYSO calorimeter: to
+Liquid xenon (LXe) is a backup calorimeter option for PIONEER
+\cite[Sec.~3.1]{rohe_atar_2026}. Its role in the experiment is the same as the LYSO calorimeter: to
 measure positron energy and timing with high efficiency, provide a stable
 high-energy region for the \(\pi\to e\nu\) sample, and control the response
 tail that feeds events across the analysis threshold. LXe is attractive
 because it is a homogeneous scintillating medium rather than an array of
 separate crystals. The absence of internal crystal boundaries reduces
 sampling nonuniformities, and the short radiation length and small Moliere
-radius allow a compact detector with substantial shower containment. LXe also
-has high scintillation yield, about \(\withunit{46}{VUV\ photons\per\keV}\),
-and fast scintillation components, making it a credible technology for the
-energy, timing, and pileup requirements of the Phase-I \(R_{e/\mu}\)
-measurement. The current concept uses a fiducial angular coverage near
-\(\withunit{120}{\degree}\), with an LXe volume sized to provide shower
-containment comparable to the baseline calorimeter requirements
-\cite{malbrunot_lxe_overview_2025}.
+radius allow a compact detector with substantial shower containment. The 2025 design study describes a partial sphere containing
+approximately \(\withunit{4.5}{\tonne}\) of LXe. Chip-on-film silicon
+photomultipliers on the inner surface and photomultiplier tubes on the
+outer surface collect the scintillation light
+\cite[Sec.~4]{pioneer_strategy_2025}.
 
 \begin{center}
   \centering
@@ -103,35 +91,19 @@ containment comparable to the baseline calorimeter requirements
   \label{fig:appendix-lxe-render}
 \end{center}
 
-The strongest experimental precedent is the MEG liquid-xenon calorimeter
-program, which demonstrated percent-level electromagnetic energy resolution in
-the same broad energy regime relevant for stopped-pion measurements. In a PIONEER implementation, current studies focus
-on whether an LXe volume can meet the response-tail and timing requirements
-while preserving high acceptance around the ATAR and beam entrance. A large
-prototype with roughly \(19X_{0}\) depth and \(5\) Moliere radii is under
-study to test whether the response tail and energy resolution are comparable
-to the full calorimeter in the forward direction and to measure effects such
-as photonuclear contributions to the lineshape
-\cite{malbrunot_lxe_overview_2025,suzuki_lxe_cof_mppc_2025}.
+The MEG calorimeter demonstrated percent-level energy resolution for
+photons in the energy range of interest \cite[Sec.~III E]{pioneer_proposal_2022}.
+For PIONEER, a positron crosses the inner photosensor assembly before
+entering the xenon. Inactive material in this assembly can therefore affect
+the measured energy. The collaboration proposed a prototype containing
+approximately \(\withunit{650}{\kilogram}\) of LXe to test the inner
+photosensor assembly and benchmark optical simulations
+\cite[Sec.~4]{pioneer_strategy_2025}.
 
-The design challenges differ from those of LYSO. LXe requires cryogenic
-operation, ultraviolet-sensitive photosensors, optical windows or sensor
-packages with low material budget in the positron path, and a strategy for
-pileup separation in a detector that is not naturally segmented into crystals.
-The readout scale is also substantially larger than for the LYSO option: a
-representative LXe design uses fewer than 2000 readout channels, including
-roughly 1250 MPPC channels and 700 PMT channels, compared with about 400
-channels for the LYSO calorimeter. This increases the raw data rate and makes
-waveform handling, synchronization, and online reduction more important
-design considerations. The photosensor packaging is therefore a central part
-of the R\&D program: low-mass cold front-end and MPPC concepts are being
-studied to reduce inactive material while maintaining light collection and
-timing performance. Current studies also focus on inner photosensor
-performance for pileup identification, position reconstruction at the
-millimeter scale, angle-dependent photon-detection efficiency, diffuse
-reflection, and possible MPPC aging under VUV exposure in LXe. The LXe option
-is consequently evaluated through the same physics requirements as LYSO--energy
-response, tail fraction, timing, acceptance, and pileup separation--but with a
-different set of engineering and data-acquisition constraints
-\cite{malbrunot_lxe_overview_2025,suzuki_lxe_cof_mppc_2025}.
+A homogeneous calorimeter also changes the pileup problem. With separate
+LYSO crystals, two showers can illuminate different groups of channels.
+In LXe, the reconstruction must use the spatial distribution and timing of
+the collected light to separate overlapping showers. The detector must
+maintain stable light collection during cryogenic operation and minimize
+the material in the entrance window \cite[Sec.~III E]{pioneer_proposal_2022}.
 \FloatBarrier

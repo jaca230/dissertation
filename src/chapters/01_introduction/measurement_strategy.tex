@@ -75,31 +75,32 @@ probability.
   \centering
   \begin{subfigure}[t]{0.49\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{../resources/figures/chapters/01_introduction/ideal_positron_energy_spectra}
+    \includegraphics[width=\textwidth]{../resources/figures/generated/measurement_strategy/ideal_positron_energy_spectra.pdf}
     \caption{Ideal energy separation.}
     \label{fig:measurement-ideal-energy-spectrum}
   \end{subfigure}
   \hfill
-  \begin{subfigure}[t]{0.42\textwidth}
+  \begin{subfigure}[t]{0.49\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{../resources/figures/chapters/01_introduction/timing_separation_prompt_view}
+    \includegraphics[width=\textwidth]{../resources/figures/generated/measurement_strategy/timing_separation_prompt_view.pdf}
     \caption{Prompt and delayed timing.}
     \label{fig:measurement-timing-spectrum}
   \end{subfigure}
 
   \vspace{0.6em}
 
-  \begin{subfigure}[t]{0.54\textwidth}
+  \begin{subfigure}[t]{\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{../resources/figures/chapters/01_introduction/positron_tail_correction}
+    \includegraphics[width=\textwidth]{../resources/figures/generated/measurement_strategy/positron_tail_correction.pdf}
     \caption{Low-energy signal tail.}
     \label{fig:measurement-positron-tail-correction}
   \end{subfigure}
 
-  \caption{Pedagogical spectra used in the Phase-I \(R_{e/\mu}\) strategy.
-  Energy and timing separate the direct and sequential decay channels, while
-  finite calorimeter response moves some \(\pi\to e\nu\) events below
-  \(E_{\mathrm{cut}}\).}
+  \caption{Illustrative spectra for the Phase-I \(R_{e/\mu}\) measurement.
+  The dotted vertical lines mark the \(\withunit{56}{\mega\electronvolt}\)
+  cut in total positron energy. The energy spectra use arbitrary relative yields,
+  and each time distribution is normalized to its maximum. The hatched
+  area shows direct decays reconstructed below the cut.}
   \label{fig:measurement-strategy-spectra}
 \end{figure}
 
@@ -110,10 +111,9 @@ forward beam entrance region, upstream material, target geometry, calorimeter
 containment, reconstruction thresholds, and the directional segmentation of
 the active target planes. In particular, the alternating vertical and
 horizontal strip geometry of the active target produces direction-dependent
-tracking granularity and hit patterns. As a result, the detector response and
-event-classification performance generally depend on the positron direction,
-especially through the polar angle. The correction definitions and leading
-algebra are collected in \appref{sec:remu-corrections}.
+tracking granularity and hit patterns. The classification efficiency therefore
+depends on the positron polar angle. The corrections are derived in
+\appref{sec:remu-corrections}.
 
 \subsection{Active-Target Event Classification}
 \label{subsec:measurement-atar-classification}
@@ -132,19 +132,37 @@ rest. The latter can Lorentz-boost a Michel positron above the ordinary
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.86\textwidth]{../resources/figures/chapters/01_introduction/ATAR_decay_types}
+  \includegraphics[width=\textwidth]{../resources/figures/generated/atar/decay_topologies.pdf}
   \caption{
-    Schematic event topologies in the active target for the direct
-    \(\pi\to e\nu\) signal channel, the dominant \(\pi\to\mu\to e\)
-    normalization channel, and decay-in-flight backgrounds. The segmented ATAR
-    distinguishes pion stops, muon stops, short muon tracks, prompt positrons,
-    and delayed Michel positrons using spatial, timing, and energy-deposition
-    information.
+    ATAR topologies per incident pion in a simplified two-channel model
+    before selection. Open circles mark decays in flight. The fractions
+    sum to unity before rounding. The last column gives the number of
+    events per direct \(\pi^+\to e^+\nu_e\) decay at rest. \(^{*}\)The double decay in flight
+    assumes the same muon decay-in-flight probability for moving and
+    stopped parent pions.
   }
   \label{fig:measurement-atar-decay-types}
 \end{figure}
 
 \FloatBarrier
+
+\figref{fig:measurement-atar-decay-types} illustrates the relative scales
+of these backgrounds. In the proposal simulation, about \(10^{-3}\) of
+the incident pions decay in flight in the ATAR. For the
+\(\withunit{4.1}{\mega\electronvolt}\) muon from a stopped pion, the
+probability of decay before stopping is about \(6\times10^{-6}\)
+\cite[p.~43]{pioneer_proposal_2022}. We divide the stopped pions between
+the direct and muonic channels using \eqnref{eq:remu-exp-value} and
+treat all pion decays in flight as muonic.
+
+If \(q\) is the probability that a muon from a pion decay in flight
+also decays in flight, the fraction with both decays in flight is
+\(10^{-3}q\). Taking \(q=6\times10^{-6}\) for illustration gives six
+such events per billion incident pions, or \(4.9\times10^{-5}\) per
+direct decay. This ratio is about half the \(10^{-4}\) relative
+precision goal before any background rejection. Assessing the residual
+bias requires the muon stopping times for moving parent pions and the
+relative efficiencies for selecting these events and signal decays.
 
 PIONEER addresses these modes with an active target that provides four-
 dimensional tracking and energy measurement. The design goal is position
@@ -198,7 +216,7 @@ particularly important for measuring the low-energy
 systematic uncertainty in previous \(R_{e/\mu}\) experiments. Additional
 topology constraints from the active target can further suppress ordinary
 \(\pi\to\mu\to e\) backgrounds in this prompt sample
-\cite{kammel_pioneer_trigger,pioneer_proposal_2022}. For a stopped-pion rate near \(\withunit{300}{\kilo\hertz}\), these trigger
+\cite[Sec.~III F and Table~III]{pioneer_proposal_2022}. For a stopped-pion rate near \(\withunit{300}{\kilo\hertz}\), these trigger
 selections reduce the total physics-trigger rate to
 \(\order{\withunit{10}{\kilo\hertz}}\), keeping event spacing, bandwidth, and
 deadtime compatible with the DAQ design.
