@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en" data-storage="browser">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writing schedule · PIONEER</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#142e43;--teal:#006856;--soft:#e1f1ec;--rule:#d7e1e6;--muted:#516878;--rust:#96460c}
+body{margin:0;background:#f4f6f7;color:var(--navy);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1150px;margin:auto;padding:26px 24px 70px}
+header,.bar,.tools,nav,.datebar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--rule);padding-bottom:17px}
+nav,.tools,.datebar{justify-content:flex-start;gap:8px}
+button,input,textarea,select{color:inherit;background:white;font:inherit;border:1px solid #b5c6cf;border-radius:7px;padding:8px 12px}
+button,select,input[type=checkbox]{cursor:pointer}
+button,select{font-size:14px;font-weight:550}
+button:hover{background:#e8eff3}
+button.active,.primary{background:var(--navy);border-color:var(--navy);color:white}
+.primary:hover{background:var(--teal)}
+:focus-visible{outline:3px solid #0089bc;outline-offset:3px}
+a{color:var(--teal);font-weight:600;text-underline-offset:3px}
+.brand,.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;font-weight:750}
+.brand{font-size:13px;display:flex;align-items:center;gap:10px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.6px}
+h1{font-size:clamp(30px,4vw,42px)}
+h2{font-size:27px}
+h3{font-size:16px}
+.heading{margin:26px 0 17px}
+small,.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;background:var(--navy);color:white;border-radius:12px;padding:22px 0}
+.stat{padding:0 24px;border-left:1px solid #40596c}
+.stat:first-child{border:0}
+.stat small{color:#c2d6df;display:block}
+.stat strong{display:block;font-weight:520;font-size:26px;margin:2px 0}
+progress{accent-color:#5fddc2;width:100%;height:9px}
+.card{background:white;border:1px solid var(--rule);border-radius:12px;padding:22px}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(335px,1fr);gap:18px;margin:18px 0 28px}
+.eyebrow{color:var(--teal)}
+.datebar{margin:0 0 14px}
+.datebar button,.datebar input{padding:5px 9px;font-size:14px}
+.task{display:flex;gap:11px;align-items:flex-start;padding:11px 0;cursor:pointer;line-height:1.4}
+.task+.task{border-top:1px solid #edf1f3}
+input[type=checkbox]{flex:none;accent-color:var(--teal);width:18px;height:18px;margin:2px 0 0}
+.task b{font-size:13px;color:var(--teal);margin-right:8px}
+.task small{display:block;margin-top:4px}
+.task:has(:checked) .name{text-decoration:line-through;color:var(--muted)}
+textarea{width:100%;resize:vertical;font-size:14px;display:block;margin-top:6px}
+#focus{margin:14px 0 10px}
+.tag{display:inline-block;border-radius:5px;background:var(--soft);color:var(--teal);padding:3px 7px;font-weight:650;font-size:12px}
+.late{color:var(--rust);background:#fff0db}
+#summary{margin:7px 0;color:var(--muted)}
+#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin:14px 0}
+#cal button{border:1px solid transparent;position:relative;padding:9px 0;font-size:14px;background:#f3f5f6;color:var(--muted)}
+#cal .plan{background:#e0ebf5;color:#193f60}
+#cal .finished{background:var(--soft);color:var(--teal)}
+#cal .unfinished{background:#fff0db;color:var(--rust)}
+#cal .selected{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+#cal .now{text-decoration:underline;text-underline-offset:3px}
+#cal button:hover{box-shadow:0 0 0 2px #728fa0}
+.legend{font-size:12px;display:flex;gap:12px;flex-wrap:wrap;color:var(--muted)}
+.dot{display:inline-block;height:10px;width:10px;border-radius:3px;margin-right:4px}
+#days{margin-top:13px;padding:0;overflow:hidden}
+.day{display:grid;grid-template-columns:145px 1.4fr 1fr;gap:20px;padding:15px 21px;align-items:start}
+.day+.day{border-top:1px solid var(--rule)}
+.day.chosen{background:#f3faf8;box-shadow:inset 4px 0 var(--teal)}
+.day button{text-align:left;padding:0;border:none;background:none;font-size:16px}
+.day button:hover{text-decoration:underline}
+.day .task{padding:5px 0;font-size:14px}
+.day small{display:block}
+.day .side{color:var(--muted)}
+#settings{margin:0 0 18px}
+#settings label{font-size:13px}
+#settings input{display:block;margin-top:4px}
+#settings .tools{align-items:end;gap:16px}
+details{margin:18px 0}
+summary{cursor:pointer;font-weight:600}
+#priority{padding-top:10px}
+#priority .task{padding:7px 0}
+footer{margin-top:22px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;row-gap:18px}.stat:nth-child(3){border:0}.day{grid-template-columns:110px 1fr}.day .side{grid-column:2}.stat{padding:0 14px}}
+@media(max-width:550px){main{padding:14px}.card{padding:15px}.day{display:block;padding:15px}.stat strong{font-size:21px}.stat small{font-size:12px}.day .side{margin-top:5px}.grid{gap:12px}.heading{margin-top:15px}}
+@media print{header,nav,.tools,.grid,footer,details,#settings{display:none!important}body{background:white}.day{break-inside:avoid}.stats,.stat small{background:white;color:black}}
+#activity{border-top:1px solid var(--rule);margin-top:18px;padding-top:16px}
+.change{border-top:1px solid var(--rule);margin-top:10px;padding-top:10px;font-size:14px;overflow-wrap:anywhere}
+.change details{margin:6px 0 10px;color:var(--muted);font-size:13px}
+.change small{display:block}
+#suggestions button{padding:5px 9px;font-size:13px}
+#journal{border-top:1px solid var(--rule);padding-top:14px;margin-top:16px}
+#addTodo{margin-top:10px;gap:6px}
+#todoText,#todos label{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}
+#journal button{font-size:13px;padding:6px 9px}
+#todoStatus:not(:empty){margin-top:8px;font-size:13px}
+#cal .hasEntry::after{content:"";position:absolute;right:3px;top:3px;width:6px;height:6px;border-radius:50%;background:#654094}
+</style>
+<main>
+<header>
+<div class="brand"><svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true"><path d="M5 1v28M12 1v28M19 1v28M26 1v28M33 1v28" stroke="#95afbd" stroke-width="3"/><path d="M0 18L19 18L36 4" stroke="#006856" stroke-width="2.7" fill="none"/><circle cx="19" cy="18" r="4" fill="#a94300"/></svg>PIONEER &nbsp; / &nbsp; Dissertation</div>
+<nav><a href="main.pdf">Manuscript</a> · <a href="reading.pdf">Reading copy</a></nav>
+</header>
+<div class="bar" style="margin-top:14px">
+  <small id="storage" role="status">Loading schedule…</small>
+  <button id="retry" hidden>Retry save</button>
+</div>
+<div id="workspace" inert>
+<div class="bar heading"><h1>Writing schedule</h1><div class="tools">
+<select id="mode" aria-label="Writing pace"><option value="weekdays">Weekdays</option><option value="daily">Every day</option></select>
+<button id="edit">Edit dates</button><button id="next" class="primary">Next unfinished →</button></div></div>
+<form hidden id="settings" class="card"><div class="tools">
+<label>Start date<input type="date" id="start" required min="2000-01-01" max="2099-12-31"></label>
+<label style="flex:1">Days off, separated by commas<input id="off" placeholder="2027-01-01, 2027-01-18" style="width:100%"></label>
+<button class="primary">Apply</button><button type="button" id="defaults">Original dates</button></div>
+<small>Changes apply to this pace only. Each writing day keeps its sections and appendix work.</small></form>
+<div class="stats" aria-live="polite">
+<div class="stat"><small>Sections written</small><strong id="count"></strong><progress id="progress" aria-label="Sections written"></progress></div>
+<div class="stat"><small id="asof"></small><strong id="target"></strong><small id="gap"></small></div>
+<div class="stat"><small>Draft target</small><strong id="draft"></strong><small id="appendices"></small></div>
+<div class="stat"><small>Advisor copy</small><strong id="finish"></strong><small id="reviews"></small></div>
+</div>
+<div class="grid">
+<section class="card" id="agenda">
+<div class="datebar"><button id="prev" aria-label="Previous date">←</button><input type="date" id="selected" aria-label="Check date"><button id="forward" aria-label="Next date">→</button><button id="today">Today</button></div>
+<div class="eyebrow" id="current"></div>
+<h2 id="dateTitle"></h2><p id="summary"></p>
+<div id="focus"></div>
+<label id="notearea"><small>Writing block notes · follow the plan</small><textarea id="notes" rows="2" placeholder="Notes about these sections…"></textarea></label>
+<section id="journal">
+<h3 id="journalTitle"></h3>
+<textarea id="dayNote" aria-label="Daily notes" rows="3" placeholder="What did you work on? Where did you leave off?"></textarea>
+<div id="todos"></div>
+<form id="addTodo" class="tools">
+<input id="todoText" aria-label="New to-do" placeholder="Add a to-do…" required>
+<button class="primary">Add</button>
+<button id="addNext" type="submit"></button>
+</form>
+<div id="todoStatus" role="status"></div>
+</section>
+<section id="activity" hidden>
+<div class="bar"><h3 id="activityTitle"></h3><button id="scan">Refresh changes</button></div>
+<small id="scanInfo" role="status"></small>
+<div id="suggestions"></div>
+<small>Logging work leaves the writing target unchanged. Uncommitted edits use the file’s last save date and can include earlier changes.</small>
+</section>
+</section>
+<section class="card">
+<div class="bar"><button id="backmonth" aria-label="Previous month">‹</button><h3 id="month"></h3><button id="nextmonth" aria-label="Next month">›</button></div>
+<div id="cal"></div>
+<div class="legend"><span><i class="dot" style="background:#c3d9ee"></i>Planned</span><span><i class="dot" style="background:#8ad7c5"></i>Complete</span><span><i class="dot" style="background:#ffce8d"></i>Overdue</span><span><i class="dot" style="background:#654094;border-radius:50%"></i>Notes or to-dos</span></div>
+<details><summary id="rewriteCount">Rewrites &amp; new sections</summary><div id="priority"></div></details>
+</section></div>
+<div class="bar"><h2>Full plan</h2><div class="tools">
+<select id="filter" aria-label="Show workdays"><option value="all">All workdays</option><option value="open">Unfinished</option><option value="due">Due by selected date</option><option value="late">Overdue today</option><option value="review">Review days</option></select>
+</div></div>
+<div class="card" id="days"></div>
+<footer class="bar"><small>Backups include checkmarks, notes, to-dos, dates and pace.</small>
+<div class="tools"><button id="download">Export progress</button><button id="upload">Import progress</button><input hidden id="file" type="file" accept=".json"></div></footer></div>
+</main>
+<script>
+'use strict';
+const plan = /*PLAN*/;
+const el = id => document.getElementById(id);
+const key = 'pioneer.dissertation.schedule.v1';
+const initial = {version:1,mode:'weekdays',dates:{},done:{},notes:{}};
+const iso = d => d.toISOString().slice(0,10);
+const parse = d => new Date(d+'T00:00:00Z');
+const shift = (d,n) => iso(new Date(parse(d).getTime()+n*86400000));
+const fmt = (d,opts={month:'short',day:'numeric'}) => parse(d).toLocaleDateString('en-US',{...opts,timeZone:'UTC'});
+const valid = d => typeof d==='string' && /^\d{4}-\d\d-\d\d$/.test(d) && !isNaN(+parse(d)) && iso(parse(d))===d;
+function today(){
+  const d=new Date();
+  return iso(new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())));
+}
+function checked(data){
+  if(data?.version!==1 || !['daily','weekdays'].includes(data.mode)) throw Error('Unrecognized backup');
+  for(const name of ['done','notes','dates']){
+    if(!data[name] || typeof data[name]!=='object' || Array.isArray(data[name])) throw Error('Invalid backup');
+  }
+  if(!Object.values(data.done).every(valid) || !Object.values(data.notes).every(x=>typeof x==='string')) throw Error('Invalid progress');
+  for(const config of Object.values(data.dates)){
+    if(!valid(config.start) || config.start<'2000' || config.start>'2099-12-31' || !Array.isArray(config.off) || !config.off.every(valid)) throw Error('Invalid plan dates');
+  }
+  if('journal' in data && (!data.journal||typeof data.journal!=='object'||Array.isArray(data.journal)||
+    !Object.entries(data.journal).every(([day,v])=>valid(day)&&typeof v?.note==='string'&&Array.isArray(v.todos)&&
+      v.todos.every(t=>typeof t?.text==='string'&&t.text.trim()&&typeof t.done==='boolean'))))throw Error('Invalid daily notes');
+  if('extra' in data && (!data.extra || typeof data.extra!=='object' || Array.isArray(data.extra) ||
+    !Object.entries(data.extra).every(([day,entries])=>valid(day)&&Array.isArray(entries)&&entries.every(x=>typeof x==='string'))))throw Error('Invalid work log');
+  return data;
+}
+const live=document.documentElement.dataset.storage==='repo';
+let state=initial, etag, pending=false, sending=false, blocked=false;
+function status(message,error=false){
+  el('storage').textContent=message;
+  el('storage').className=error?'tag late':'';
+}
+function save(){
+  if(!live){
+    try{localStorage.setItem(key,JSON.stringify(state))}
+    catch{status('Browser storage unavailable. Export your progress before leaving.',true)}
+    return;
+  }
+  pending=true;
+  if(!blocked)flush();
+}
+async function flush(){
+  if(sending || blocked)return;
+  sending=true;
+  el('retry').hidden=true;
+  status('Saving to schedule-progress.json…');
+  try{
+    // Serialize requests so typing while a save is pending cannot reorder updates.
+    while(pending){
+      pending=false;
+      const response=await fetch('/progress',{
+        method:'PUT',headers:{'Content-Type':'application/json','If-Match':etag},
+        body:JSON.stringify(state)
+      });
+      if(response.status===412){
+        blocked=true;
+        pending=true;
+        status('File changed elsewhere. Export unsaved edits below, then reload and reconcile before saving.',true);
+        return;
+      }
+      if(!response.ok)throw Error('Save failed');
+      etag=response.headers.get('ETag');
+    }
+    status('Saved to schedule-progress.json · Commit and push to share changes.');
+  }catch{
+    pending=true;
+    el('retry').hidden=false;
+    status('Unsaved changes. Check make schedule-live, then retry or export a backup.',true);
+  }finally{sending=false}
+}
+el('retry').onclick=flush;
+window.addEventListener('beforeunload',e=>{
+  if(sending || pending){e.preventDefault();e.returnValue=''}
+});
+async function loadProgress(){
+  if(live){
+    const response=await fetch('/progress',{cache:'no-store'});
+    if(!response.ok)throw Error('Could not read schedule-progress.json. Check for merge conflicts and reload.');
+    etag=response.headers.get('ETag');
+    state=checked(await response.json());
+    status('Repository mode · Edits automatically save to schedule-progress.json, including notes.');
+  }else{
+    status('Browser only · For Git, run make schedule-live and open the printed URL. Export existing progress below first.');
+    try{
+      const raw=localStorage.getItem(key);
+      if(raw)state=checked(JSON.parse(raw));
+    }catch{status('Browser storage could not be read. Check your backup before editing.',true)}
+  }
+  days=timeline();
+  if(selected<days[0].date)select(days[0].date);else render();
+  if(live && document.documentElement.dataset.journal!=='enabled'){
+    el('journal').inert=true;
+    const notice=node('p','To enable daily notes, restart the server with make schedule-live and reload this page.','tag late');
+    el('journal').before(notice);
+  }
+  el('workspace').inert=false;
+}
+let selected=today(), month=selected.slice(0,7), days=[];
+const complete=t=>!!state.done[t.id];
+const writing=t=>/^\d/.test(t.id);
+const doneDay=d=>d.tasks.every(complete);
+const current=()=>days.find(d=>d.date===selected);
+const nextOpen=()=>days.find(d=>!doneDay(d));
+const config=()=>state.dates[state.mode]??{start:plan.days[0][state.mode],off:state.mode==='weekdays'?plan.daysOff:[]};
+function timeline(){
+  const c=config(),off=new Set(c.off);
+  let date=c.start;
+  return plan.days.map((day,i)=>{
+    while(off.has(date) || (state.mode==='weekdays' && [0,6].includes(parse(date).getUTCDay()))) date=shift(date,1);
+    const result={...day,date,index:i,id:day.tasks[0].id};
+    date=shift(date,1);
+    return result;
+  });
+}
+function node(tag,text,css){
+  const n=document.createElement(tag);
+  if(css)n.className=css;
+  if(text!=null)n.textContent=text;
+  return n;
+}
+function task(t,detail=false){
+  const row=node('label',null,'task'), box=node('input'), text=node('span');
+  box.type='checkbox'; box.checked=complete(t); box.dataset.task=t.id;
+  box.onchange=()=>{
+    if(box.checked)state.done[t.id]=today();else delete state.done[t.id];
+    save();render();
+  };
+  if(writing(t))text.append(node('b',t.id));
+  else if(t.id.startsWith('appendix'))text.append(node('b','Appendix'));
+  text.append(node('span',t.title,'name'));
+  if(detail && t.detail)text.append(node('small',t.detail));
+  if(detail && complete(t))text.append(node('small','Completed '+fmt(state.done[t.id])));
+  row.append(box,text);
+  return row;
+}
+function select(date){
+  if(!valid(date))return;
+  selected=date;month=date.slice(0,7);render();
+}
+function calendar(){
+  const first=month+'-01',cal=el('cal');
+  el('month').textContent=fmt(first,{month:'long',year:'numeric'});
+  cal.replaceChildren(...['M','T','W','T','F','S','S'].map(x=>node('small',x)));
+  for(let i=0;i<(parse(first).getUTCDay()+6)%7;i++)cal.append(node('span'));
+  for(let date=first;date.slice(0,7)===month;date=shift(date,1)){
+    const d=days.find(a=>a.date===date);
+    const b=node('button',Number(date.slice(8)),d?(doneDay(d)?'finished':date<today()?'unfinished':'plan'):'');
+    if(date===selected)b.classList.add('selected');
+    if(date===today())b.classList.add('now');
+    b.title=date+' · '+(d?d.tasks.map(t=>t.title).join(' / '):'Off');
+    if(state.journal?.[date]){
+      b.classList.add('hasEntry');
+      b.title+=' · Daily notes or to-dos · '+entry(date).todos.filter(t=>!t.done).length+' open';
+    }
+    b.setAttribute('aria-label',b.title);
+    b.onclick=()=>select(date);
+    cal.append(b);
+  }
+}
+function list(){
+  const output=el('days'), f=el('filter').value;
+  output.replaceChildren();
+  for(const d of days){
+    if((f==='open'&&doneDay(d))||(f==='review'&&d.phase!=='Review')||
+       (f==='due'&&d.date>selected)||(f==='late'&&(d.date>=today()||doneDay(d))))continue;
+    const line=node('div',null,'day'+(d.date===selected?' chosen':''));
+    const info=node('div'),btn=node('button',fmt(d.date,{weekday:'short',month:'short',day:'numeric'}));
+    btn.onclick=()=>{select(d.date);el('agenda').scrollIntoView({block:'start'})};
+    info.append(btn,node('small',d.phase==='Review'?'Review':'Day '+(d.index+1)));
+    if(doneDay(d))info.append(node('span','Complete','tag'));
+    else if(d.date<today())info.append(node('span','Overdue','tag late'));
+    const group=node('div'), side=node('div',null,'side');
+    for(const t of d.tasks)(t.id.startsWith('appendix')?side:group).append(task(t));
+    if(state.notes[d.id])side.append(node('small',state.notes[d.id]));
+    line.append(info,group,side);output.append(line);
+  }
+  if(!output.children.length)output.append(node('p','No matching days.','card'));
+}
+let shownDate, evidence=[], activityStatus='', scanId=0;
+async function scan(){
+  shownDate=selected;
+  const id=++scanId;
+  evidence=[];activityStatus='Checking Git changes…';renderActivity();
+  try{
+    const response=await fetch('/activity/'+selected);
+    if(!response.ok)throw Error();
+    const data=await response.json();
+    if(id!==scanId)return;
+    evidence=data;
+    activityStatus=data.length?'Review before marking a section written. Uncommitted edits use each file’s last modified date.':'No matching manuscript, figure or reading-copy edits found.';
+  }catch{
+    if(id!==scanId)return;
+    activityStatus='Git changes unavailable. You can still update the plan.';
+  }
+  renderActivity();
+}
+function renderActivity(){
+  const panel=el('activity'), output=el('suggestions');
+  const logged=state.extra?.[selected]||[];
+  panel.hidden=!live&&!logged.length;
+  if(panel.hidden)return;
+  if(live&&selected!==shownDate){scan();return}
+  el('scan').hidden=!live;
+  el('activityTitle').textContent='Work on '+fmt(selected);
+  el('scanInfo').textContent=activityStatus;
+  output.replaceChildren();
+  const completed=days.flatMap(d=>d.tasks).filter(t=>state.done[t.id]===selected);
+  for(const t of completed)output.append(task(t,true));
+  function removeLog(title){
+    state.extra[selected]=logged.filter(x=>x!==title);
+    if(!state.extra[selected].length)delete state.extra[selected];
+  }
+  function markWritten(t,title){
+    const done=node('button','Mark written · '+fmt(selected),'primary');
+    done.onclick=()=>{
+      if(title)removeLog(title);
+      state.done[t.id]=selected;save();render();
+    };
+    return done;
+  }
+  for(const title of logged){
+    const row=node('div',null,'bar change'),remove=node('button','Undo');
+    remove.onclick=()=>{
+      removeLog(title);
+      save();renderActivity();
+    };
+    row.append(node('span','Logged · '+title));
+    const t=days.flatMap(d=>d.tasks).find(t=>writing(t)&&title.startsWith(t.id+' '));
+    if(t&&!complete(t))row.append(markWritten(t,title));
+    row.append(remove);output.append(row);
+  }
+  for(const item of evidence){
+    const day=days.find(d=>d.tasks.some(t=>t.id===item.section));
+    const t=day?.tasks.find(t=>t.id===item.section);
+    const title=t?t.id+' '+t.title:/^\d/.test(item.section)?'Section '+item.section:item.section;
+    if(logged.includes(title)|| (t&&state.done[t.id]===selected))continue;
+    const row=node('div',null,'change'), line=node('div',null,'bar');
+    line.append(node('strong',title));
+    if(t)line.append(node('small',complete(t)?'Completed '+fmt(state.done[t.id]):'Planned '+fmt(day.date)));
+    else line.append(node('span','Outside plan','tag'));
+    const details=node('details'), files=[...new Set(item.evidence.map(v=>v.split(' · ')[1]))];
+    details.append(node('summary',files.length>2?files.length+' changed files':files.join(', ')));
+    for(const reason of item.evidence)details.append(node('small',reason));
+    const actions=node('div',null,'tools');
+    if(t&&!complete(t))actions.append(markWritten(t));
+    const log=node('button',t?'Log work only':'Log work');
+    log.onclick=()=>{
+      state.extra??={};state.extra[selected]=[...logged,title];
+      save();renderActivity();
+    };
+    actions.append(log);row.append(line,details,actions);output.append(row);
+  }
+}
+el('scan').onclick=scan;
+
+function entry(day){
+  return state.journal?.[day]??{note:'',todos:[]};
+}
+function storeEntry(day,value){
+  state.journal??={};
+  if(value.note||value.todos.length)state.journal[day]=value;
+  else delete state.journal[day];
+}
+function updateChecklist(target){
+  save();calendar();renderJournal();
+  if(target){
+    const link=node('button','View '+fmt(target)+' →');
+    link.onclick=()=>select(target);
+    el('todoStatus').append('To-do added for '+fmt(target)+'. ',link);
+  }
+}
+function renderJournal(){
+  const day=selected, next=shift(day,1), data=entry(day);
+  el('journalTitle').textContent='Notes & to-dos · '+fmt(day);
+  el('dayNote').value=data.note;
+  el('addNext').textContent='Add for '+fmt(next);
+  el('todos').replaceChildren();
+  el('todoStatus').replaceChildren();
+  for(const item of data.todos){
+    const row=node('div',null,'bar'), label=node('label',null,'task');
+    const box=node('input');
+    box.type='checkbox';box.checked=item.done;
+    box.onchange=()=>{item.done=box.checked;updateChecklist()};
+    label.append(box,node('span',item.text,'name'));
+    row.append(label);
+    function remove(){
+      data.todos.splice(data.todos.indexOf(item),1);
+      storeEntry(day,data);
+    }
+    if(!item.done){
+      const move=node('button','Move to '+fmt(next));
+      move.onclick=()=>{
+        const dest=entry(next);
+        dest.todos.push(item);storeEntry(next,dest);
+        remove();updateChecklist(next);
+      };
+      row.append(move);
+    }
+    const del=node('button','×');
+    del.title='Delete to-do';del.setAttribute('aria-label','Delete '+item.text);
+    del.onclick=()=>{
+      if(confirm('Delete this to-do?\n'+item.text)){remove();updateChecklist()}
+    };
+    row.append(del);
+    el('todos').append(row);
+  }
+}
+el('dayNote').oninput=e=>{
+  const data=entry(selected);
+  data.note=e.target.value;
+  storeEntry(selected,data);save();calendar();
+};
+el('addTodo').onsubmit=e=>{
+  e.preventDefault();
+  const text=el('todoText').value.trim();
+  if(!text)return;
+  const day=e.submitter===el('addNext')?shift(selected,1):selected;
+  const data=entry(day);
+  data.todos.push({text,done:false});storeEntry(day,data);
+  el('todoText').value='';
+  updateChecklist(day===selected?null:day);
+  el('todoText').focus();
+};
+
+function render(){
+  days=timeline();
+  const tasks=days.flatMap(d=>d.tasks), sections=tasks.filter(writing), n=sections.filter(complete).length;
+  const due=days.filter(d=>d.date<=selected).flatMap(d=>d.tasks).filter(writing);
+  const remaining=due.filter(t=>!complete(t)).length;
+  const drafts=days.filter(d=>d.phase==='Writing'), reviews=days.filter(d=>d.phase==='Review');
+  el('mode').value=state.mode;
+  el('selected').value=selected;
+  el('progress').max=sections.length;el('progress').value=n;
+  el('count').textContent=n+' / '+sections.length;
+  el('asof').textContent='Target by '+fmt(selected);
+  el('target').textContent=due.length+' sections';
+  el('gap').textContent=remaining?remaining+' still open':'All due sections done';
+  el('draft').textContent=fmt(drafts.at(-1).date,{month:'short',day:'numeric',year:'numeric'});
+  el('finish').textContent=fmt(days.at(-1).date,{month:'short',day:'numeric',year:'numeric'});
+  el('appendices').textContent=tasks.filter(t=>t.id.startsWith('appendix')&&complete(t)).length+' / '+drafts.length+' appendix blocks';
+  el('reviews').textContent=reviews.filter(doneDay).length+' / '+reviews.length+' reviews';
+  const d=current(),upcoming=days.find(day=>day.date>selected);
+  el('current').textContent=d?d.phase+'  /  Day '+(d.index+1)+' of '+days.length:'No work scheduled';
+  el('dateTitle').textContent=fmt(selected,{weekday:'long',month:'long',day:'numeric'});
+  el('summary').textContent=d?(doneDay(d)?'All tasks complete.':d.tasks.filter(t=>!complete(t)).length+' tasks remaining'):(upcoming?'Next workday · '+fmt(upcoming.date):'End of the scheduled review period.');
+  el('focus').replaceChildren();
+  if(d)el('focus').append(...d.tasks.map(t=>task(t,true)));
+  else if(upcoming){
+    const jump=node('button','View '+fmt(upcoming.date)+' →');
+    jump.onclick=()=>select(upcoming.date);
+    el('focus').append(jump);
+  }
+  el('notearea').hidden=!d;
+  el('notes').value=d?state.notes[d.id]||'':'';
+  el('next').disabled=!nextOpen();
+  const priorities=sections.filter(t=>t.detail);
+  el('rewriteCount').textContent='Rewrites & new sections · '+priorities.filter(complete).length+' / '+priorities.length;
+  el('priority').replaceChildren(...priorities.map(t=>task(t,true)));
+  calendar();list();renderJournal();renderActivity();
+}
+el('notes').oninput=()=>{state.notes[current().id]=el('notes').value;save();list()};
+el('prev').onclick=()=>select(shift(selected,-1));
+el('forward').onclick=()=>select(shift(selected,1));
+el('today').onclick=()=>select(today());
+el('selected').onchange=e=>select(e.target.value);
+el('next').onclick=()=>select(nextOpen().date);
+el('filter').onchange=list;
+for(const [id,step] of [['backmonth',-1],['nextmonth',1]]){
+  el(id).onclick=()=>{const d=parse(month+'-01');d.setUTCMonth(d.getUTCMonth()+step);month=iso(d).slice(0,7);calendar()};
+}
+el('mode').onchange=e=>{state.mode=e.target.value;save();el('settings').hidden=true;render()};
+el('edit').onclick=()=>{
+  el('start').value=config().start;el('off').value=config().off.join(', ');
+  el('settings').hidden=!el('settings').hidden;
+};
+function updateDates(){save();el('settings').hidden=true;select(timeline()[0].date)}
+el('settings').onsubmit=e=>{
+  e.preventDefault();
+  const off=el('off').value.split(',').map(d=>d.trim()).filter(Boolean);
+  if(!off.every(valid))return alert('Enter each day off as YYYY-MM-DD.');
+  state.dates[state.mode]={start:el('start').value,off};updateDates();
+};
+el('defaults').onclick=()=>{delete state.dates[state.mode];updateDates()};
+el('download').onclick=()=>{
+  const link=node('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
+  link.download='dissertation-progress-'+today()+'.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+el('upload').onclick=()=>el('file').click();
+el('file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const data=checked(JSON.parse(await f.text()));
+    if(confirm('Replace the current dates, notes, to-dos and checkmarks with this backup?')){
+      state=data;save();el('settings').hidden=true;render();
+    }
+  }catch{alert('Could not read this schedule backup.')}
+  e.target.value='';
+};
+loadProgress().catch(e=>status(e.message,true));
+</script>
+</html>

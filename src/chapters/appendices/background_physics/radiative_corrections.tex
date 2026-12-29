@@ -1,0 +1,843 @@
+\section{Theoretical Corrections to the Pion Decay Ratio}
+\label{sec:remu-radiative}
+\begingroup
+\setlength{\parskip}{.25em}
+\setlength{\intextsep}{8pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+
+We seek the inclusive decay ratio through first order in \(\alpha\).
+We combine real and virtual photons, first for a pointlike pion and
+then including pion structure. We also include the leading higher-order
+logarithms starting at order \(\alpha^2\).
+
+\subsection{Which diagrams contribute at first order?}
+For equal couplings, Appendix~\ref{subsec:tree-level-remu-appendix} gives \cite{PDG2024}
+\begin{equation}
+ R_{e/\mu}^{(0)}=\frac{\Gamma_e^{(0)}}{\Gamma_\mu^{(0)}}
+ \simeq 1.283346\times10^{-4}.
+ \label{eq:history-tree}
+\end{equation}
+Each photon vertex in \figref{fig:remu-photons} contributes one power
+of \(e\). At pion energies we treat \(W^-\) exchange as a local interaction.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[font=\small]
+    \foreach \y/\process/\amp/\rate in {
+      0/Tree/1/1,-2.6/Virtual (lepton)/e^2/\alpha,
+      -5.2/Virtual (pion)/e^2/\alpha,-7.8/Real photon/e/\alpha}{
+      \node[anchor=west] at (-.48,\y+.62) {\textbf{\process}};
+      \node[anchor=west] at (-.48,\y) {Amplitude \(\sim \amp\)};
+      \node[anchor=west] at (-.48,\y-.57) {Rate \(\sim \rate\)};
+    }
+    \foreach \y in {-1.12,-3.72,-6.32} \draw[black!30] (-.48,\y) -- (15.25,\y);
+    \foreach \x/\y/\kind/\flip in {
+      5/0/0/0,
+      5/-2.6/1/0,9.1/-2.6/1/1,13.2/-2.6/2/0,
+      5/-5.2/5/0,9.1/-5.2/5/1,13.2/-5.2/6/0,
+      5/-7.8/3/0,9.1/-7.8/3/1,13.2/-7.8/4/0}{
+      \begin{scope}[shift={(\x,\y)}]
+        % Put the radiating quark above the W to avoid crossing the other line.
+        \begin{scope}[yscale={1-2*\flip}]
+          \draw[/tikzfeynman/fermion] (-1.42,.47) node[left] {\(d\)} -- (-.49,0);
+          \draw[/tikzfeynman/anti fermion] (-1.42,-.47) node[left] {\(\bar u\)} -- (-.49,0);
+        \end{scope}
+        \draw[dashed,rounded corners=2pt,black!45] (-1.97,-.82) rectangle (-1.31,.82);
+        \draw[/tikzfeynman/boson] (-.49,0) -- node[below=2pt] {\(W^-\)} (.49,0);
+        \draw[/tikzfeynman/fermion] (.49,0) -- (1.42,.47) node[right] {\(\ell^-\)};
+        \draw[/tikzfeynman/anti fermion] (.49,0) -- (1.42,-.47) node[right] {\(\bar\nu_\ell\)};
+        \ifcase\kind
+        \or
+          \draw[/tikzfeynman/photon] (-1.19,.354) .. controls (-.95,1.51) and (.95,1.51) .. (1.19,.354);
+          \node at (0,.78) {\(\gamma^*\)};
+        \or
+          \draw[/tikzfeynman/photon] (.58,.045) .. controls (.03,1.36) and (1.48,1.57) .. (1.32,.42);
+          \node at (.05,.88) {\(\gamma^*\)};
+        \or
+          \draw[/tikzfeynman/photon] (-1.19,.354) -- (-.13,1.06) node[right] {\(\gamma\)};
+        \or
+          \draw[/tikzfeynman/photon] (1.19,.354) -- (.13,1.06) node[left] {\(\gamma\)};
+        \or
+          \draw[/tikzfeynman/photon] (-1.23,.374)
+            .. controls (-1.28,1.53) and (-.02,1.36) .. (-.58,.045);
+          \node at (-.03,.88) {\(\gamma^*\)};
+        \or
+          \draw[/tikzfeynman/photon] (-1.17,.344) -- (-1.17,-.344);
+          \node at (-.87,.88) {\(\gamma^*\)};
+        \fi
+      \end{scope}
+    }
+    \node at (11,0.48) {Quark charges in the \(\pi^-\)};
+    \node at (11,-.26) {\(\displaystyle Q_d+Q_{\bar u}=-\frac{e}{3}-\frac{2e}{3}=-e\)};
+  \end{tikzpicture}
+  \caption{Electromagnetic orders relative to tree level.
+  The dashed box marks the pion's valence quarks.
+  In the first virtual row the photon connects to the lepton.
+  In the second it stays within the pion. The bottom row shows
+  real emission from the \(d\), \(\bar u\) or charged lepton.}
+  \label{fig:remu-photons}
+\end{figure}
+
+\subsection{From Fermi's golden rule to the inclusive rate}
+\label{subsec:remu-golden}
+
+In the pion rest frame, Fermi's golden rule sums over final states
+\(f\) with the same total energy as the initial pion. In natural units,
+with transition operator \(T\),
+\begin{equation}
+ \Gamma=2\pi\sum_f |\langle f|T|\pi\rangle|^2\delta(m_\pi-E_f).
+ \label{eq:remu-golden}
+\end{equation}
+For relativistically normalized states the initial pion contributes
+\(1/(2m_\pi)\), and each final particle contributes a momentum integral
+weighted by \(1/(2E_i)\). Momentum conservation adds three delta
+functions to the energy constraint. Collecting these factors into the
+phase space \(\dd\Phi_n\) gives \cite[Sec.~49.4]{PDG2024}
+\begin{align}
+ \dd\Phi_n &=(2\pi)^4\delta^{(4)}\!\left(p_\pi-\sum_{i=1}^n p_i\right)
+ \prod_{i=1}^n\frac{\dd^3\mathbf p_i}{(2\pi)^3\,2E_i},
+ \label{eq:remu-phase-space}\\
+ \Gamma_n&=\frac{1}{2m_\pi}\int\dd\Phi_n\,\sum_{\rm spins,pol.}|\mathcal M_n|^2 .
+ \label{eq:remu-rate}
+\end{align}
+In the pion rest frame the two momenta are opposite. For a massless
+neutrino, change variables from their common magnitude \(p\) to the
+total final energy \(E\). The Jacobian follows from the energy relation,
+\begin{align}
+ E&=E_\ell+E_\nu=\sqrt{p^2+m_\ell^2}+p,\notag\\
+ \frac{\dd E}{\dd p}&=\frac{p}{E_\ell}+\frac{p}{E_\nu}
+ =\frac{pE}{E_\ell E_\nu},
+ \qquad \dd p=\frac{E_\ell E_\nu}{pE}\,\dd E .
+ \label{eq:remu-jacobian}
+\end{align}
+After integrating over direction, substitute for \(\dd p\) and use
+the energy delta function to set \(E=m_\pi\).
+\begin{align}
+ \int\dd\Phi_2
+ &=\frac{1}{4\pi}\int_0^\infty
+ \frac{p^2}{E_\ell E_\nu}\delta(m_\pi-E_\ell-E_\nu)\,\dd p\notag\\
+ &=\frac{1}{4\pi}\int_{m_\ell}^\infty
+ \frac{p^2}{E_\ell E_\nu}\frac{E_\ell E_\nu}{pE}
+ \delta(m_\pi-E)\,\dd E
+ =\left.\frac{p}{4\pi E}\right|_{E=m_\pi}.
+ \label{eq:remu-phi2}
+\end{align}
+With spin sums implicit, \eqnref{eq:remu-rate} recovers
+Appendix~\ref{subsec:tree-level-remu-appendix},
+\begin{equation}
+ \Gamma_\ell^{(0)}=\frac{1}{2m_\pi}\frac{p}{4\pi m_\pi}|\mathcal M_0|^2
+ =\frac{p|\mathcal M_0|^2}{8\pi m_\pi^2}.
+ \label{eq:remu-two-body}
+\end{equation}
+
+A virtual photon introduces two electromagnetic vertices but leaves
+the final state unchanged. Its amplitude interferes with the tree
+amplitude, while its square is second order in \(\alpha\).
+\begin{align}
+ \alpha&=\frac{e^2}{4\pi},\qquad
+ \mathcal M_2=\mathcal M_0+\mathcal M_{\rm virtual},\notag\\
+ |\mathcal M_2|^2&=|\mathcal M_0|^2+
+ 2\,\mathrm{Re}(\mathcal M_0^*\mathcal M_{\rm virtual})+
+ \underbrace{|\mathcal M_{\rm virtual}|^2}_{\mathcal O(\alpha^2)} .
+ \label{eq:remu-virtual}
+\end{align}
+Each real emission diagram contains one photon vertex. Sum the
+amplitudes for this three-particle final state before squaring,
+\begin{equation}
+ \mathcal M_3=\mathcal M_\gamma=\mathcal M_{\gamma,\pi}+\mathcal M_{\gamma,\ell},
+ \qquad |\mathcal M_3|^2=\mathcal O(\alpha).
+ \label{eq:remu-real}
+\end{equation}
+Summing the two- and three-body rates in \eqnref{eq:remu-rate} gives
+\begin{align}
+ \Gamma_{\ell(\gamma)}&=\Gamma_2+\Gamma_3+\mathcal O(\alpha^2)\notag\\
+ &=\Gamma_\ell^{(0)}
+ +\frac{1}{2m_\pi}\left[
+ \int\dd\Phi_2\,2\,\mathrm{Re}(\mathcal M_0^*\mathcal M_{\rm virtual})
+ +\int\dd\Phi_3\,|\mathcal M_\gamma|^2\right]+\mathcal O(\alpha^2).
+ \label{eq:history-inclusive}
+\end{align}
+
+\subsection{Why virtual photons confined to the pion cancel}
+\label{subsec:remu-cancel}
+
+In the second virtual row of \figref{fig:remu-photons}, the photon
+couples only to quarks in the pion. The weak vertex therefore receives
+the same shift in both channels \cite{cirigliano_rosell_2007},
+\begin{equation}
+ f_\pi p_\pi^\mu\longrightarrow(f_\pi+\Delta f_\pi)p_\pi^\mu .
+ \label{eq:remu-pion-shift}
+\end{equation}
+Each tree rate in Appendix~\ref{subsec:tree-level-remu-appendix}
+contains \(|f_\pi|^2\). Keeping only this shift, the fractional change is
+\begin{align}
+ \delta_\ell&=\frac{\Gamma_\ell-\Gamma_\ell^{(0)}}{\Gamma_\ell^{(0)}}
+ =\frac{(f_\pi+\Delta f_\pi)(f_\pi^*+\Delta f_\pi^*)-|f_\pi|^2}{|f_\pi|^2}\notag\\
+ &=\frac{f_\pi^*\Delta f_\pi+f_\pi\Delta f_\pi^*+|\Delta f_\pi|^2}{|f_\pi|^2}
+ =2\,\mathrm{Re}\!\left(\frac{\Delta f_\pi}{f_\pi}\right)+\mathcal O(\alpha^2).
+ \label{eq:remu-pion-cancel}
+\end{align}
+Substitute the corrected rates into the ratio and expand the denominator,
+\begin{align}
+ R_{e/\mu}
+ &=\frac{\Gamma_e^{(0)}(1+\delta_e)}{\Gamma_\mu^{(0)}(1+\delta_\mu)}
+ =R_{e/\mu}^{(0)}(1+\delta_e)(1-\delta_\mu)+\mathcal O(\alpha^2)\notag\\
+ &=R_{e/\mu}^{(0)}[1+\delta_e-\delta_\mu]+\mathcal O(\alpha^2).
+ \label{eq:remu-difference}
+\end{align}
+Substituting \eqnref{eq:remu-pion-cancel} for both fractional changes gives
+\begin{equation}
+ R_{e/\mu}=R_{e/\mu}^{(0)}
+ \Bigl[1+\underbrace{2\,\mathrm{Re}(\Delta f_\pi/f_\pi)}_{\text{electron channel}}
+ -\underbrace{2\,\mathrm{Re}(\Delta f_\pi/f_\pi)}_{\text{muon channel}}\Bigr]
+ +\mathcal O(\alpha^2)
+ =R_{e/\mu}^{(0)}+\mathcal O(\alpha^2).
+ \label{eq:remu-zero}
+\end{equation}
+When the photon attaches to the lepton, the correction can depend on
+the lepton mass and need not cancel.
+
+\subsection{Real photon emission and the virtual lepton}
+\label{subsec:remu-real}
+
+A \emph{soft photon} has low energy compared with the energies of the
+charged particles. In this limit its wavelength is long compared with
+the pion size. The two quark contributions reduce at leading order
+to radiation from a particle of charge \(-e\).
+
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[font=\small]
+  \foreach \x/\side in {0/0,7.8/1}{
+   \begin{scope}[xshift=\x cm]
+    \fill (0,0) circle (2pt);
+    \draw[/tikzfeynman/anti fermion] (0,0) -- (2.25,-.86) node[right] {\(\bar\nu_\ell\)};
+    \ifnum\side=0
+     \draw (-2.6,0) node[left] {\(\pi^-(p_\pi)\)} -- (0,0);
+     \draw[/tikzfeynman/fermion] (0,0) -- node[below right] {\(p_\ell+k\)} (1.35,.63);
+     \draw[/tikzfeynman/fermion] (1.35,.63) -- (2.25,1.05) node[right] {\(\ell^-(p_\ell)\)};
+     \draw[/tikzfeynman/photon] (1.35,.63) -- (.36,1.55) node[left] {\(\gamma(k)\)};
+    \else
+     \draw (-2.6,0) node[left] {\(\pi^-(p_\pi)\)} -- (-1.55,0) -- node[below] {\(p_\pi-k\)} (0,0);
+     \draw[/tikzfeynman/photon] (-1.55,0) -- (-.7,1.25) node[right] {\(\gamma(k)\)};
+     \draw[/tikzfeynman/fermion] (0,0) -- (2.25,1.05) node[right] {\(\ell^-(p_\ell)\)};
+    \fi
+   \end{scope}
+  }
+ \end{tikzpicture}
+ \caption{Momentum conservation at the photon vertex. The segment
+ between the weak vertex (dot) and photon emission is a virtual
+ lepton (left) or a virtual pion (right).}
+ \label{fig:remu-soft-lines}
+\end{figure}
+
+Only the external particles in \figref{fig:remu-soft-lines} must be on shell.
+
+\begingroup
+\clubpenalty=10000
+The intermediate lepton carries the combined four-momentum of the
+outgoing lepton and photon. For an angle \(\theta\) between them,
+its propagator denominator is
+\begin{align}
+ p_\ell^2&=m_\ell^2,\qquad k^2=0,\notag\\
+ (p_\ell+k)^2-m_\ell^2
+ &=p_\ell^2-m_\ell^2+2p_\ell\cdot k+k^2\notag\\
+ &=2E_\gamma(E_\ell-|\mathbf p_\ell|\cos\theta)>0 .
+ \label{eq:remu-propagator}
+\end{align}
+\endgroup
+The lepton mass makes \(E_\ell>|\mathbf p_\ell|\), so the intermediate
+lepton is off shell. Write \(\mathcal W\) for the weak vertex and
+antineutrino spinor. For photon polarization \(\varepsilon\), the
+vertex and propagator give, up to a common phase,
+\begin{align}
+ \not{a}&\equiv\gamma^\mu a_\mu,\qquad
+ \mathcal M_0=\bar u(p_\ell)\mathcal W,\notag\\
+ \mathcal M_{\gamma,\ell}
+ &=-e\,\varepsilon_\mu^*\bar u(p_\ell)\gamma^\mu
+ \frac{\not{p}_\ell+\not{k}+m_\ell}{2p_\ell\cdot k}\mathcal W .
+ \label{eq:remu-lepton-emission}
+\end{align}
+Anticommuting \(\gamma^\mu\) through \(\not{p}_\ell\) and applying
+the Dirac equation to the outgoing spinor gives
+\begin{align}
+ \bar u\gamma^\mu(\not{p}_\ell+\not{k}+m_\ell)
+ &=2p_\ell^\mu\bar u
+ -\underbrace{\bar u(\not{p}_\ell-m_\ell)}_{0}\gamma^\mu
+ +\bar u\gamma^\mu\not{k},\notag\\
+ \mathcal M_{\gamma,\ell}
+ &=-e\frac{p_\ell\cdot\varepsilon^*}{p_\ell\cdot k}\mathcal M_0
+ -e\frac{\varepsilon_\mu^*\bar u\gamma^\mu\not{k}\mathcal W}{2p_\ell\cdot k}.
+ \label{eq:remu-lepton-soft}
+\end{align}
+Factor the photon energy out of its momentum, holding its direction fixed.
+\begin{equation}
+ k=E_\gamma n,\quad n=(1,\hat{\mathbf k}),\qquad
+ \frac{\not{k}}{p_\ell\cdot k}
+ =\frac{E_\gamma\not{n}}{E_\gamma\,p_\ell\cdot n}
+ =\frac{\not{n}}{p_\ell\cdot n}.
+ \label{eq:remu-finite}
+\end{equation}
+Only the first term of \eqnref{eq:remu-lepton-soft} grows as
+\(1/E_\gamma\). We retain just this leading power below. The full
+rate also includes the finite term.
+
+For the outgoing photon, substitute a plane wave into Maxwell's equation,
+\begin{align}
+ A^\mu&=\varepsilon^\mu e^{-ik\cdot x},\qquad
+ F^{\mu\nu}=-i(k^\mu\varepsilon^\nu-k^\nu\varepsilon^\mu)e^{-ik\cdot x},\notag\\
+ \partial_\mu F^{\mu\nu}&=0
+ \quad\Longrightarrow\quad
+ k^2\varepsilon^\nu-k^\nu(k\cdot\varepsilon)=0 .
+ \label{eq:remu-transverse}
+\end{align}
+For a real photon, \(k^2=0\) and \(k^\nu\) is nonzero. Taking the complex
+conjugate of \eqnref{eq:remu-transverse} gives \(k\cdot\varepsilon^*=0\).
+The pion vertex contains the sum of its momenta before and after emission,
+\begin{align}
+ (2p_\pi-k)\cdot\varepsilon^*
+ &=2p_\pi\cdot\varepsilon^*-\underbrace{k\cdot\varepsilon^*}_{0}
+ =2p_\pi\cdot\varepsilon^* .\notag
+\end{align}
+The on-shell conditions apply to the incoming pion and emitted photon,
+\begin{align*}
+ p_\pi^2&=E_\pi^2-|\mathbf p_\pi|^2=m_\pi^2,\qquad
+ k^2=E_\gamma^2-|\mathbf k|^2=0,\\
+ (p_\pi-k)^2-m_\pi^2
+ &=\underbrace{p_\pi^2-m_\pi^2}_{0}
+ -2p_\pi\cdot k+\underbrace{k^2}_{0}=-2p_\pi\cdot k .
+\end{align*}
+In the pion rest frame \(p_\pi\cdot k=m_\pi E_\gamma\).
+Substituting both results gives
+\begin{align}
+ \mathcal M_{\gamma,\pi}
+ &\simeq -e\,\frac{(2p_\pi-k)\cdot\varepsilon^*}{(p_\pi-k)^2-m_\pi^2}\mathcal M_0
+ =-e\,\frac{2p_\pi\cdot\varepsilon^*}{-2p_\pi\cdot k}\mathcal M_0
+ =e\,\frac{p_\pi\cdot\varepsilon^*}{p_\pi\cdot k}\mathcal M_0 .
+ \label{eq:remu-pion-soft}
+\end{align}
+Adding the two emission amplitudes gives
+\begin{equation}
+ \mathcal M_\gamma=e\,\mathcal M_0
+ \left(\frac{p_\pi\cdot\varepsilon^*}{p_\pi\cdot k}
+       -\frac{p_\ell\cdot\varepsilon^*}{p_\ell\cdot k}\right)
+ +\mathcal O(E_\gamma^0).
+ \label{eq:remu-soft-amplitude}
+\end{equation}
+
+\subsection{Cancellation of the low-energy divergence}
+
+A soft photon has energy below a scale \(E_s\) chosen much smaller
+than the charged particle energies. We introduce a temporary lower
+cutoff \(\lambda\). In this subsection we keep only the terms
+proportional to \(\ln(E_s/\lambda)\) and show why they cancel.
+We mark these terms with a superscript \(\log\). The finite terms
+are part of the full rate.
+
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[font=\small]
+  % Same local vertex and external lines as in the soft-emission figure.
+  \foreach \x/\y/\kind in {5/0/1,10/0/2,2.5/-3.45/3,7.5/-3.45/4,12.5/-3.45/5}{
+   \begin{scope}[shift={(\x,\y)}]
+    \draw (-1.57,0) node[left] {\(\pi^-\)} -- (0,0);
+    \draw[/tikzfeynman/fermion] (0,0) -- (1.47,.65) node[right] {\(\ell^-\)};
+    \draw[/tikzfeynman/anti fermion] (0,0) -- (1.47,-.65) node[right] {\(\bar\nu_\ell\)};
+    \fill (0,0) circle (1.7pt);
+    \ifcase\kind
+    \or
+     \draw[/tikzfeynman/photon] (-.86,0) -- (.16,1.04) node[right] {\(\gamma\)};
+    \or
+     \draw[/tikzfeynman/photon] (1.12,.495) -- (.04,1.08) node[left] {\(\gamma\)};
+    \or
+     \draw[/tikzfeynman/photon] (-1.42,0) .. controls (-1.5,1.25) and (-.18,1.25) .. (-.24,0);
+     \node at (-.83,1.28) {\(\gamma^*\)};
+    \or
+     \draw[/tikzfeynman/photon] (-1.03,0) .. controls (-1.03,1.35) and (1.09,1.35) .. (1.09,.482);
+     \node at (0,.64) {\(\gamma^*\)};
+    \or
+     \draw[/tikzfeynman/photon] (.17,.075) .. controls (-.06,1.25) and (1.42,1.59) .. (1.32,.584);
+     \node at (.02,.96) {\(\gamma^*\)};
+    \fi
+   \end{scope}
+  }
+  \node at (7.5,1.78) {\textbf{One real photon}\quad
+    One photon vertex\quad Square the sum of the amplitudes};
+  \node at (7.5,0) {\Large \(+\)};
+  \draw[black!30] (0,-1.04) -- (15,-1.04);
+  \node at (7.5,-1.53) {\textbf{No real photon}\quad
+    Two photon vertices\quad Interfere the sum with the tree amplitude};
+  \foreach \x in {5,10} \node at (\x,-3.45) {\Large \(+\)};
+ \end{tikzpicture}
+ \caption{Soft photon contributions at order \(\alpha\). The dot is the
+ weak vertex. Above, emission from the pion or lepton. Below, the pion
+ self-energy, photon exchange and lepton self-energy.}
+ \label{fig:remu-soft-sum}
+\end{figure}
+
+\noindent\textbf{One real photon.}
+For \(\lambda<E_\gamma<E_s\), neglecting recoil gives
+\begin{equation}
+ \dd\Phi_3\simeq\dd\Phi_2\,\frac{\dd^3\mathbf k}{(2\pi)^3\,2E_\gamma}
+ =\dd\Phi_2\,\frac{E_\gamma\,\dd E_\gamma\,\dd\Omega}{2(2\pi)^3}.
+ \label{eq:remu-photon-space}
+\end{equation}
+Insert this measure and \eqnref{eq:remu-soft-amplitude} into
+\eqnref{eq:history-inclusive}. The two-body integral gives the tree
+rate. With \(k=E_\gamma n\), the divergent part is
+\begin{align}
+ \frac{\Delta\Gamma_{\ell,\rm real}^{\log}}{\Gamma_\ell^{(0)}}
+ &=\underbrace{\frac{e^2}{2(2\pi)^3}\int\dd\Omega
+ \sum_{\rm pol.}\left|
+ \frac{p_\pi\cdot\varepsilon^*}{p_\pi\cdot n}
+ -\frac{p_\ell\cdot\varepsilon^*}{p_\ell\cdot n}
+ \right|^2}_{C_\ell}
+ \int_\lambda^{E_s}\frac{E_\gamma\,\dd E_\gamma}{E_\gamma^2}\notag\\
+ &=C_\ell\ln\frac{E_s}{\lambda}.
+ \label{eq:remu-soft}
+\end{align}
+
+\noindent\textbf{Why introduce photon states?}
+The virtual diagrams change the probability of emitting no photons.
+To relate that change to \eqnref{eq:remu-soft}, we describe both
+outcomes with the same interaction and check it against
+\eqnref{eq:remu-soft-amplitude}.
+
+Neglect recoil as in \eqnref{eq:remu-photon-space}. The charge
+\(-e\) follows the pion trajectory until the decay at \(t=0\) and
+the lepton trajectory afterwards. Its interaction with the radiation
+field is \cite[Secs.~2.1--2.2]{hirai_soft_current}
+\begin{equation}
+ x^\mu(t)=\frac{p^\mu}{E}t,\qquad
+ H_I(t)=-e\left(A^0-\frac{\mathbf p}{E}\cdot\mathbf A\right)_{x(t)}
+       =-e\,\frac{p\cdot A(x(t))}{E},\qquad
+ p=\begin{cases}p_\pi&t<0,\\p_\ell&t>0.\end{cases}
+ \label{eq:remu-source}
+\end{equation}
+Each mode \(\gamma\) specifies a momentum \(k\) and polarization
+\(\varepsilon\). Sum over both polarizations and integrate with the
+photon measure in \eqnref{eq:remu-photon-space}. The field annihilates
+a photon through \(a_\gamma\) or creates one through \(a_\gamma^\dagger\),
+\begin{align}
+ A^\mu(x)&=\sum_\gamma\left[
+ \varepsilon^\mu a_\gamma e^{-ik\cdot x}
+ +\varepsilon^{\mu *}a_\gamma^\dagger e^{ik\cdot x}\right],\notag\\
+ a_\gamma|0\rangle&=0,\qquad
+ a_\gamma^\dagger|0\rangle=|\gamma\rangle,\qquad
+ \langle\gamma|A^\mu(x)|0\rangle=\varepsilon^{\mu *}e^{ik\cdot x}.
+ \label{eq:remu-field}
+\end{align}
+
+\noindent\textbf{From the interaction to \(U_1\) and \(U_2\).}
+Let \(U(t)\) evolve the photon state from the distant past.
+Integrating the interaction-picture Schrödinger equation gives
+\begin{equation}
+ i\frac{\dd U(t)}{\dd t}=H_I(t)U(t),\qquad
+ U(t)=1-i\int_{-\infty}^t\dd t_1\,H_I(t_1)U(t_1).
+ \label{eq:remu-evolution}
+\end{equation}
+Insert the right side for \(U(t_1)\) and take the final time to
+infinity. Each insertion adds one photon vertex,
+\begin{align}
+ U&=1+U_1+U_2+\cdots,\notag\\
+ U_1&=-i\int_{-\infty}^\infty\dd t_1\,H_I(t_1),\qquad
+ U_2=(-i)^2\int_{-\infty}^\infty\dd t_1
+ \int_{-\infty}^{t_1}\dd t_2\,H_I(t_1)H_I(t_2).
+ \label{eq:remu-unitary}
+\end{align}
+Substitute \eqnref{eq:remu-field} into \eqnref{eq:remu-source}
+and then into \(U_1\). Only the creation term survives on the vacuum,
+\begin{equation}
+ U_1|0\rangle=\sum_\gamma|\gamma\rangle
+ \underbrace{ie\int_{-\infty}^{\infty}\dd t\,
+ \frac{p\cdot\varepsilon^*}{E}\,e^{i(p\cdot k/E)t}}
+ _{\langle\gamma|U_1|0\rangle}.
+ \label{eq:remu-create}
+\end{equation}
+
+\noindent\textbf{Recovering the two emission diagrams.}
+Split the integral at \(t=0\). For convergence insert \(e^{-\eta|t|}\)
+and let \(\eta\to0^+\). With \(\omega=p\cdot k/E\),
+\begin{align}
+ \int_{-\infty}^0 e^{(i\omega+\eta)t}\dd t
+ &=\frac{1}{i\omega+\eta}\longrightarrow-\frac{i}{\omega},\notag\\
+ \int_0^\infty e^{(i\omega-\eta)t}\dd t
+ &=-\frac{1}{i\omega-\eta}\longrightarrow+\frac{i}{\omega}.
+ \label{eq:remu-time}
+\end{align}
+Use \(p_\pi\) before the decay and \(p_\ell\) afterwards. The energy factors cancel,
+\begin{align}
+ \langle\gamma|U_1|0\rangle
+ &=ie\left[
+ \frac{p_\pi\cdot\varepsilon^*}{E_\pi}\frac{-iE_\pi}{p_\pi\cdot k}
+ +\frac{p_\ell\cdot\varepsilon^*}{E_\ell}\frac{iE_\ell}{p_\ell\cdot k}
+ \right]\notag\\
+ &=e\left(\frac{p_\pi\cdot\varepsilon^*}{p_\pi\cdot k}
+ -\frac{p_\ell\cdot\varepsilon^*}{p_\ell\cdot k}\right).
+ \label{eq:remu-emission-factor}
+\end{align}
+This is precisely the coefficient of \(\mathcal M_0\) in
+\eqnref{eq:remu-soft-amplitude}. The two time intervals reproduce
+the two diagrams in the upper row of \figref{fig:remu-soft-sum}.
+
+\noindent\textbf{Returning to the vacuum.}
+In \(U_2\), \(H_I(t_2)\) acts first. Its creation term leaves one
+photon. Of the two possibilities at \(t_1>t_2\), only reabsorption
+returns the state to the vacuum,
+\begin{equation*}
+ \langle0|a_\gamma a^\dagger_\gamma|0\rangle=1,\qquad
+ \langle0|a^\dagger_{\gamma'}a^\dagger_\gamma|0\rangle=0
+ \qquad\text{for normalized modes}.
+\end{equation*}
+Summing over the intermediate photon states gives
+\begin{equation}
+ \langle0|U_2|0\rangle
+ =(-i)^2\int_{-\infty}^\infty\dd t_1\int_{-\infty}^{t_1}\dd t_2
+ \sum_\gamma\langle0|H_I(t_1)|\gamma\rangle
+ \langle\gamma|H_I(t_2)|0\rangle .
+ \label{eq:remu-reabsorb}
+\end{equation}
+Both vertices can lie before the decay, on opposite sides of it,
+or after it. These are the three diagrams in the lower row.
+
+With recoil neglected the weak vertex has the same amplitude
+\(\mathcal M_0\) for each photon state. Evolution before and after
+the decay therefore gives, for a final photon state \(f\),
+\begin{equation}
+ \langle f|U_{\rm after}\,\mathcal M_0\,U_{\rm before}|0\rangle
+ =\mathcal M_0\langle f|U_{\rm after}U_{\rm before}|0\rangle
+ =\mathcal M_0\langle f|U|0\rangle .
+ \label{eq:remu-factorization}
+\end{equation}
+Selecting the one-photon and vacuum terms, respectively, gives
+\begin{align}
+ \mathcal M_\gamma&\simeq\mathcal M_0\langle\gamma|U_1|0\rangle,\notag\\
+ \mathcal M_0+\mathcal M_{\rm virtual}^{\rm soft}
+ &\simeq\mathcal M_0\big[1+\langle0|U_2|0\rangle\big].
+ \label{eq:remu-soft-factors}
+\end{align}
+Subtract the tree amplitude in the second line. Substituting in
+\eqnref{eq:history-inclusive} and dividing by the tree rate gives
+\begin{align}
+ \frac{\Delta\Gamma_{\ell,\rm real}^{\log}}{\Gamma_\ell^{(0)}}
+ &=\sum_\gamma|\langle\gamma|U_1|0\rangle|^2,\notag\\
+ \frac{\Delta\Gamma_{\ell,\rm virtual}^{\log}}{\Gamma_\ell^{(0)}}
+ &=2\,\mathrm{Re}\langle0|U_2|0\rangle .
+ \label{eq:remu-soft-rates}
+\end{align}
+
+\noindent\textbf{Origin of the minus sign.}
+Conservation of probability requires \(U^\dagger U=1\).
+Multiplying the series in \eqnref{eq:remu-unitary} gives
+\begin{align}
+ 1&=(1+U_1^\dagger+U_2^\dagger+\cdots)(1+U_1+U_2+\cdots)\notag\\
+ &=1+\underbrace{U_1+U_1^\dagger}_{\text{order }e}
+ +\underbrace{U_2+U_2^\dagger+U_1^\dagger U_1}_{\text{order }e^2}
+ +\mathcal O(e^3).
+ \label{eq:remu-unitary-product}
+\end{align}
+The order \(e^2\) terms sum to zero. Taking their vacuum matrix element gives
+\begin{align}
+ \langle0|U_2|0\rangle+\langle0|U_2^\dagger|0\rangle
+ &=-\langle0|U_1^\dagger U_1|0\rangle,\notag\\
+ 2\,\mathrm{Re}\langle0|U_2|0\rangle
+ &=-\sum_\gamma
+ \langle0|U_1^\dagger|\gamma\rangle\langle\gamma|U_1|0\rangle\notag\\
+ &=-\sum_\gamma|\langle\gamma|U_1|0\rangle|^2 .
+ \label{eq:remu-unitarity}
+\end{align}
+The middle line sums over the one-photon states created by \(U_1\).
+By \eqnref{eq:remu-soft-rates} the virtual correction is therefore
+minus the real correction. Substituting \eqnref{eq:remu-soft} gives
+\begin{equation}
+ \frac{\Delta\Gamma_{\ell,\rm real}^{\log}+\Delta\Gamma_{\ell,\rm virtual}^{\log}}{\Gamma_\ell^{(0)}}
+ =\underbrace{C_\ell\ln\frac{E_s}{\lambda}}_{\rm real}
+ -\underbrace{C_\ell\ln\frac{E_s}{\lambda}}_{\rm virtual}=0 .
+ \label{eq:remu-ir-cancel}
+\end{equation}
+The cutoff cancels in each channel. Finite terms remain
+\cite[Eqs.~(14)--(17)]{kinoshita_history}.
+
+\subsection{The pointlike pion correction}
+\label{subsec:remu-point}
+
+\noindent\textbf{Which mass enters the weak vertex?}
+A different logarithm comes from the lepton mass in the weak amplitude. At tree level, momentum conservation and the Dirac
+equations for the lepton and massless antineutrino give
+\begin{align}
+ p_\pi^\mu\bar u_\ell\gamma_\mu P_L v_\nu
+ &=\bar u_\ell(\not{p}_\ell+\not{p}_\nu)P_L v_\nu\notag\\
+ &=m_\ell\bar u_\ell P_L v_\nu+
+ \bar u_\ell P_R\underbrace{\not{p}_\nu v_\nu}_{0}.
+ \label{eq:remu-mass-vertex}
+\end{align}
+Here \(P_R=1-P_L\). The momentum \(p_\pi^\mu\) comes from a
+derivative acting on the pion field. With electromagnetism included,
+integration by parts moves the covariant derivative \(D_\mu\) onto
+the lepton current. The massless neutrino term vanishes as above.
+The conjugate lepton equation of motion then gives
+\cite[Eqs.~(18)--(22)]{kinoshita_history}
+\begin{equation}
+ -i(D_\mu\bar\ell)\gamma^\mu P_L\nu_\ell
+ =m_{\ell,0}\bar\ell P_L\nu_\ell .
+ \label{eq:remu-bare}
+\end{equation}
+The parameter in this field equation is the bare mass \(m_{\ell,0}\).
+The measured mass \(m_\ell\) includes a shift from the loop in
+\figref{fig:remu-self-energy}.
+
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[font=\small]
+  \draw[/tikzfeynman/fermion] (-3.3,0) -- node[below] {\(p_\ell\)} (-1.36,0);
+  \draw[/tikzfeynman/fermion] (-1.36,0) -- node[below] {\(q\)} (1.36,0);
+  \draw[/tikzfeynman/fermion] (1.36,0) -- node[below] {\(p_\ell\)} (3.3,0);
+  \draw[/tikzfeynman/photon] (-1.36,0) .. controls (-1.36,1.64) and (1.36,1.64) .. (1.36,0);
+  \node at (0,.72) {\(\gamma^*(p_\ell-q)\)};
+  \foreach \x in {-1.36,1.36} \fill (\x,0) circle (1.6pt);
+ \end{tikzpicture}
+ \caption{Lepton self-energy. The intermediate lepton and photon
+ share the external momentum \(p_\ell\). The loop integral sums over
+ the four-momentum \(q\) carried by the intermediate lepton.}
+ \label{fig:remu-self-energy}
+\end{figure}
+
+\noindent\textbf{The one-loop mass shift.}
+The self-energy \(\Sigma\) enters the inverse lepton propagator
+with a minus sign. At the physical mass the inverse propagator
+annihilates the external spinor,
+\begin{equation}
+ (\not{p}_\ell-m_{\ell,0}-\Sigma)u_\ell=0
+ \quad\Longrightarrow\quad
+ (m_\ell-m_{\ell,0})u_\ell=\Sigma(p_\ell)u_\ell .
+ \label{eq:remu-pole}
+\end{equation}
+In Feynman gauge the two photon vertices supply the gamma matrices,
+and the two internal lines of \figref{fig:remu-self-energy} supply
+the propagators \cite[Sec.~11, Eqs.~(11.25)--(11.31)]{eichmann_qft}.
+Omitting the infinitesimal \(i0\) in each denominator,
+\begin{equation}
+ \Sigma(p_\ell)=-i e^2\int\frac{\dd^4q}{(2\pi)^4}
+ \frac{\gamma^\mu(\not{q}+m_\ell)\gamma_\mu}
+ {\underbrace{(p_\ell-q)^2}_{\rm photon}
+  \underbrace{(q^2-m_\ell^2)}_{\rm lepton}} .
+ \label{eq:remu-sigma}
+\end{equation}
+To combine the two denominators, weight the photon denominator by
+\(x\) and the lepton denominator by \(1-x\). Completing the square
+with \(p_\ell^2=m_\ell^2\) gives
+\begin{align}
+ \frac{1}{AB}&=\int_0^1\frac{\dd x}{[xA+(1-x)B]^2},\notag\\
+ x(p_\ell-q)^2+(1-x)(q^2-m_\ell^2)
+ &=(q-xp_\ell)^2-(1-x)^2m_\ell^2 .
+ \label{eq:remu-combine}
+\end{align}
+
+Shift the integration variable to \(r=q-xp_\ell\). The denominator
+is even in \(r\), so the term linear in \(r\) integrates to zero.
+Using the four-dimensional gamma matrix identities in the numerator,
+\begin{align}
+ \gamma^\mu(\not q+m_\ell)\gamma_\mu
+ &=-2\not r-2x\not p_\ell+4m_\ell,\notag\\
+ (-2x\not p_\ell+4m_\ell)u_\ell
+ &=(4-2x)m_\ell u_\ell .
+ \label{eq:remu-self-numerator}
+\end{align}
+Rotate the loop energy to the imaginary axis, \(r^0=i r_4\).
+The measure contributes \(i\), cancelling the \(-i\) in
+\eqnref{eq:remu-sigma}. Write \(Q\) for the length of the resulting
+Euclidean four-vector. Integrating over its directions gives
+\(\dd^4r_E=2\pi^2 Q^3\dd Q\). With a common upper cutoff \(\Lambda\),
+\begin{equation}
+ \frac{m_\ell-m_{\ell,0}}{m_\ell}
+ =\frac{e^2\,2\pi^2}{(2\pi)^4}\int_0^1(4-2x)\,\dd x
+ \int_0^\Lambda\frac{Q^3\,\dd Q}{[Q^2+(1-x)^2m_\ell^2]^2}
+ \quad\text{at one loop}.
+ \label{eq:remu-radial}
+\end{equation}
+To integrate over \(Q\), set \(a=(1-x)^2m_\ell^2\) and
+\(s=Q^2+a\). Then \(Q^3\dd Q=(s-a)\dd s/2\), and
+\begin{align}
+ \int_0^\Lambda\frac{Q^3\,\dd Q}{(Q^2+a)^2}
+ &=\frac12\int_a^{\Lambda^2+a}\left(\frac1s-\frac{a}{s^2}\right)\dd s
+ =\frac12\left[\ln\frac{s}{a}+\frac{a}{s}\right]_a^{\Lambda^2+a}\notag\\
+ &=\ln\frac{\Lambda}{m_\ell}-\ln(1-x)-\frac12
+ +\mathcal O(m_\ell^2/\Lambda^2).
+ \label{eq:remu-radial-log}
+\end{align}
+Keeping the cutoff logarithm and solving for the bare mass gives
+\begin{align}
+ \frac{m_{\ell,0}}{m_\ell}-1
+ &\simeq -\frac{4\pi\alpha}{8\pi^2}
+ \underbrace{\int_0^1(4-2x)\,\dd x}_{[4x-x^2]_0^1=3}
+ \ln\frac{\Lambda}{m_\ell}\notag\\
+ &=-\frac{3\alpha}{2\pi}\ln\frac{\Lambda}{m_\ell}.
+ \label{eq:remu-mass-loop}
+\end{align}
+
+\noindent\textbf{From the mass shift to the ratio.}
+The mass multiplies the amplitude, so the rate contains its square.
+As in \eqnref{eq:remu-pion-cancel}, the linear term acquires a factor of two,
+\begin{equation}
+ \left(\frac{m_{\ell,0}}{m_\ell}\right)^2-1
+ \simeq 2\left(\frac{m_{\ell,0}}{m_\ell}-1\right)
+ \simeq-\frac{3\alpha}{\pi}\ln\frac{\Lambda}{m_\ell}.
+ \label{eq:remu-rate-log}
+\end{equation}
+Substituting the electron and muon terms into \eqnref{eq:remu-difference}
+removes the common cutoff \cite{berman_pion,kinoshita_pion},
+\begin{align}
+ (\delta_e-\delta_\mu)_{\rm log}
+ &=-\frac{3\alpha}{\pi}
+ \left(\ln\frac{\Lambda}{m_e}-\ln\frac{\Lambda}{m_\mu}\right)\notag\\
+ &=-\frac{3\alpha}{\pi}\ln\frac{m_\mu}{m_e}\simeq -3.715\%.
+ \label{eq:history-log}
+\end{align}
+
+\noindent\textbf{Finite terms.}
+Cirigliano and Rosell integrate over all real photon energies and
+virtual momenta, retaining terms such as the second term of
+\eqnref{eq:remu-lepton-soft}. Their published result uses a
+dimensionless function \(F\) \cite[Eqs.~(96)--(97)]{cirigliano_rosell_details},
+\begin{equation}
+ z_\ell=\frac{m_\ell^2}{m_\pi^2},\qquad
+ (\delta_e-\delta_\mu)_{\rm point}
+ =\frac{\alpha}{\pi}\,[F(z_e)-F(z_\mu)] .
+ \label{eq:remu-z}
+\end{equation}
+The first term of \(F\) reproduces the logarithm just derived,
+\begin{equation}
+ \frac{\alpha}{\pi}\left(\frac32\ln z_e-\frac32\ln z_\mu\right)
+ =\frac{3\alpha}{2\pi}\ln\frac{m_e^2}{m_\mu^2}
+ =-\frac{3\alpha}{\pi}\ln\frac{m_\mu}{m_e}.
+ \label{eq:remu-z-log}
+\end{equation}
+For the remaining terms the dilogarithm is defined by
+\begin{equation}
+ \operatorname{Li}_2(y)=-\int_0^y\frac{\ln(1-t)}{t}\,\dd t .
+ \label{eq:remu-dilog}
+\end{equation}
+The full pointlike function is \cite[Eq.~(97)]{cirigliano_rosell_details}
+\begin{align}
+ F(z)&=\frac32\ln z+\frac{13-19z}{8(1-z)}
+ -\frac{(8-5z)z\ln z}{4(1-z)^2}\notag\\
+ &\quad-\left(2+\frac{1+z}{1-z}\ln z\right)\ln(1-z)
+ -2\frac{1+z}{1-z}\operatorname{Li}_2(1-z).
+ \label{eq:remu-function}
+\end{align}
+Using the measured masses \cite{PDG2024} gives
+\begin{center}
+ \small
+ \begin{tabular}{lrrrr}
+ \toprule
+ Lepton & \(z_\ell\) & \(\tfrac32\ln z_\ell\) & Remaining terms & \(F(z_\ell)\)\\
+ \midrule
+ Electron & \(1.34046\times10^{-5}\) & \(-16.8299\) & \(-1.6645\) & \(-18.4943\)\\
+ Muon & \(0.573088\) & \(-0.8351\) & \(-0.7454\) & \(-1.5805\)\\
+ \bottomrule
+ \end{tabular}
+\end{center}
+Substituting the last column into \eqnref{eq:remu-z} gives
+\begin{equation}
+ (\delta_e-\delta_\mu)_{\rm point}
+ \simeq\frac{-18.4943-(-1.5805)}{137.036\,\pi}
+ \simeq -3.929\%.
+ \label{eq:remu-pointlike}
+\end{equation}
+This result already includes the leading logarithm. The finite terms
+shift the ratio by a further \(-0.214\) percentage points.
+
+
+\subsection{Pion structure in virtual exchange and real emission}
+\label{subsec:remu-interference}
+
+The pointlike calculation treats the pion as a single charge.
+When a photon probes the quarks inside the pion, the decay amplitude
+also depends on how much momentum the photon carries. This dependence
+is described by pion form factors \cite{desiderio_radiative}.
+
+For real emission, split the amplitude into the radiation predicted
+for a point charge (inner bremsstrahlung, IB) and the additional
+structure-dependent part (SD). Both produce the same final state,
+so they interfere,
+\begin{align}
+ \mathcal M_\gamma&=\mathcal M_{\rm IB}+\mathcal M_{\rm SD},\notag\\
+ |\mathcal M_\gamma|^2
+ &=|\mathcal M_{\rm IB}|^2
+ +2\,\mathrm{Re}(\mathcal M_{\rm IB}^*\mathcal M_{\rm SD})
+ +|\mathcal M_{\rm SD}|^2 .
+ \label{eq:remu-pion-structure}
+\end{align}
+The first term is already in \eqnref{eq:remu-pointlike}.
+Cirigliano and Rosell calculate the interference together with the
+change in virtual photon exchange between the pion and lepton.
+They use chiral perturbation theory, an expansion in the momenta
+and masses of the light particles \cite[Secs.~4, 7--8]{cirigliano_rosell_details}.
+Their combined result is the second row of \tabref{tab:remu-corrections}.
+
+\subsection{The squared structure-dependent amplitude}
+\label{subsec:remu-squared}
+
+The last term of \eqnref{eq:remu-pion-structure} matters especially for
+electrons. In two-body decay angular momentum conservation forces
+the electron into the helicity state disfavored by the weak current.
+A photon can carry angular momentum, so the structure-dependent
+amplitude can produce the favored helicity. Its rate escapes the
+electron mass suppression of the two-body rate. The third row of
+\tabref{tab:remu-corrections} uses the published integral of this term
+over the three-body phase space \cite[Eq.~(94) and Sec.~8]{cirigliano_rosell_details}.
+
+\subsection{Higher orders in the electromagnetic coupling}
+\label{subsec:remu-higher}
+
+Each additional electromagnetic loop introduces another power of
+\(\alpha\), but can also produce another logarithm of the muon-to-electron
+mass ratio. Marciano and Sirlin summed the leading powers
+of this logarithm \cite{marciano_sirlin}. The fourth row of
+\tabref{tab:remu-corrections} includes only the part beyond first order,
+since \eqnref{eq:history-log} already contributes to the pointlike
+result \cite[Eq.~(14)]{cirigliano_rosell_2007}.
+
+
+\FloatBarrier
+\ifdim\dimexpr\pagegoal-\pagetotal\relax<26\baselineskip\newpage\fi
+\subsection{Combining the corrections}
+
+We use the published corrections and uncertainties collected by
+Bryman et al.~\cite[Sec.~2.1.1]{Bryman:2022hga}. The first three
+terms are first order in \(\alpha\). The last starts at \(\alpha^2\).
+\begin{table}[!htb]
+  \centering
+  \caption{Published fractional changes to the tree-level ratio \cite[Sec.~2.1.1]{Bryman:2022hga}.}
+  \label{tab:remu-corrections}
+  \small\renewcommand{\arraystretch}{1.0}
+  \begin{tabular}{lr}
+    \toprule
+    Contribution & Change (\%)\\
+    \midrule
+    Pointlike pion, including the nonlogarithmic terms (\ref{subsec:remu-point}) & \(-3.929\)\\
+    Virtual pion structure and real interference (\ref{subsec:remu-interference}) & \(+0.053(11)\)\\
+    Squared structure-dependent amplitude (\ref{subsec:remu-squared}) & \(+0.073(3)\)\\
+    Higher-order electromagnetic logarithms (\ref{subsec:remu-higher}) & \(+0.055(3)\)\\
+    \midrule
+    Total from the rounded entries & \(-3.748\)\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Adding the four percentage changes and converting to a fraction gives
+\begin{equation}
+ \frac{-3.929+0.053+0.073+0.055}{100}=-0.03748 .
+ \label{eq:remu-sum}
+\end{equation}
+The rounded estimate and the published result~\cite[Eq.~(4)]{Bryman:2022hga} are
+\begin{align}
+ R_{e/\mu}^{(0)}(1-0.03748)&\simeq 1.283346\times10^{-4}(0.96252)\simeq 1.2352\times10^{-4},
+ \label{eq:history-shift}\\
+ R_{e/\mu}^{\rm SM}&=1.23524(15)\times10^{-4}.
+ \label{eq:history-sm}
+\end{align}
+\FloatBarrier
+\endgroup

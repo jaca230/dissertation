@@ -1,6 +1,52 @@
 \subsection{History of the \texorpdfstring{\(R_{e/\mu}\)}{Re/mu} Measurement}
 \label{subsec:measurement-history}
 
+In May 1947, Lattes and collaborators reported the discovery of the
+charged pion in nuclear emulsions exposed to cosmic rays
+\cite{lattes_discovery}. Where one particle stopped, a second track
+began. \figref{fig:history-emulsion} shows an example published that
+October. The nearly uniform range of the secondary particles was
+evidence for the decay of a stopped pion into a muon and an unseen
+particle \cite{lattes_tracks}.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[font=\small]
+    \definecolor{piontrack}{HTML}{A94300}
+    \definecolor{muontrack}{HTML}{552469}
+    \node[anchor=south west,inner sep=0] (plate) at (0,0)
+      {\includegraphics[width=\linewidth,trim=20 80 20 280,clip]{../resources/figures/chapters/01_introduction/history/lattes1947-fig1.jpg}};
+    % Coordinates relative to the clipped plate. Keep the silver grains visible.
+    \begin{scope}[x={(plate.south east)},y={(plate.north west)},
+      pointer/.style={->,>=stealth,thick,preaction={draw=white,line width=2pt}},
+      tag/.style={fill=white,inner sep=2pt}]
+      \draw[pointer,piontrack] (.065,.90) node[tag,above]{Incoming \(\pi\)} -- (.131,.615);
+      \draw[pointer,piontrack] (.238,.065) node[tag,below]{Pion stop} -- (.309,.196);
+      \draw[piontrack,thick] (.316,.209) circle[radius=5pt];
+      \draw[pointer,muontrack] (.522,.46) node[tag,above]{Outgoing \(\mu\)} -- (.404,.227);
+      \draw[pointer,muontrack] (.665,.96) node[tag,above]{Same \(\mu\), continued} -- (.59,.72);
+      \draw[pointer,muontrack] (.937,.945) node[tag,above]{Muon stop} -- (.934,.67);
+      \draw[pointer,muontrack] (.873,.065) node[tag,below]{Continues at \(a\)} -- (.921,.177);
+      \draw[pointer,muontrack] (.245,.995) node[tag,above]{Resume at \(a\)} -- (.179,.754);
+    \end{scope}
+  \end{tikzpicture}
+  \caption{A pion decaying to a muon in nuclear emulsion. The pion stops
+  at the circled bend. The muon travels to the right along the lower
+  strip and continues from the left of the upper strip at \(a\).
+  The neutrino leaves no track. Observation by I.~Powell, reproduced with annotations from
+  Lattes et al.~\cite[Fig.~1, p.~454]{lattes_tracks}.}
+  \label{fig:history-emulsion}
+\end{figure}
+
+Could a pion also decay directly into an electron or positron?
+If so, what determined how often it did so relative to decay into a muon?
+
+Early searches appeared to exclude even the small electronic decay
+rate predicted for an axial-vector interaction. As the theory of the
+weak interaction developed, this discrepancy prompted new searches
+that established the electronic mode
+(Appendix~\ref{sec:remu-history}).
+
 In 1958, Fazzini and collaborators at CERN and Impeduglia and
 collaborators from Columbia University independently reported evidence
 for \(\pi^+\to e^+\nu_e\) \cite{fazzini_1958,impeduglia_1958}.
@@ -20,12 +66,14 @@ muonic decays \cite{fazzini_1958}.
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{../resources/figures/generated/history/discovery.pdf}
-  \caption{Two approaches to identifying the electronic decay in 1958.
-  (a) The CERN telescope measured positron range perpendicular to the
-  beam \cite[Fig.~1]{fazzini_1958}. (b) Illustrative tracks in the
-  Columbia hydrogen bubble chamber show the extra muon segment in a
-  sequential decay \cite[Figs.~1--2]{impeduglia_1958}. The apparatus
-  and tracks are schematic.}
+  \caption{The 1958 experiments (left) and schematic events (right).
+  (a) CERN apparatus and pulses reproduced from Fazzini et al.\ \cite[Fig.~1]{fazzini_1958}. Both inset events reached counter 12.
+  The sketches illustrate a thick graphite setting where a lower-energy
+  positron from muon decay stops short. The NaI crystal sits behind the
+  electron telescope. (b) Hydrogen bubble chamber photograph reproduced
+  from Impeduglia et al.\ \cite[Fig.~1]{impeduglia_1958}. The circles
+  identify a direct decay (A) and a sequential decay (B). The sketches
+  highlight the intermediate muon track in B.}
   \label{fig:history-discovery}
 \end{figure}
 
@@ -59,16 +107,14 @@ muon decay. Their summed energy could fall under the direct decay peak
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{../resources/figures/generated/history/acceptance.pdf}
-  \caption{Calorimeter acceptance in the early 1990s. (a) The dashed
-  lines indicate the limited range of directions accepted by the TRIUMF
-  telescope. (b) The Bern--PSI calorimeter could record energy in
-  several crystals from a single radiative muon decay. The positron
-  and photon paths are illustrative. The layouts are schematic
-  \cite[Figs.~1--2]{pocanic_rare_decays_2014}.}
+  \caption{Calorimeter acceptance. Left, apparatus drawings from
+  Po{\v{c}}ani{\'c} et al.\ \cite[Figs.~1 and~2]{pocanic_rare_decays_2014}.
+  (a) Dashed lines bound TINA's positron acceptance \cite{britton_1992}.
+  (b) With the Bern--PSI BGO walls in place, a positron and photon from
+  one radiative muon decay can strike opposite walls \cite{czapek_1993}.}
   \label{fig:history-acceptance}
 \end{figure}
 
-\FloatBarrier
 The PIENU experiment at TRIUMF used both positron energy and decay
 time to separate the two decay chains. Pions stopped in a
 plastic scintillator target. A NaI(Tl) crystal surrounded by CsI crystals
@@ -85,6 +131,18 @@ distributions above and below the cut simultaneously
   \times 10^{-4}.
   \label{eq:remu-pienu}
 \end{equation}
+
+\begin{figure}[!bp]
+  \centering
+  \includegraphics[width=\textwidth]{../resources/figures/generated/history/containment.pdf}
+  \caption{Positron showers (blue). (a) PIENU's CsI rings catch lateral
+  leakage from the NaI(Tl) crystal. (b) In PEN, part of the shower can
+  escape through the back of the CsI array. Drawings at left from
+  Aguilar-Arevalo et al.\ \cite[Fig.~1]{pienu_detector_2015} and
+  Po{\v{c}}ani{\'c} et al.\ \cite[Fig.~3, 2009 configuration]{pocanic_rare_decays_2014},
+  respectively.}
+  \label{fig:history-containment}
+\end{figure}
 
 The largest systematic uncertainty came from the low-energy tail of
 the direct decay. Although the \(\withunit{69.8}{\mega\electronvolt}\)
@@ -104,19 +162,6 @@ than PIENU, but the crystals were only 12 radiation lengths deep.
 Shower leakage extended the low-energy tail well into the muon decay
 spectrum \cite[Appendix~A]{pioneer_proposal_2022}.
 
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics[width=\textwidth]{../resources/figures/generated/history/containment.pdf}
-  \caption{Two approaches to shower containment and acceptance.
-  (a) PIENU surrounded a downstream NaI(Tl) crystal with CsI to catch
-  lateral leakage \cite{pienu_detector_2015}. (b) PEN distributed CsI
-  crystals around the target to cover a larger solid angle
-  \cite[Sec.~2.3]{pocanic_rare_decays_2014}. The cross sections are
-  schematic and use different scales.}
-  \label{fig:history-containment}
-\end{figure}
-
-\FloatBarrier
 Like PEN, the proposed PIONEER calorimeter surrounds the stopping
 target and covers about \(3\pi\) steradians. The design shown in
 \figref{fig:history-pioneer} uses tapered lutetium-yttrium

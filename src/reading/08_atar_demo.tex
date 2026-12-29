@@ -1,0 +1,32 @@
+\chapter{ATAR Demonstrator Tests}
+\section{Measurement Goals}
+\begin{itemize}
+  \item The demonstrator couples the sensor, flex, amplifier and digitizer. Bench tests isolate the electronics, whereas a beam track crosses multiple planes with different pulse sizes and times.
+  \item A single-layer TRIUMF test observed muon decays. The next prototype described by Rohe was intended to resolve both strip views in a multilayer stack at PSI.
+\end{itemize}
+\sources{\atarpaper{6}{Sec.~6}, \href{https://indico.fnal.gov/event/72846/contributions/332532/}{Mazza, single-layer study}.}
+
+\section{Demonstrator Setup}
+\begin{itemize}
+  \item The November 2026 paper describes a planned December \(\pi\)M1 configuration. Its ATAR-8 design uses four double layers, with paired sensors back-to-back and rotated by \(90^\circ\).
+  \item Each \(10\times10\) mm\(^2\) sensor has 48 strips at \(200\,\mu\mathrm{m}\) pitch. Two 16-channel FAST3 chips instrument 32 strips per plane. The outer eight strips on each side are grounded.
+  \item The nominal eight-plane layout therefore has 256 instrumented channels. The design uses roughly \(120\,\mu\mathrm{m}\) sensors, \(300\,\mu\mathrm{m}\) FR-4 frames and \(15\) cm flex circuits. These are design quantities, not a run-by-run live-channel count.
+\end{itemize}
+\sources{\atarpaper{6}{Fig.~3 and Sec.~6}.}
+
+\section{Measurements and Analysis}
+\begin{itemize}
+  \item A stopped pion followed by a muon and positron provides a time-ordered sequence. An intermediate stop or a second pulse on a shared strip distinguishes this topology from a direct decay.
+  \item A \(200\,\mu\mathrm{m}\) strip pitch gives a binary position scale of \(200/\sqrt{12}\simeq58\,\mu\mathrm{m}\) for uniform illumination within a strip. Real residuals also include alignment and reference-track uncertainties.
+  \item For two independent equal-resolution channels, \(\sigma(t_1-t_2)=\sqrt{2}\sigma_t\). A common clock contribution can cancel in the difference. This relation alone cannot establish absolute timing or two-pulse efficiency.
+\end{itemize}
+\sources{\atarpaper{6}{Secs.~3.2 and 6}. Position and timing examples are analytical estimates.}
+
+\section{Comparison with ATAR Requirements}
+\begin{itemize}
+  \item The full design has 48 planes and 4800 channels. The nominal eight-plane demonstrator samples one sixth of the planes and about \(5.3\%\) of the channels, with a smaller active aperture.
+  \item The \(60\,\mu\mathrm{m}\) position, \(200\) ps timing and \(2\) ns pulse-separation figures describe the ATAR design. The November paper predates the December run and provides no measured December efficiencies or resolution distributions.
+  \item The evaluation-board close-pulse result in Chapter 4 tests one part of the chain. It cannot establish integrated track efficiency, missed-muon probability or full-target background rejection.
+\end{itemize}
+\sources{\atarpaper{3}{Secs.~3.2, 5 and 6}.}
+

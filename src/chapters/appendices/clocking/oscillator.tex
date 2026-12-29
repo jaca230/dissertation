@@ -1,0 +1,333 @@
+\section{Building a Colpitts Oscillator}
+\label{sec:clock-colpitts}
+
+\subsection{Set the average current}
+
+The positive supply voltage measured from ground is conventionally
+called \(V_{CC}\). The supply provides energy. The inductor \(L\)
+connects the supply to the collector. It conducts steady current with
+no voltage drop in the ideal model, yet allows the collector voltage
+to oscillate as its current changes.
+
+Use an overbar for the average over one local oscillation period
+\(T\) and lowercase for the deviation from that average. For example,
+\begin{equation}
+ \bar V_B(t)=\frac{1}{T}\int_{t-T/2}^{t+T/2} V_B(t')\,\dd t',
+ \qquad v_B(t)=V_B(t)-\bar V_B(t).
+ \label{eq:clock-ac}
+\end{equation}
+The average can drift slowly. Within one cycle we treat it as
+constant and suppress its time argument. This convention also applies
+to currents. The DC circuit in \figref{fig:clock-bias} sets these
+averages before appreciable oscillation develops.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/bias.pdf}
+  \caption{On the left the divider supplies no base current. Connecting the transistor on the right diverts part of the current through the base. The inductor acts as a wire at DC.}
+  \label{fig:clock-bias}
+\end{figure}
+
+With the base disconnected the current through both resistors is
+the supply voltage divided by their sum. The drop across \(R_2\)
+gives the open-circuit voltage. Once connected, the current through
+\(R_1\) splits at the base.
+\begin{align}
+ V_{\rm open}&=V_{CC}\frac{R_2}{R_1+R_2},\label{eq:clock-divider-bias}\\
+ \frac{V_{CC}-\bar V_B}{R_1}
+ &=\frac{\bar V_B}{R_2}+\bar I_B,\label{eq:clock-base-kcl}\\
+ \bar V_B&=V_{\rm open}-\bar I_B\frac{R_1R_2}{R_1+R_2}.
+ \label{eq:clock-loading}
+\end{align}
+The last term is the voltage lost to base loading. Choose the
+divider current large compared with the base current if the open-circuit
+estimate needs to be accurate.
+
+The emitter resistor converts the remaining voltage into a current.
+The transistor takes the rest of the supply drop.
+\begin{equation}
+ \bar I_E=\frac{\bar V_B-\bar V_{BE}}{R_E},\qquad
+ \bar V_{CE}=V_{CC}-\bar I_E R_E .
+ \label{eq:clock-emitter}
+\end{equation}
+If the current rises, the emitter voltage rises. At fixed base
+voltage this reduces injection and opposes the change.
+
+\subsection{Feed part of the oscillation back to the emitter}
+
+Two capacitors in series provide a connection between them, called
+the tap. With this connection open, both capacitors receive the same
+increment of charge. The voltage change across each is that charge
+divided by its capacitance. Adding the voltages and taking the fraction
+across the lower capacitor gives
+\begin{equation}
+ C_{\rm eff}=\left(\frac{1}{C_1}+\frac{1}{C_2}\right)^{-1},
+ \qquad
+ \frac{v_{\rm tap}}{v_C}=
+ \frac{1/C_2}{1/C_1+1/C_2}=\frac{C_1}{C_1+C_2}.
+ \label{eq:clock-divider}
+\end{equation}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/tap.pdf}
+  \caption{The capacitor pair sets the approximate resonant frequency with \(L\). Connecting its midpoint to the emitter lets transistor current enter the divider. The diamond represents the changing collector current. Ground symbols here denote points held at constant voltage during a cycle.}
+  \label{fig:clock-tap}
+\end{figure}
+
+Connect the midpoint to the emitter as in \figref{fig:clock-tap}.
+A rising collector voltage now lifts the emitter. If the base stays
+steady, the transistor draws less current from the collector, reinforcing
+the rise. On the falling swing the transistor draws more current.
+The connected midpoint also carries emitter current, so the open-circuit
+fraction is now only an estimate.
+
+\subsection{How a capacitor separates steady and changing voltages}
+
+A charged capacitor carries no steady current. For a sinusoidal voltage
+the current grows with frequency, directly from \eqnref{eq:clock-elements}.
+Here the hats denote peak magnitudes.
+\begin{equation}
+ V(t)=\bar V+\hat V\cos(\omega t)
+ \quad\Longrightarrow\quad
+ I(t)=-\omega C\hat V\sin(\omega t),\qquad
+ \frac{\hat V}{\hat I}=\frac{1}{\omega C}.
+ \label{eq:clock-reactance}
+\end{equation}
+A large capacitance therefore needs little voltage change to carry a
+given alternating current. Its location determines which voltage it
+holds steady.
+
+\paragraph{Across the supply and across the base divider.}
+Supply leads have inductance. When the transistor draws a short pulse
+of current, \(C_D\) can supply charge locally while the lead current
+adjusts. Similarly, \(C_B\) supplies changing base current that would
+otherwise change the voltage across \(R_2\). Each capacitor charges
+to a different DC voltage. Both nodes act as AC grounds because
+their voltages change little within a cycle.
+
+\paragraph{In series with the output.}
+The next stage has an input resistance \(R_{\rm in}\) to ground.
+The capacitor \(C_o\) charges to the difference in DC bias between
+the two stages. At the oscillation frequency, choose its voltage
+drop small compared with that across the input resistance.
+\begin{equation}
+ \frac{1}{\omega C_o}\ll R_{\rm in}
+ \quad\Longrightarrow\quad V_{\rm out}(t)\simeq v_C(t).
+ \label{eq:clock-output}
+\end{equation}
+
+In \figref{fig:clock-bypass} the bypass capacitor reduces ripple
+about the bias voltage. The series capacitor passes the oscillation
+while the load resistor sets the mean output voltage to zero.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=.94\linewidth]{../resources/figures/generated/clocking/bypass.pdf}
+  \caption{Before and after adding a capacitor. Left, a sinusoidal
+  load current draws charge through a finite source resistance.
+  Ripple is relative to the peak without \(C_D\) or \(C_B\).
+  Right, the same collector signal reaches the load directly or
+  through \(C_o\). Voltages are relative to the peak AC swing.
+  Both examples show steady operation.}
+  \label{fig:clock-bypass}
+\end{figure}
+
+\FloatBarrier
+\subsection{Complete the circuit}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/complete.pdf}
+  \caption{The common-base Colpitts oscillator. The supply feeds the collector through \(L\). The two bypass capacitors connect to ground. The signal passes through \(C_o\) to a high-resistance input.}
+  \label{fig:clock-complete}
+\end{figure}
+
+In \figref{fig:clock-complete}, the base remains nearly fixed and
+the emitter follows the capacitor midpoint. Substituting the emitter
+swing into \eqnref{eq:clock-current} gives the change in collector
+current. The last step keeps the linear term for small swings.
+\begin{equation}
+ i_C\simeq\bar I_C\left(\ee^{-v_E/V_T}-1\right)
+ \simeq-\frac{\bar I_C}{V_T}v_E,\qquad \abs{v_E}\ll V_T.
+ \label{eq:clock-current-change}
+\end{equation}
+Here the DC operating current approximates the cycle average to first
+order. A positive emitter swing reduces the collector current even though the total current can remain positive.
+
+\subsection{Follow one cycle from the inductor to the output}
+
+Follow the current arrows in \figref{fig:clock-phases}.
+Positive inductor current runs from the supply to the collector.
+The AC voltage drop along that path is the negative of the collector
+swing. The upper capacitor spans collector to emitter and the lower
+capacitor spans emitter to ground.
+\begin{equation}
+ L\frac{\dd i_L}{\dd t}=-v_C,\qquad
+ i_1=C_1\frac{\dd(v_C-v_E)}{\dd t},\qquad
+ i_2=C_2\frac{\dd v_E}{\dd t}.
+ \label{eq:clock-branches}
+\end{equation}
+Neglect base current and loading by the output. At the collector the
+supply current divides among the loss resistance, the transistor and
+the upper capacitor. Both paths rejoin at the emitter.
+\begin{align}
+ i_L&=\frac{v_C}{R}+i_C+i_1,\label{eq:clock-collector}\\
+ i_C+i_1&=\frac{v_E}{R_E}+i_2.
+ \label{eq:clock-tap}
+\end{align}
+Substitute the branch currents into the emitter equation to see why
+the midpoint voltage differs from the open-circuit prediction.
+\begin{equation}
+ (C_1+C_2)\frac{\dd v_E}{\dd t}
+ +\left(\frac{1}{R_E}+\frac{\bar I_C}{V_T}\right)v_E
+ =C_1\frac{\dd v_C}{\dd t}.
+ \label{eq:clock-fraction}
+\end{equation}
+The extra term shifts the emitter waveform in phase. In the example,
+the transistor current reaches its minimum just before the output
+reaches its maximum. The inductor current is smallest when the output
+passes down through zero.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=.89\linewidth]{../resources/figures/generated/clocking/phases.pdf}
+  \caption{One cycle from \eqnref{eq:clock-branches}--\eqnref{eq:clock-tap}. Each trace shows the deviation from its mean divided by its own peak magnitude. The base voltage stays fixed.}
+  \label{fig:clock-phases}
+\end{figure}
+
+\FloatBarrier
+\subsection{How much energy must the supply replace?}
+
+Multiply the collector balance by \(v_C\) and average over one
+period. The ideal inductor returns all the energy it stores, so its
+mean power vanishes. This leaves an exact test for a sustained cycle
+in this model.
+\begin{equation}
+ \mean{v_C i_L}
+ =-\frac{L}{2T}\left[i_L^2\right]_0^T=0,\qquad
+ \mean{v_C(i_C+i_1)}=-\frac{\mean{v_C^2}}{R}.
+ \label{eq:clock-power}
+\end{equation}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/power.pdf}
+  \caption{Power relative to the mean resistive loss. The transistor and capacitor together return the energy dissipated in \(R\). Horizontal lines mark the two cycle averages.}
+  \label{fig:clock-power}
+\end{figure}
+
+\paragraph{How the oscillation starts.}
+Switching on the supply disturbs the capacitor voltages. Even after
+a gradual turn-on, electrical noise excites the resonator. The
+midpoint feeds part of this small voltage back to the emitter.
+If the transistor returns more energy from the supply each cycle
+than the resistance dissipates, the oscillation grows~\cite{clock_vco}.
+
+As the swing increases, the transistor conducts very little during
+part of each cycle. The linear approximation in
+\eqnref{eq:clock-current-change} then fails. To illustrate how growth
+can stop, let \(U\) be the energy of the oscillation averaged over a
+cycle and \(U_*\) its steady value. In \figref{fig:clock-startup} we
+assume that the ratio of supplied to dissipated power falls linearly
+near the operating range.
+\begin{equation}
+ P_{\rm loss}\propto U,\qquad
+ P_{\rm feedback}=P_{\rm loss}\left(2-\frac{U}{U_*}\right),\qquad
+ \frac{\dd U}{\dd t}=P_{\rm feedback}-P_{\rm loss}.
+ \label{eq:clock-startup}
+\end{equation}
+Below \(U_*\) the excess power charges the resonator. Above it,
+losses dominate. At balance the amplitude stays constant even
+though the supply continues to deliver power.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/startup.pdf}
+  \caption{Illustrative startup of a Colpitts oscillator. Voltage
+  amplitude scales as \(\sqrt{U}\). The shaded gap between the
+  cycle-averaged powers drives the growth above. Both powers are
+  scaled to the final loss. The assumed gain sets the startup time.}
+  \label{fig:clock-startup}
+\end{figure}
+
+\FloatBarrier
+\section{Voltage-Controlled Oscillators}
+\label{sec:clock-vco}
+
+\subsection{A capacitor with an adjustable gap}
+
+Reverse bias raises the electron barrier in \figref{fig:clock-depletion}.
+Mobile charge retreats from the junction, leaving a wider layer of
+fixed charge. The conducting regions act like plates separated by the
+depleted width \(W\). A diode designed to exploit this change of
+capacitance is a \emph{varactor}.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/depletion.pdf}
+  \caption{The reverse voltage adds to the built-in potential. The electric field extends farther into the semiconductor. Both the potential drop and the energy barrier grow as the depleted region widens.}
+  \label{fig:clock-depletion}
+\end{figure}
+
+For an abrupt junction with uniform doping on each side, Gauss's law
+gives a field varying linearly with position. Its integral, the
+potential drop, scales as the square of the width. At fixed area \(A\)
+and permittivity \(\epsilon\), the incremental capacitance thus falls
+with reverse voltage \(V_R\)~\cite{clock_hu}.
+\begin{equation}
+ W^2\propto V_{\rm bi}+V_R,\qquad
+ C_j\simeq\frac{\epsilon A}{W}
+ =\frac{C_j(0)}{\sqrt{1+V_R/V_{\rm bi}}}.
+ \label{eq:clock-varactor}
+\end{equation}
+
+\subsection{Keep the tuning voltage separate from the oscillation}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/varactor.pdf}
+  \caption{The added branch connects to the collector before the output capacitor. The diode's upper terminal is its cathode. A positive control voltage reverse biases it. The block at lower right represents the complete voltage-controlled oscillator (VCO).}
+  \label{fig:clock-varactor}
+\end{figure}
+
+Trace two paths in \figref{fig:clock-varactor}.
+
+\paragraph{Steady bias.}
+The inductor connects the collector to the DC supply. A direct wire
+from the tuning source to the collector would connect two voltage
+sources through the inductor. The series capacitor \(C_s\) breaks
+that DC path. With negligible diode leakage, almost no steady current
+flows in \(R_b\), so the diode sees the control voltage.
+
+\paragraph{Radio-frequency current.}
+A low resistance tuning source could drain energy from the oscillation.
+Choose \(R_b\) large compared with the diode's voltage-to-current ratio
+at the operating frequency. The bypass capacitor \(C_b\) returns residual high-frequency
+current to ground on the source side, reducing the voltage
+that would otherwise develop across the source leads.
+The slow control voltage can still change the charge on the diode.
+Keep the oscillation small enough that the diode stays reverse biased.
+
+The collector then sees \(C_s\) and \(C_j\) in series, in parallel
+with the original capacitor pair. Neglecting stray capacitance and
+emitter loading gives
+\begin{equation}
+ f_{\rm VCO}\simeq\frac{1}{2\pi}
+ \left[L\left(C_{\rm eff}+\frac{C_s C_j}{C_s+C_j}\right)\right]^{-1/2}.
+ \label{eq:clock-tune}
+\end{equation}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/tuning.pdf}
+  \caption{Increasing reverse bias reduces the junction capacitance and raises the frequency. Both curves are normalized to their zero-bias values. The tuning range depends on the fixed capacitances.}
+  \label{fig:clock-tuning}
+\end{figure}
+
+A large \(C_s\) lets the diode determine most of the added
+capacitance. A small one limits the tuning range. We now have a
+source whose frequency responds to voltage. The next step is to
+give it a stable rate to follow.
+
+\FloatBarrier

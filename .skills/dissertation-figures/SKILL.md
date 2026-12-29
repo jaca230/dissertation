@@ -5,6 +5,26 @@ description: Style dissertation figures for consistent color, typography and col
 
 # Regenerate the figure the reader sees
 
+## Make figures readable on their own
+
+Read the figure and its caption with the surrounding paragraphs hidden.
+Can a reader identify the system, the comparison and the main observation?
+Put the essential context on the figure wherever practical. Label physical
+parts and variables where they appear, identify curves and states, spell
+out unfamiliar abbreviations, and give axes quantities and units. Show
+which input changes, what is held fixed and where the output is measured.
+For multi-panel explanations, use consistent panel letters, directions
+and markers to connect a diagram to the corresponding points on a plot.
+Use the caption for assumptions, source credit and limits of the illustration.
+Split a crowded figure into steps if it needs a paragraph to decode.
+Repeat this check at the final printed size.
+
+When preparing a new section, include each requested figure in the section's
+TeX file before Jack drafts the paragraphs. Give it a concise factual caption,
+source credit where applicable and a unique `fig:` label. Check the compiled
+placement beside the relevant equations. Put interpretation and supporting
+numbers in the reading copy until Jack writes the discussion.
+
 For new artwork or style revisions, read [figure style and accessibility](references/figure-style.md). Use the shared theme in `scripts/figures/style.py`.
 Run `make figures` to regenerate the complete set or run a single script,
 for example `python scripts/figures/history.py`. Run `make` to compile the
@@ -16,9 +36,11 @@ Trace each label to its `\includegraphics` path relative to `src/`. Check
 | Figure family | Generator in `scripts/figures/` | Output under `resources/figures/generated/` |
 |---|---|---|
 | Historical apparatus and PIONEER layout | `history.py` | `history/` |
+| Simulation chain and reconstruction challenges | `simulation.py` | `simulation/` |
 | ATAR decays and reconstruction | `atar.py` | `atar/` |
 | Phase-I goal comparison | `pioneer_goal.py` | `pioneer_goal_comparison.*` |
 | Energy, timing, tail and topology | `measurement_strategy.py` | `measurement_strategy/` |
+| Clock generation and synchronization | `clocking.py` | `clocking/` |
 | DAQ layers | `daq_architecture.py` | `daq_architecture/` |
 | Trigger menu and streams | `daq_triggers.py` | `daq_triggers/` |
 

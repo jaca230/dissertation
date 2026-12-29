@@ -1,0 +1,195 @@
+\chapter{Clocking and Timing Fundamentals}
+\label{app:clocking}
+\begingroup
+\setlength{\parskip}{0.35em}
+\setlength{\intextsep}{10pt}
+\setlength{\textfloatsep}{12pt}
+
+We build a timing system in three stages. First we sustain an electrical
+oscillation and make its frequency tunable. Then we use quartz and
+rubidium to stabilize the rate. Finally we distribute the clock and
+synchronize the counters.
+
+\section{Electrical Resonators}
+\label{sec:clock-lc}
+
+Connect a charged capacitor across an inductor (a coil of wire) as in \figref{fig:clock-exchange}.
+Both see the same voltage \(V\). Positive branch currents point down.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/exchange.pdf}
+  \caption{At B the capacitor has discharged. The coil keeps current flowing, charging the plates in reverse at C. The cycle repeats through D.}
+  \label{fig:clock-exchange}
+\end{figure}
+
+Capacitance \(C\) relates charge to voltage. Inductance \(L\)
+relates voltage to the rate of change of current~\cite{clock_lc}.
+\begin{equation}
+ Q=CV,\qquad I_C=\frac{\dd Q}{\dd t}=C\frac{\dd V}{\dd t},
+ \qquad V=L\frac{\dd I_L}{\dd t}.
+ \label{eq:clock-elements}
+\end{equation}
+
+\subsection{What sets the period?}
+
+A finite current takes time to change the capacitor voltage. Likewise,
+the coil's back electromotive force opposes any change in current.
+Current leaving one branch enters the other. Differentiate that balance
+and use \eqnref{eq:clock-elements}.
+\begin{equation}
+ C\frac{\dd V}{\dd t}+I_L=0
+ \quad\Longrightarrow\quad
+ \frac{\dd^2 V}{\dd t^2}+\frac{V}{LC}=0 .
+ \label{eq:clock-balance}
+\end{equation}
+For initial voltage \(V(0)\) and zero inductor current, a cosine satisfies both
+initial conditions. Substitution gives the angular frequency \(\omega_0\)
+and frequency in cycles per second \(f_0\).
+\begin{align}
+ \omega_0&=\frac{1}{\sqrt{LC}},&
+ f_0&=\frac{1}{2\pi\sqrt{LC}},\label{eq:clock-lc}\\
+ V(t)&=V(0)\cos(\omega_0t),&
+ I_L(t)&=V(0)\sqrt{\frac{C}{L}}\sin(\omega_0t).
+ \label{eq:clock-cycle}
+\end{align}
+Integrating the electrical power entering each branch gives the electric
+and magnetic energies plotted in \figref{fig:clock-cycle}.
+\begin{equation}
+ U_C=\int_0^Q\frac{q}{C}\,\dd q=\frac{CV^2}{2},\qquad
+ U_L=\int_0^{I_L}Li\,\dd i=\frac{LI_L^2}{2},\qquad
+ U_C+U_L=\frac{CV(0)^2}{2}.
+ \label{eq:clock-energy}
+\end{equation}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/cycle.pdf}
+  \caption{The dots mark A--D in \figref{fig:clock-exchange}. The total energy stays constant.}
+  \label{fig:clock-cycle}
+\end{figure}
+
+\FloatBarrier
+\subsection{Replacing lost energy}
+
+Near resonance one resistance \(R\) can represent losses in the
+winding and connected electronics. Placing it across the resonator
+lets us compare the lost current directly with the current returned
+by a drive (\figref{fig:clock-loss}).
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=.93\linewidth]{../resources/figures/generated/clocking/loss.pdf}
+  \caption{Same initial charge in all three circuits. The middle trace shows damping. On the right a powered source replaces the lost current. The diamond arrow defines positive drive current downwards.}
+  \label{fig:clock-loss}
+\end{figure}
+
+Adding the resistor current to \eqnref{eq:clock-balance} gives
+\begin{equation}
+ C\frac{\dd V}{\dd t}+I_L+\frac{V}{R}=0
+ \quad\Longrightarrow\quad
+ \frac{\dd^2V}{\dd t^2}+\frac{1}{RC}\frac{\dd V}{\dd t}
+ +\frac{V}{LC}=0 .
+ \label{eq:clock-rlc}
+\end{equation}
+When the square root below is real and nonzero, the voltage oscillates
+as it decays. Initial voltage and current set the amplitude and phase.
+\begin{equation}
+ V(t)=A\ee^{-t/(2RC)}\cos(\omega_d t+\phi),\qquad
+ \omega_d=\sqrt{\frac{1}{LC}-\frac{1}{4R^2C^2}} .
+ \label{eq:clock-decay}
+\end{equation}
+Now connect a powered source with current \(I_d\) positive downwards.
+Adding its current before differentiating gives
+\begin{equation}
+ \frac{\dd^2 V}{\dd t^2}+\frac{1}{RC}\frac{\dd V}{\dd t}
+ +\frac{V}{LC}=-\frac{1}{C}\frac{\dd I_d}{\dd t}.
+ \label{eq:clock-driven}
+\end{equation}
+If the source returns exactly the current lost to the resistor, the
+damping term cancels.
+\begin{equation}
+ I_d=-\frac{V}{R}
+ \quad\Longrightarrow\quad
+ \frac{\dd^2 V}{\dd t^2}+\frac{V}{LC}=0
+ \quad\Longrightarrow\quad V(t)=A\cos(\omega_0t+\phi).
+ \label{eq:clock-drive}
+\end{equation}
+Exact compensation maintains the amplitude. Startup requires extra power.
+
+\FloatBarrier
+\section{Semiconductor Electronics}
+\label{sec:clock-bjt}
+
+\subsection{How a transistor controls current}
+
+We will use an NPN bipolar transistor as a voltage-controlled current
+path. In \figref{fig:clock-injection}A, electrons move from the emitter
+through the base to the collector. Conventional current points the other
+way. The base also draws a small current, so the emitter carries the sum
+shown in panel B.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/injection.pdf}
+  \caption{A and B relate electron motion to conventional current.
+  C follows electron energy across both junctions. D shows the collector
+  current relative to its starting value as one terminal voltage changes.}
+  \label{fig:clock-injection}
+\end{figure}
+
+Electrons are the majority carriers in donor-doped \(n\)-type silicon.
+Holes, or mobile vacancies in the valence band, dominate in acceptor-doped
+\(p\)-type silicon. At their junction, diffusion and recombination leave
+fixed positive donors and negative acceptors. The electric field of this
+depleted layer opposes further diffusion~\cite{clock_hu}.
+
+\subsection{How the base voltage changes the barrier}
+
+Measure terminal voltages relative to ground. The emitter junction
+responds to the difference between base and emitter potentials.
+\begin{equation}
+ V_{BE}=V_B-V_E,\qquad V_{CE}=V_C-V_E,\qquad I_E=I_B+I_C .
+ \label{eq:clock-terminals}
+\end{equation}
+An electron has negative charge. Its potential energy rises where
+the electric potential falls. Let \(q\) be the positive elementary
+charge and \(V_{\rm bi}\) the built-in potential of the junction.
+Forward bias opposes the built-in field (\figref{fig:clock-barrier}).
+\begin{equation}
+ U_e(x)=-q\phi(x)+\text{constant},\qquad
+ \Delta U_e=q(V_{\rm bi}-V_{BE}).
+ \label{eq:clock-barrier}
+\end{equation}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/barrier.pdf}
+  \caption{A section through the emitter and base. The fixed charges in the
+  depleted region of width \(W\) produce the field indicated by the arrow.
+  Raising the base potential reduces the energy an electron needs to enter it.}
+  \label{fig:clock-barrier}
+\end{figure}
+
+Electrons from the heavily doped emitter diffuse through the thin
+base. Most reach the second junction before recombining. The
+reverse-biased collector junction sweeps them into the collector.
+At low injection the electron density entering the base follows a
+Boltzmann factor. Reducing the barrier therefore increases collector
+current exponentially. The device sets the current scale \(I_S\) and
+temperature \(T\) sets the thermal voltage \(V_T\)~\cite{clock_hu}.
+\begin{equation}
+ V_T=\frac{k_BT}{q},\qquad
+ I_C\simeq I_S\exp\left(\frac{V_B-V_E}{V_T}\right).
+ \label{eq:clock-current}
+\end{equation}
+Hold the base steady and raise the emitter. The collector current falls.
+This is the response we will use to feed the resonator. The approximation
+neglects the slight change of base width with collector voltage and
+breaks down near cutoff or when both junctions conduct forward.
+
+\FloatBarrier
+\input{chapters/appendices/clocking/oscillator}
+\input{chapters/appendices/clocking/synthesis}
+\input{chapters/appendices/clocking/reference}
+\endgroup

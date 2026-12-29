@@ -1,0 +1,35 @@
+\chapter{Rules Reconstruction}
+\section{Challenges}
+\begin{itemize}
+  \item Each strip constrains only one transverse coordinate. Alternating views, short muon paths and small delays can leave several plausible associations of hits to particles.
+  \item At \(200\,\mu\mathrm{m}\) pitch a \(750\,\mu\mathrm{m}\) path spans at most about four pitches in one transverse projection. The projected displacement shrinks for motion along a strip.
+  \item Pileup can supply an unrelated track. A lost intermediate muon makes a sequential decay resemble a direct decay.
+\end{itemize}
+\sources{\atarpaper{3}{Secs.~3--4}, \strategy{7}{Sec.~3}.}
+
+\section{Pipeline}
+\begin{itemize}
+  \item Waveform fits give hit positions, times and energies. The fast-response simulation enters at the hit stage, bypassing waveform fitting.
+  \item Tracklet finding combines nearby hits into provisional groups. A separate fitter estimates each trajectory and its endpoints. The grouping can be refined and refitted before storing a tracklet.
+  \item Pattern finding combines tracklets into candidate events. Pattern fitting estimates the pion stop and tags possible decays in flight. Calorimeter clusters and ATAR patterns enter the reconstructed event summary.
+\end{itemize}
+\sources{\href{https://indico.psi.ch/event/17617/contributions/57051/attachments/30735/60674/ReconstructionStatus.pdf}{Schwendimann, reconstruction workshop, slides 11--17}.}
+
+\section{Pattern Finding}
+\begin{itemize}
+  \item The minimal direct pattern contains an incoming pion and outgoing positron sharing a vertex. A sequential hypothesis adds a short segment from the pion stop to the muon stop, followed by the positron.
+  \item The Chapter 1 example connects planes 11 and 17. The separate track at smaller \(x\) lacks a common vertex. The timing order provides another constraint when projections overlap.
+  \item Truth associations give a diagnostic comparison. Using reconstructed hit quantities alone exposes ambiguities that also occur in data.
+\end{itemize}
+\sources{\href{https://indico.psi.ch/event/17617/contributions/57051/attachments/30735/60674/ReconstructionStatus.pdf}{Schwendimann, reconstruction workshop, slides 11--17}.}
+
+\section{Performance}
+\begin{itemize}
+  \item Signal efficiency counts selected direct events divided by eligible direct events. Background leakage is the fraction of eligible sequential events passing the same selection.
+  \item Before other corrections, contamination relative to selected signal scales as \(\epsilon_{\mu\to e}/(R_{e/\mu}\epsilon_e)\). At \(\epsilon_e=1\), leakage of \(10^{-6}\) gives roughly \(0.81\%\) contamination.
+  \item For the low-energy tail analysis, Buat quotes timing rejection near 150 at about \(60\%\) direct efficiency. Rohe quotes 160 for a suitable time window. These approximate factors depend on the selection.
+  \item Energy deposits distinguish a stopping pion (about \(14\) MeV total) from the additional \(4.1\) MeV muon. The energy selection is quoted at roughly \(10^3\) rejection and \(80\%\) signal efficiency. The topology estimate is about 500 rejection at \(50\%\) efficiency.
+  \item These are collaboration estimates for individual selections. The joint efficiency requires the conditional acceptances on a common sample. They do not establish the performance of the specific rules implementation.
+\end{itemize}
+\sources{\proposal{7}{Eq.~2} for the normalization ratio. \atarpaper{4}{Sec.~3.2}, \href{https://indico.psi.ch/event/18715/contributions/64325/}{Buat, slide 13}.}
+

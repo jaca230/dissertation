@@ -1,0 +1,21 @@
+% Reading copy only
+\definecolor{ink}{HTML}{164960}
+\definecolor{sourceblue}{HTML}{006689}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=sourceblue,pdftitle={PIONEER reading copy}}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.35em,topsep=4pt,itemsep=4pt,parsep=0pt,
+  label=\textcolor{ink}{\textbullet}}
+\raggedbottom
+\newcommand{\sources}[1]{\par\nobreak\smallskip{\small\sffamily\raggedright
+  \textbf{\color{ink}Sources}\enspace #1\par}\medskip}
+\newcommand{\paper}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\doiLink}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/jaca230/#1}{#2}}
+\newcommand{\proposal}[2]{\paper{2203.01981v2\#page=#1}{Proposal, #2}}
+\newcommand{\strategy}[2]{\paper{2504.06375v2\#page=#1}{Detector study, #2}}
+\newcommand{\rectpaper}[2]{\paper{2409.14691v3\#page=#1}{Rectilinear array, #2}}
+\newcommand{\taperpaper}[2]{\paper{2607.09226v3\#page=#1}{Tapered array, #2}}
+\newcommand{\atarpaper}[2]{\paper{2611.09489v1\#page=#1}{Rohe, #2}}
+\newcommand{\pienu}{\doiLink{10.1103/PhysRevLett.115.071801}{PIENU, Table I}}
+\newcommand{\diagram}[1]{\par\smallskip\noindent
+  \includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{../resources/figures/generated/#1}\par\smallskip}

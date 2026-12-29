@@ -23,6 +23,94 @@ build commands in the Conda environment. Rerun setup after dependency changes.
 Package versions can change over time. This is a portable specification,
 not a byte-for-byte snapshot.
 
+## Writing a section
+
+### Keep progress with Git
+
+Run `make schedule-live` and open [the local dashboard](http://127.0.0.1:8765/).
+Leave that terminal running while you edit. Checkmarks, completion dates,
+workday notes, pace, start dates and days off save to
+[`schedule-progress.json`](schedule-progress.json) in the repository.
+Anyone with repository access can read committed notes. Keep private
+research details and credentials out of them.
+
+**First use with existing progress.** Open the old
+[browser-only dashboard](build/schedule.html) in the same browser and
+profile you used before. Click **Export progress**, then **Import progress**
+on the local dashboard. Import replaces the current progress after confirmation.
+The local dashboard cannot read the file page's browser storage directly.
+
+1. Pull before starting work on a second computer. Refresh the dashboard
+   after pulling. Use **Next unfinished** to find where you stopped.
+2. When the dashboard says **Saved**, include `schedule-progress.json` in
+   your usual commit and push. To share only progress after initial setup,
+   use `git add schedule-progress.json`, `git commit -m "Update dissertation progress" -- schedule-progress.json`
+   and `git push`. The dashboard only reads Git history and diffs.
+3. If a tab reports a newer file, export its unsaved edits, reload and
+   reconcile the changes. Resolve any Git merge conflicts before reopening.
+
+Select a date to see the day's work and cumulative target. The live dashboard
+checks local commits and uncommitted changes to chapter and appendix TeX,
+referenced generated figures and reading notes. Use **Refresh changes**
+after editing. Expand a suggestion to see its files. **Mark written** credits
+the selected date even for a task planned elsewhere. **Log work** records
+partial or unscheduled work without checking off a task. Both save in
+`schedule-progress.json`. Scanning alone never changes progress.
+
+**Notes & to-dos** stay on the selected calendar date, including days off.
+A purple dot marks dates with entries. Press Enter to add a to-do to the
+selected day or use the dated button to add it to the next calendar day.
+Move any unfinished item forward with **Move to**. Personal checklists
+leave the writing target unchanged. Writing block notes follow their
+sections when you reschedule. Both kinds of notes save with your progress.
+
+Commit dates use local time. Until you commit, the dashboard assigns each
+file's entire diff to its last modification date. Edits spanning multiple
+days can therefore appear together.
+
+Edit [SCHEDULE.md](SCHEDULE.md) to change tasks and reload the local page.
+Section numbers identify saved checkmarks. The separate `make schedule`
+target still builds the standalone browser-only page for offline use.
+Stop the local server with Ctrl+C.
+
+### Manuscript and reading copy
+
+Open the two PDFs side by side in VS Code.
+
+| Command | PDF | Purpose |
+|---|---|---|
+| `make` | `build/main.pdf` | Full manuscript, figures, bibliography and appendices. Write in `src/chapters/`. |
+| `make reading` | `build/reading.pdf` | Separate research bullets for Chapters 1–8, organized by manuscript heading. |
+
+Ask to start a section and name any figures you want. The agent places
+those figures and the relevant equations in the main manuscript before
+you write, then checks both PDFs. The reading copy follows the same order
+with explanations, definitions, numbers and source links.
+
+Ask for “reading bullets for Section 7.3” to have an agent research the
+section, collect key numbers and conditions, show calculations and link
+the supporting sources. The reading files in `src/reading/` are maintained
+independently. Building the PDFs never generates text or rewrites a chapter.
+Source links point to specific paper versions or software snapshots where
+available. Some repositories may require access.
+
+Draft or revise the paragraphs in the manuscript. Ask for a
+[second pass](.skills/dissertation-second-pass/SKILL.md) when ready for
+citation verification and light proofreading. The research bullets remain
+available throughout the process.
+
+### Draft history
+
+The local branch `ai-writing` preserves the full draft at `1751af6`.
+The main manuscript retains all of that wording for author revision.
+Git records revisions and accounts, so individual sentences cannot be
+assigned reliably to an author. Jack recalls revising the early introduction
+and DAQ sections. The introduction existed by `ef4edcb`, and `3939e8a`
+expanded DAQ and compression. Assisted edits in `1751af6` include the
+measurement history, decay estimates, reconstruction walkthrough and
+chapter introductions. Compare the earlier versions with
+`git diff --word-diff 3939e8a 1751af6 -- src/chapters`.
+
 ## Working with agents
 
 [AGENTS.md](AGENTS.md) maps common tasks to the project skills in

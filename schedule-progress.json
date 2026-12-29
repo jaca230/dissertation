@@ -1,0 +1,35 @@
+{
+  "dates": {},
+  "done": {
+    "1.4.1": "2026-12-28",
+    "appendix-1.1.4": "2026-12-28"
+  },
+  "extra": {
+    "2026-12-28": [
+      "Appendix A",
+      "Appendix F"
+    ]
+  },
+  "journal": {
+    "2026-12-29": {
+      "note": "",
+      "todos": [
+        {
+          "done": false,
+          "text": "Learn clearly what axial current really means and the V-A theory explitly in math"
+        },
+        {
+          "done": false,
+          "text": "Review the Radiative decay appendix section"
+        },
+        {
+          "done": false,
+          "text": "Sections A.5.5 and A.5.6 need some serious rework and understanding from my end. It seems like a random collection of unconnected math. The goal is just to get one correct, and differ the other 3 the proposal talks about to their papers."
+        }
+      ]
+    }
+  },
+  "mode": "weekdays",
+  "notes": {},
+  "version": 1
+}

@@ -155,14 +155,22 @@ probability of decay before stopping is about \(6\times10^{-6}\)
 the direct and muonic channels using \eqnref{eq:remu-exp-value} and
 treat all pion decays in flight as muonic.
 
-If \(q\) is the probability that a muon from a pion decay in flight
-also decays in flight, the fraction with both decays in flight is
-\(10^{-3}q\). Taking \(q=6\times10^{-6}\) for illustration gives six
-such events per billion incident pions, or \(4.9\times10^{-5}\) per
-direct decay. This ratio is about half the \(10^{-4}\) relative
-precision goal before any background rejection. Assessing the residual
-bias requires the muon stopping times for moving parent pions and the
-relative efficiencies for selecting these events and signal decays.
+Events in which both the pion and the muon decay in flight form a subset
+of the muon decay-in-flight background. Whether the pion decays at rest
+or in flight, the muon's motion can boost the positron energy above the
+Michel endpoint. A single correction for muon decays in flight therefore
+covers both cases provided it accounts for the muon momentum distribution
+and the probability of passing the signal selection in each case.
+
+For illustration, \figref{fig:measurement-atar-decay-types} assumes that
+muons from moving and stopped pions have the same probability of decaying
+before they stop. This gives \((10^{-3})(6\times10^{-6})=6\times10^{-9}\)
+double decays in flight per incident pion, or \(4.9\times10^{-5}\) per
+direct pion decay at rest before selection. The actual fraction is slightly
+higher than this, because muons produced from pion decays in flight will
+tend to have higher momentum than muons produced from a pion decay at rest;
+therefore the muons will take longer to stop and be more likely to decay in
+flight.
 
 PIONEER addresses these modes with an active target that provides four-
 dimensional tracking and energy measurement. The design goal is position

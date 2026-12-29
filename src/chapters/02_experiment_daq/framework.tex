@@ -173,23 +173,4 @@ digitizers is described in \secref{sec:appendix-cornell-waveform-digitizers}
 \cite{pioneer_proposal_2022}.
 
 \subsection{Readout Hardware Concepts}
-
-\begin{itemize}[itemsep=1pt, topsep=3pt, parsep=0pt, partopsep=0pt]
-  \item APOLLO Command Modules provide the planned hardware basis for the timing,
-  control, routing, and FPGA-processing layer of the DAQ; the hardware concept
-  is summarized in \secref{sec:appendix-apollo-command-modules}
-  \cite{hazen_apollo_atca_platform_2019,albert_apollo_atca_design_2021,akpinar_apollo_design_testing_2025}.
-  \item The proposed links include Firefly optical connections between
-  FPGAs and PCIe interfaces to the frontend computers
-  \cite[Sec.~III F]{pioneer_proposal_2022}.
-  \item The calorimeter readout concept uses fast waveform digitization and
-  FPGA preprocessing, including energy sums for triggering and buffered
-  waveform readout for accepted events
-  \cite{pioneer_proposal_2022}.
-  \item ATAR readout is tied to FAST-family front-end ASICs and external
-  digitizers such as HDSoC or SAMPIC during R\&D and demonstrator work
-  \cite{pioneer_strategy_2025,rohe_atar_2026}.
-  \item Digitizer boards buffer the calorimeter waveforms before readout
-  \cite[Fig.~17]{pioneer_proposal_2022}. The Cornell board design is
-  illustrated in \secref{sec:appendix-cornell-waveform-digitizers}.
-\end{itemize}
+\label{subsec:daq-readout-hardware}

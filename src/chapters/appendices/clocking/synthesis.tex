@@ -1,0 +1,280 @@
+\section{Quartz Frequency References}
+\label{sec:clock-quartz}
+
+\subsection{What makes a crystal useful as a clock?}
+
+An electric field displaces the positive and negative charges in
+quartz in opposite directions. Because of the symmetry of the crystal,
+a field across a suitably cut plate can shear it. Reverse the field
+and the shear reverses. Conversely, shearing the plate changes its
+polarization and induces charge on the electrodes
+(\figref{fig:clock-quality})~\cite{clock_xtal}.
+
+When the field is removed, elastic forces pull the faces back.
+Inertia carries them past equilibrium. An alternating field can
+replace the energy lost in each cycle if it pushes in time with the
+motion. For the fundamental thickness mode the plate thickness \(d\)
+equals half a shear wavelength. With shear speed \(v_s\),
+\begin{equation}
+ \lambda=2d,\qquad f_s\simeq\frac{v_s}{2d}.
+ \label{eq:clock-thickness}
+\end{equation}
+
+Little energy is lost per cycle in a good quartz resonator. That makes
+its response narrow (\figref{fig:clock-quality}). For a weakly damped
+mode the quality factor \(Q\) relates the stored energy to the full
+frequency width at half maximum~\cite{clock_xtal,clock_lewis}.
+\begin{equation}
+ Q=2\pi\frac{\text{stored energy}}{\text{energy lost per cycle}}
+ \simeq\frac{f_s}{\Delta f_{\rm half\ power}} .
+ \label{eq:clock-quality}
+\end{equation}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/shear.pdf}\par
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/quality.pdf}
+  \caption{The upper panels show electrical drive and mechanical readout
+for one crystal cut. Below, the wide view compares illustrative resonance
+widths on a logarithmic power scale. The enlarged view resolves the
+quartz peak on a linear scale. Each curve is relative to its own maximum.}
+  \label{fig:clock-quality}
+\end{figure}
+
+A narrow resonance strongly constrains the frequency at which an
+amplifier can sustain the motion. It does not guarantee accuracy.
+A crystal cut too thick can oscillate steadily below its intended
+frequency. For a small constant frequency error, the accumulated
+timing error after an interval \(t\) is
+\begin{equation}
+ \abs{\Delta t}\simeq t\frac{\abs{\Delta f}}{f}.
+ \label{eq:clock-ppm}
+\end{equation}
+
+Temperature changes the dimensions and elastic constants. A temperature-compensated oscillator corrects the rate using a temperature sensor.
+An oven-controlled oscillator holds the crystal near a temperature
+where the rate changes slowly. Aging can still shift the frequency.
+
+\subsection{Sustain and trim the crystal oscillation}
+
+How can we adjust the rate without recutting the plate?
+Measure the ratio of applied voltage amplitude to current amplitude
+as a function of frequency. This ratio, the impedance magnitude,
+has a minimum and a nearby maximum (\figref{fig:clock-quartz}).
+Adding a capacitor across the electrodes moves the maximum.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/quartz.pdf}
+  \caption{The upper branch models the vibrating plate. The middle
+branch is the capacitance of the electrodes with the plate held fixed.
+Increasing the external load \(C_\ell\) moves the parallel peak toward
+the series dip. The separation is exaggerated for visibility.}
+  \label{fig:clock-quartz}
+\end{figure}
+
+In the upper branch, inertia resists a change of velocity as
+inductance resists a change of current. Elasticity restores the
+displaced plate as a capacitor voltage drives charge back.
+Friction dissipates energy as resistance does. At series resonance
+the inductive and capacitive voltages cancel, giving the current
+maximum and impedance minimum.
+\begin{equation}
+ f_s=\frac{1}{2\pi\sqrt{L_m C_m}}.
+ \label{eq:clock-series}
+\end{equation}
+Just above this frequency the upper branch acts inductively. Its
+current can cancel the current through the fixed electrodes and
+external capacitor. The supply then delivers very little current,
+so the impedance peaks. Neglecting friction, equating the two
+current magnitudes per unit voltage gives~\cite{clock_xtal}
+\begin{equation}
+ \frac{1}{\omega L_m-1/(\omega C_m)}=\omega(C_0+C_\ell)
+ \quad\Longrightarrow\quad
+ f_\ell=f_s\sqrt{1+\frac{C_m}{C_0+C_\ell}} .
+ \label{eq:clock-pull}
+\end{equation}
+A voltage-controlled crystal oscillator (VCXO) sustains motion near
+this peak and uses a varactor to vary the load. The small ratio of
+motional to load capacitance limits the frequency adjustment to a fine trim.
+
+\FloatBarrier
+\section{Phase-Locked Loops}
+\label{sec:clock-pll}
+
+\subsection{Compare two clocks}
+
+The period \(T\) is the time between successive rising edges.
+For a steady sinusoid the phase is its argument in radians. We retain
+the accumulated phase across successive periods.
+\begin{equation}
+ V(t)=V_{\rm peak}\cos\theta(t),\qquad
+ \theta(t)=\theta(0)+\frac{2\pi t}{T},\qquad f=\frac{1}{T}.
+ \label{eq:clock-period}
+\end{equation}
+Compare a quartz reference with a signal returned from the oscillator.
+A fixed offset preserves their relative timing. If one clock runs
+faster, the offset accumulates (\figref{fig:clock-slip}). Taking
+the time derivative of each phase gives the instantaneous rates.
+\begin{align}
+ f&=\frac{1}{2\pi}\frac{\dd\theta}{\dd t},&
+ e_\theta&=\theta_{\rm ref}-\theta_{\rm return},
+ \label{eq:clock-phase}\\
+ \frac{\dd e_\theta}{\dd t}&=2\pi(f_{\rm ref}-f_{\rm return}).
+ \label{eq:clock-slip}
+\end{align}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/slip.pdf}
+  \caption{The blue reference and orange return have the same initial offset in both panels. The return runs 8\% slower in the lower panel. Signals are normalized to unit amplitude.}
+  \label{fig:clock-slip}
+\end{figure}
+
+A phase-locked loop (PLL) steers the VCO until the phase error stays
+bounded. To compare different frequencies, a counter in the return
+path sends one edge after every \(N\) oscillator cycles
+(\figref{fig:clock-pll}). In lock the average edge rates agree.
+\begin{equation}
+ f_{\rm return}=\frac{f_{\rm VCO}}{N}=f_{\rm ref}
+ \quad\Longrightarrow\quad f_{\rm VCO}=Nf_{\rm ref}.
+ \label{eq:clock-integer}
+\end{equation}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/pll.pdf}
+  \caption{Follow the top path from the quartz reference to the independently powered VCO. The divider sends edges back for comparison. Hold the count fixed for integer multiplication. The optional lower block varies the count for fractional multiplication.}
+  \label{fig:clock-pll}
+\end{figure}
+
+\FloatBarrier
+\subsection{Use edge order to correct the frequency}
+
+A phase and frequency detector compares the rising edges of the
+quartz reference and the divided oscillator output. The detector
+controls two switches in \figref{fig:clock-logic}.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/logic.pdf}
+  \caption{Top, the first edge closes one switch until both
+  flip-flops reset. The current arrows show conventional current.
+  The filter voltage controls the oscillator's varactor.
+  Bottom, a separate example of the divider that produces the
+  return signal for a count of two.}
+  \label{fig:clock-logic}
+\end{figure}
+
+\paragraph{Remember the first edge.}
+At each rising edge a D flip-flop copies its input D to its output
+Q and holds that value. In the detector both D inputs are high.
+A reference edge sets the upper Q high, closing the charging switch.
+A return edge sets the lower Q high, closing the discharge switch.
+Once both outputs are high the AND gate activates both clear inputs
+(CLR), opening the switches. The first switch thus conducts for the
+time between edges~\cite{clock_pll}.
+
+\paragraph{Convert that interval to voltage.}
+The switches and current sources form the charge pump. With the
+upper switch closed, current flows from the supply into the filter.
+With the lower switch closed, current flows out to ground.
+First consider just the capacitor \(C_f\) in \figref{fig:clock-logic}.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/pfd.pdf}
+  \caption{Each column shows a prescribed pair of clocks. Read down from the two inputs to the detector commands and then the tuning voltage. A high command turns on the corresponding pump current. The ideal locked case needs no correction.}
+  \label{fig:clock-pfd}
+\end{figure}
+
+For equal pump current magnitude \(I_p\) in both directions, the
+capacitor integrates the net charge. The voltage step is
+\begin{equation}
+ \Delta V_{\rm tune}
+ =\frac{I_p}{C_f}(t_{\rm charge}-t_{\rm discharge}).
+ \label{eq:clock-pump}
+\end{equation}
+During a pulse the voltage changes continuously. Between pulses
+the ideal capacitor holds its charge. A late return raises the
+voltage, increasing the reverse bias on the varactor. Its capacitance
+falls and the VCO speeds up (\figref{fig:clock-tuning}).
+The next group of \(N\) cycles takes less time. If the oscillator
+is still too slow, successive pulses raise the voltage further
+until the return edges catch up. An early return reverses
+the correction.
+
+\paragraph{Generate the next return edge.}
+In the lower circuit of \figref{fig:clock-logic}, D receives the
+inverse of Q. Each rising VCO edge therefore switches Q to the
+opposite state. Two input cycles give one rising edge at Q.
+For a larger integer \(N\), a counter emits a pulse and starts
+counting again each time it reaches \(N\).
+
+\paragraph{What the loop filter smooths.}
+The filter receives current pulses from the charge pump. The clock
+edges go to the detector. For a fixed pulse current, a larger
+\(C_f\) gives a smaller voltage change during each brief pulse.
+Repeated pulses of one sign continue to change the voltage.
+Opposite pulses of equal area cancel over a pair, leaving a small
+voltage excursion between them.
+
+The extra branch in \figref{fig:clock-logic} lets some current flow
+through \(R_d\) into \(C_d\). The voltage across \(R_d\) responds
+as soon as this current changes. This gives the oscillator a prompt
+correction while the capacitors store charge. Choosing the resistance
+and capacitances together can damp repeated overshoots~\cite{clock_pll}.
+\eqnref{eq:clock-pump} describes the single-capacitor limit.
+
+\FloatBarrier
+\subsection{Generate a fractional multiple}
+
+Alternating counts of three and four gives two return intervals in
+seven input cycles (\figref{fig:clock-divider}). The mean frequency
+ratio is therefore
+\begin{equation}
+ \frac{f_{\rm VCO}}{f_{\rm ref}}=\frac{3+4}{2}=3.5 .
+ \label{eq:clock-half}
+\end{equation}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/divider.pdf}
+  \caption{Each rising edge ends a count. The middle row always counts three input cycles. The bottom row alternates three and four. Pulse widths are illustrative.}
+  \label{fig:clock-divider}
+\end{figure}
+
+A digital accumulator adds \(p\) on each comparison and wraps when
+it reaches \(M\). Use one extra input cycle on every wrap. Over
+\(M\) comparisons there are \(p\) wraps, giving the programmable
+mean multiplier \(K\)~\cite{clock_frac}.
+\begin{equation}
+ K=\frac{MN+p}{M}=N+\frac{p}{M},\qquad 0\leq p<M.
+ \label{eq:clock-fractional}
+\end{equation}
+The return pulses no longer have a fixed period. Even for a perfectly
+steady oscillator, the possible intervals in this scheme are
+\begin{equation}
+ T_{\rm short}=N T_{\rm VCO},\qquad
+ T_{\rm long}=(N+1)T_{\rm VCO}.
+ \label{eq:clock-return}
+\end{equation}
+The divider sets the average ratio by counting cycles. Even at
+the correct average rate, a short count can give an early edge
+and a long count a late one. In steady operation (\figref{fig:clock-ripple}) the pump adds
+as much charge as it removes over a complete repeating pattern.
+Any remaining ripple in the filter voltage varies the VCO frequency
+slightly. The alternating counts occur in the return path.
+The VCO supplies every cycle to the output.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/ripple.pdf}
+  \caption{The same alternating counts of three and four, with
+  equally early and late returns. Arrows mark rising edges. Each late edge charges the
+  capacitor for a quarter of a VCO period. Each early edge removes
+  the same charge. Doubling the capacitance halves the voltage
+  excursion for these prescribed pulses. The unit is the peak
+  rise with \(C_f\) alone.}
+  \label{fig:clock-ripple}
+\end{figure}

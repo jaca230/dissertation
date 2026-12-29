@@ -1,0 +1,38 @@
+\chapter{ML Reconstruction}
+\section{Background}
+\begin{itemize}
+  \item An ATAR event contains a variable number of strip hits. Each hit carries spatial, timing, view and energy information. A graph can represent hits as nodes and possible associations as edges.
+  \item Supervised learning pairs detector observables with simulation targets. A quantity available only from Monte Carlo belongs among training labels or diagnostics.
+\end{itemize}
+\sources{\repo{pioneerML_PURITY_plugin/blob/c4f9594073eac3e9b16ea635c5c4ec53daa7223f/README.md}{PURITY plugin, input specification}.}
+
+\section{Motivation}
+\begin{itemize}
+  \item Local ambiguities can propagate from hit grouping to a wrong stop or decay class. A model can combine information across the event and optionally use calorimeter measurements.
+  \item The strong class imbalance makes aggregate accuracy misleading. For a two-channel population with \(R=1.2327\times10^{-4}\), labeling every event sequential would give about \(99.988\%\) accuracy and zero direct-decay efficiency.
+  \item A comparison at common signal efficiency exposes differences in background leakage. The example uses physical proportions, independent of the training mixture.
+\end{itemize}
+\sources{\proposal{7}{Eq.~2}, \repo{pioneerML_PURITY_plugin/blob/c4f9594073eac3e9b16ea635c5c4ec53daa7223f/README.md}{PURITY plugin, input specification}.}
+
+\section{Dataset}
+\begin{itemize}
+  \item The documented chain starts from unmixed ROOT events. The selector builds mixed readout windows, fast response produces ATAR and LYSO quantities, and the Gaudi writer exports one Parquet row per retained event.
+  \item The PURITY loader expects event identity and ATAR \(x,y,z,E,t\), strip view and slice identifier. Optional LYSO fields include position, energy, time and slice.
+  \item This revision requires true positron energy for training and evaluation and optionally uses a signal flag. The input schema alone gives no event counts, class weights or training/test split.
+\end{itemize}
+\sources{\repo{pioneerml_manual/blob/9d8917e7a8d0b857435592ca8c631d796022b721/docs/simulation_integration/training/generating_training_data.md}{Generating training data}. \repo{pioneerML_PURITY_plugin/blob/c4f9594073eac3e9b16ea635c5c4ec53daa7223f/README.md}{PURITY plugin, input specification}.}
+
+\section{Framework}
+\begin{itemize}
+  \item The Gaudi \code{PIAMLWriter} exports the detector representation. The Parquet backend and task-specific loader read those files independently of Geant4.
+  \item The pioneerML plugin registers the loader, model architecture, output writer and loss. This separation permits several models to consume a common simulated sample.
+\end{itemize}
+\sources{\repo{pioneerml_manual/blob/9d8917e7a8d0b857435592ca8c631d796022b721/docs/simulation_integration/training/generating_training_data.md}{Generating training data}. \repo{pioneerML_PURITY_plugin/blob/c4f9594073eac3e9b16ea635c5c4ec53daa7223f/README.md}{PURITY plugin, input specification}.}
+
+\section{Models}
+\begin{itemize}
+  \item PURITY is a model plugin within pioneerML. The inspected implementation constructs graph neighborhoods by event, time slice and subsystem, then uses attention with geometric edge features.
+  \item The plugin registers a unified multitask loss. Energy prediction and a signal label have different targets and metrics. The available draft gives no validated resolution or classifier score for a specific training run.
+\end{itemize}
+\sources{\repo{pioneerML_PURITY_plugin/blob/c4f9594073eac3e9b16ea635c5c4ec53daa7223f/README.md}{PURITY plugin, input specification}. \repo{pioneerML_PURITY_plugin/blob/c4f9594073eac3e9b16ea635c5c4ec53daa7223f/src/pioneerml_purity_plugin/purity/model/purity_hybrid_model.py}{Model implementation}.}
+

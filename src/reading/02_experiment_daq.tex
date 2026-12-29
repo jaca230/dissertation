@@ -1,0 +1,61 @@
+\chapter{PIONEER DAQ}
+\section{Data Acquisition (DAQ) Design}
+\subsection{Physics and Detector Requirements Driving the Design}
+\begin{itemize}
+  \item The Phase I design must associate digitized waveforms, timing references, trigger records, calibration channels and detector status with the same event at roughly \(300\) kHz pion stops.
+  \item An unbiased prescaled reference, a high-energy sample, a normalization sample and a prompt tail sample constrain different efficiencies. A selection bias between channels directly affects the ratio.
+  \item Later pion beta studies envisage rates of order \(10\) MHz or higher. Configurable triggers, independent frontends and parallel event building permit different operating points.
+\end{itemize}
+\sources{\proposal{32}{Secs.~III F--G}, \paper{2203.05505}{Physics program}.}
+
+\subsection{Layered DAQ Architecture}
+\begin{itemize}
+  \item Digitizers buffer samples while trigger processors combine pion arrival, energy sums and track activity. A common clock and trigger decision identify the required windows.
+  \item Detector frontends unpack readout, format fragments and associate timestamps or trigger IDs. Pulse finding, zero suppression or GPU processing can reduce data volume here.
+  \item The event builder matches fragments from the same accepted trigger. MIDAS provides interprocess data flow, run control, slow control, logging and alarms.
+  \item Monitoring samples events during acquisition. ROOT analysis can expose response changes, trigger-rate shifts and synchronization failures before the run ends.
+\end{itemize}
+\sources{\proposal{35}{Figs.~16--18 and Sec.~III G}.}
+\diagram{daq_architecture/daq_layered_architecture}
+
+\subsection{Trigger, Timing, and Control}
+\begin{itemize}
+  \item \textbf{PI.} One in 1000 incident-pion triggers gives \(0.3\) kHz at \(300\) kHz. No energy or outgoing-track requirement, so the stream tests more selective triggers.
+  \item \textbf{CaloH.} The proposal uses an energy sum above about \(58\) MeV with a \(200\) ns trigger latency, no prescale and \(0.1\) kHz output. The \(56\) MeV cut in Chapter 1 illustrates an offline division.
+  \item \textbf{TRACK.} Charged-particle activity from the tracker or ATAR provides normalization and accidental studies. Prescale 50, output \(3.4\) kHz. PI, CaloH and TRACK use the tabulated \([-300,700]\) ns range.
+  \item \textbf{PROMPT.} The \(2\)--\(32\) ns interval enhances early positrons, including direct decays below the energy cut. No prescale, \(5\) kHz. ATAR topology helps reject the remaining muon chain.
+  \item The four listed rates sum to \(8.8\) kHz before accounting for overlaps. Unique event throughput depends on how coincident triggers are handled.
+  \item Run-control commands pass from MIDAS through the APOLLO Command Module to the electronics. Clock distribution and matching metadata let the backend detect missing or out-of-time fragments.
+\end{itemize}
+\sources{\proposal{33}{Table III and following trigger descriptions, Sec.~III G}.}
+
+\subsection{Readout Hardware Concepts}
+\begin{itemize}
+  \item The proposed APOLLO Command Module distributes timing, routes commands and performs FPGA processing. Appendix C.2.1 covers its hardware. FireFly optical links join FPGAs and PCIe connects to frontend computers.
+  \item Calorimeter boards buffer waveforms while FPGA preprocessing supplies energy sums for the trigger. Appendix C.2.2 shows the Cornell board. The Cornell concept uses 12 bits at roughly \(1\) GS/s. Chapter 3 describes the test stand operating at \(800\) MS/s.
+  \item The ATAR uses FAST-family amplifiers ahead of candidate external waveform digitizers. HDSoC and SAMPIC implement different buffering strategies.
+\end{itemize}
+\sources{\paper{1911.06452}{APOLLO platform}, \paper{2112.01556}{ATCA design}, \paper{2501.03702}{APOLLO testing}, \proposal{32}{Sec.~III F}, \proposal{37}{Fig.~17}, \atarpaper{5}{Sec.~5}.}
+
+\section{Data Compression}
+\begin{itemize}
+  \item Waveform data dominate the storage budget. More active channels, wider windows or a higher trigger rate increase the payload before compression. The distinction between input, processing and sustained storage rates determines where data reduction is needed.
+  \item The proposal budgets roughly \(3.5\) GB/s raw and \(300\) MB/s stored, an input-to-output ratio near \(12:1\). Event building and compression must sustain the input rate even when storage is slower.
+  \item The proposal reads 1000 calorimeter channels for \(200\) ns. At \(1\) GS/s and two bytes per sample that is \(400{,}000\) bytes per event. At \(8.8\) kHz it gives \(3.52\) GB/s before overhead or overlap.
+  \item The manuscript's separate zero-suppression scenario keeps 19 channels, or \(7600\) bytes per event. PI, CaloH, TRACK and PROMPT contribute \(2.28,\ 0.76,\ 25.84,\ 38.0\) MB/s, respectively. Total \(66.88\) MB/s for that calorimeter payload.
+  \item For ATAR the proposal assumes 66 digitizer channels and \(30\) ns islands, giving roughly \(2.4,\ 0.8,\ 27,\ 40\) MB/s. A separate high-threshold stream uses 20 channels.
+  \item Table III lists \(0.014\) MB/s for the TRACK high-threshold stream. The other rows imply 40 bytes/event, which gives \(0.136\) MB/s at \(3.4\) kHz. The discrepancy is unresolved.
+  \item The four high-threshold rates as printed are \(0.012,\ 0.004,\ 0.014,\ 0.2\) MB/s in PI, CaloH, TRACK and PROMPT order. Chapter 1 gives their trigger windows and prescales.
+  \item The compression study needs both sustained throughput and checks of reconstructed pulse time, energy and shape. A smaller event record alone cannot establish that the selection efficiency is unchanged.
+  \item Lossless delta encoding exploits correlations between adjacent samples. Golomb coding compresses frequent small differences. Zero suppression and real-time pulse fits instead depend on the information retained for energy, timing and pulse shape.
+\end{itemize}
+\sources{\proposal{33}{Table III}, \proposal{40}{Sec.~III G, data reduction}. The 19-channel rates are scaled calculations.}
+
+\section{Data Quality Monitor System}
+\begin{itemize}
+  \item The documented MIDAS monitoring path has three applications. A C++ publisher reads events, preprocesses data and publishes updates through ZeroMQ.
+  \item A Python receiver buffers updates and exposes HTTP endpoints through FastAPI. The React and Plotly client renders detector-specific plots through plugins.
+  \item This design separates acquisition from display updates. A monitoring histogram reflects the sampled stream and its selection, so its entry rate alone cannot establish total DAQ throughput.
+\end{itemize}
+\sources{\repo{flexible_dqm_manual/blob/dc1c52ce25d3b7f5334408fc2252fa2dcb28cfb8/docs/software.md}{DQM software overview and data flow}.}
+

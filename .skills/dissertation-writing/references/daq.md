@@ -14,7 +14,7 @@ observable, a data rate or a selection bias.
   timing or energy effects only where a comparison supports them.
 - A proposal estimate and a test-stand measurement can both be correct.
   Identify the detector option and conditions before comparing the values.
-  Check the assumptions behind `tab:lyso_rates` in the compression section.
+  Check the 19-channel estimate against proposal Table III in the reading copy.
 - Explain what a data quality plot diagnoses and how an operator uses it.
   Reserve detailed configuration or installation instructions for the
   software or experimental procedures appendix.

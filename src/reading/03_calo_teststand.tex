@@ -1,0 +1,32 @@
+\chapter{Calorimeter Digitization and Readout}
+\section{The Muon \texorpdfstring{\(g-2\)}{g-2} Readout System}
+\begin{itemize}
+  \item The PIONEER test stand reuses the Muon \(g-2\) microTCA waveform chain. Cornell WFD5 boards accept differential inputs. An FC7 receives triggers and transmits them optically to the AMC13.
+  \item The AMC13 aggregates digitizer records and sends them to the acquisition computer over 10 GbE. The microTCA carrier hub provides a separate 1 GbE crate-management path.
+  \item The inherited Meinberg GPS timing system provided absolute timestamps for correlating separate systems in \(g-2\). Relative pulse times in the LYSO analysis come from the digitized waveforms.
+\end{itemize}
+\sources{\repo{teststand_daq_manual/blob/53894616451aa0bc1922ae50742fe93c431e2c2b/docs/hardware_overview.md}{Test stand hardware, one-crate diagram}.}
+
+\section{Test Stand Hardware and Waveform Digitization}
+\begin{itemize}
+  \item A photomultiplier converts scintillation light to a pulse. Integrating the pedestal-subtracted samples estimates charge. Calibration converts that charge to deposited energy.
+  \item Both papers describe digitization at \(800\) MS/s with 12 bits across \(2\) V. This gives \(1.25\) ns sample spacing and an ideal ADC step of \(2/4096\simeq0.488\) mV.
+  \item Several samples constrain the pulse arrival time. A fit to a known shape can yield timing precision finer than the sample spacing.
+\end{itemize}
+\sources{\rectpaper{5}{Sec.~2.1}, \taperpaper{9}{Secs.~4.3 and 5.2}.}
+
+\section{Data Acquisition Software}
+\begin{itemize}
+  \item The host unpacks triggered AMC13 data and forms MIDAS events. The experiment's online database holds configuration, including logger output settings.
+  \item The logger supports native MIDAS files and LZ4-compressed records. Offline unpacking uses the detector map to associate waveform channels with physical detectors.
+\end{itemize}
+\sources{\repo{teststand_daq_manual/blob/53894616451aa0bc1922ae50742fe93c431e2c2b/docs/hardware_overview.md}{Test stand hardware, one-crate diagram}. \repo{teststand_daq_manual/blob/53894616451aa0bc1922ae50742fe93c431e2c2b/docs/midas.md}{MIDAS storage and unpacking}.}
+
+\section{Readout Modifications for the LYSO Beam Tests}
+\begin{itemize}
+  \item The rectilinear setup used ten LYSO crystals and four surrounding NaI(Tl) detectors. The tapered setup used six LYSO crystals and eight NaI(Tl) detectors. These layouts change the channel map and the leakage measurement.
+  \item The rectilinear analysis integrated from \(-25\) to \(+180\) ns around the largest pulse. The tapered analysis used \(-20\) to \(+200\) ns. These are analysis windows, distinct from the digitizer record length.
+  \item In the tapered test, the beam rate reached \(7\) kHz. An analog gate limited the trigger to about \(1.5\) kHz for stable operation. The papers document the setups without assigning individual responsibility for each hardware change.
+\end{itemize}
+\sources{\rectpaper{17}{Sec.~3, Fig.~11}, \taperpaper{9}{Secs.~4.1--4.3}.}
+

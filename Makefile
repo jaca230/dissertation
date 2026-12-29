@@ -40,8 +40,22 @@ github:
 .PHONY: figures
 figures:
 	python scripts/figures/atar.py
+	python scripts/figures/clocking.py
 	python scripts/figures/history.py
+	python scripts/figures/simulation.py
 	python scripts/figures/measurement_strategy.py
 	python scripts/figures/pioneer_goal.py
 	python scripts/figures/daq_architecture.py
 	python scripts/figures/daq_triggers.py
+
+.PHONY: reading
+reading:
+	cd src && latexmk -pdf -synctex=1 -interaction=nonstopmode -output-directory=../build reading.tex
+
+.PHONY: schedule
+schedule:
+	python scripts/schedule/generate.py
+
+.PHONY: schedule-live
+schedule-live:
+	python -m scripts.schedule.serve

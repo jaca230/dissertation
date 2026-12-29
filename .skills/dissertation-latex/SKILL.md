@@ -10,6 +10,11 @@ directory to `src/` and compiles `main.tex` with pdfLaTeX, latexmk and BibTeX.
 
 ## Place changes
 
+- For a new section, insert the relevant displayed equations directly in
+  the main source before Jack writes. Check signs, dimensions, normalization
+  and limiting assumptions against the source or derivation. Reuse existing
+  notation and labels. Give new referenceable equations unique `eq:` labels.
+  Check placement alongside requested figures in the compiled manuscript.
 - Follow `src/main.tex` into the relevant chapter's `main.tex`. An added
   section file needs an input in the chapter's reading order. Appendices
   enter through `src/chapters/appendices/main.tex`.

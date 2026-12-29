@@ -16,13 +16,41 @@ observables, with modeled detector response, before it is applied to data.
 \subsection{End-to-End Software Chain}
 \label{subsec:simulation-software-chain}
 
-The PIONEER simulation framework is organized as a sequence of replaceable
-software stages. A geometry-building stage constructs the detector description
+The PIONEER simulation proceeds in three modular stages
+(\figref{fig:simulation-chain}). Geant4 uses Monte Carlo methods to
+simulate particle transport and energy deposition in the detector.
+Gaudi~\cite{gaudi_2001} coordinates the next two stages. The detector
+response model converts simulated energy deposits into detector-level
+objects stored in ROOT files. Reconstruction algorithms then use these
+objects to identify decay topologies and estimate the event properties
+needed to determine \(R_{e/\mu}\) and evaluate systematic corrections.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../resources/figures/generated/simulation/chain.pdf}
+  \caption{Fast simulation of a direct pion decay in the ATAR and LYSO.
+  Darker crystals have higher energy. The cross marks the cluster centroid.}
+  \label{fig:simulation-chain}
+\end{figure}
+
+This modular design supports detector R\&D by allowing researchers to
+vary the detector geometry, response model, or reconstruction algorithms
+independently. Comparing simulation results before and after each change
+isolates its effect on the quantities used in the analysis. The PIONEER 
+simulation is designed to run in a containerized environment (via Docker, for example).
+This keeps the software environment consistent
+across compute nodes which helps synchronize collaborative efforts and
+simplify setup for large production runs across many compute nodes.
+
+\subsection{Monte Carlo}
+\label{subsec:simulation-monte-carlo}
+
+A geometry-building stage constructs the detector description
 from configurable inputs, allowing detector concepts, local test setups, and
 material studies to be changed without rewriting the full chain. A
 Geant4-based Monte Carlo stage then generates the requested primary particles
 or decays and transports particles through the detector material
-\cite{geant4_2003,geant4_2016}. This stage also records truth-level
+\cite{geant4_2003,geant4_2016}. This stage records truth-level
 information, such as particle identities, trajectories, energy deposits, decay
 points, and interaction volumes.
 
@@ -52,21 +80,10 @@ represented within the simulation framework.
   \label{fig:simulation-geometry-renders}
 \end{figure}
 
-The PIONEER collaboration uses Gaudi \cite{gaudi_2001} for detector
-response and reconstruction. The response stage converts simulated energy
-deposits into detector-level objects stored in ROOT format. Reconstruction
-uses these objects to identify the pion stop, classify the decay topology
-and estimate the positron energy, time and direction.
+\FloatBarrier
 
-This staged structure encourages modular detector R\&D and isolated studies.
-Geometry, response, or reconstruction stages can be replaced, removed, or
-specialized to determine how a particular assumption affects later analysis
-quantities. The project is distributed with a Docker-based environment and
-configurable production workflows so that simulation campaigns can be rerun
-reproducibly as detector descriptions and reconstruction methods are updated.
-
-\subsection{Detector Response and Reconstruction}
-\label{subsec:simulation-reconstruction}
+\subsection{Detector Response}
+\label{subsec:simulation-detector-response}
 
 The detector-response stage converts idealized Monte Carlo information into
 observables limited by detector resolution, thresholds, timing, segmentation,
@@ -79,6 +96,9 @@ strip-level hit information with modeled position, time, and energy
 resolution. For the calorimeter, measured energy and timing resolutions
 from the rectilinear and tapered LYSO arrays provide benchmarks for the
 response model \cite{beesley_lyso_threshold_2024,tapered_lyso_pioneer_2026}.
+
+\subsection{Reconstruction}
+\label{subsec:simulation-reconstruction}
 
 The ATAR plane number locates a hit along the beam axis. Strips parallel
 to \(y\) measure \(x\), and strips parallel to \(x\) measure \(y\).
@@ -140,6 +160,7 @@ view, time and deposited energy. The plugin can also include calorimeter
 information. Other plugins can use the same simulated events to train and
 evaluate different reconstruction models.
 
+\FloatBarrier
 \subsection{Simulation Challenges}
 \label{subsec:simulation-challenges}
 
@@ -155,15 +176,11 @@ threshold.
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.95\textwidth]{../resources/figures/chapters/01_introduction/simulation_difficulties}
-  \caption{
-  Example ATAR reconstruction tasks relevant to the \(R_{e/\mu}\)
-  measurement. Left: determination of the pion stopping location from the
-  three-dimensional energy-deposition pattern. Center: reconstruction of the
-  outgoing positron direction from sparse tracker hits. Right: identification and
-  rejection of events containing visible muon activity, which can contaminate
-  samples used to characterize the low-energy \(\pi\to e\nu\) response tail.
-  }
+  \includegraphics[width=\textwidth]{../resources/figures/generated/simulation/challenges.pdf}
+  \caption{Illustrative ATAR reconstruction in one strip projection.
+  (a) Locating the pion stop. (b) Estimating the outgoing positron
+  direction from strip hits. (c) Identifying a sequential decay by
+  the short muon track between the pion stop and the positron origin.}
   \label{fig:simulation-difficult-topologies}
 \end{figure}
 

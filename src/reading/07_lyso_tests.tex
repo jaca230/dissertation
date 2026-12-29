@@ -1,0 +1,68 @@
+\chapter{LYSO Calorimeter Beam Tests}
+\section{Measurement Goals}
+\begin{itemize}
+  \item The rectilinear test established a reference for LYSO response. Large tapered crystals change light transport and shower containment in the proposed pointing geometry.
+  \item The performance criteria include energy resolution better than \(2.5\%\) at \(50\) MeV and timing better than \(200\) ps. The low-energy tail has a separate requirement because the signal can migrate far outside the peak.
+  \item The full calorimeter target is less than \(1\%\) of signal below the cut, with the fraction known to \(1\%\) relative precision. At a tail fraction of \(0.01\), this corresponds to an absolute uncertainty of \(10^{-4}\).
+\end{itemize}
+\sources{\taperpaper{3}{Secs.~1 and 5.1}.}
+
+\section{Rectilinear LYSO Array}
+\subsection{Experimental Setup}
+\begin{itemize}
+  \item November 2023, PSI \(\pi\)M1. Ten rectilinear crystals, each \(2.5\times2.5\times18\) cm\(^3\), exposed to a \(30\)--\(100\) MeV positron beam. Four NaI(Tl) detectors surrounded the array to tag escaping energy.
+  \item An XY table moved the array to center the beam on individual crystals for calibration. The upstream timing counter identified multiple particles and the hodoscope supplied an independent impact position.
+\end{itemize}
+\sources{\rectpaper{12}{Sec.~3, apparatus and beamline}.}
+
+\subsection{Measurements and Analysis}
+\begin{itemize}
+  \item Source measurements and muon tomography tested response versus depth. For beam pulses the quieter of the first and last \(100\) ns set the baseline. Charge integration used \([t_{\max}-25,t_{\max}+180]\) ns.
+  \item Beam timing rejected nonpositrons. Multiple T0 peaks flagged pileup. A NaI veto selected contained showers. Summing the NaI energy instead gives a separate comparison sensitive to leakage.
+  \item A Crystal Ball fit separates the central Gaussian width from the low-energy tail. Time differences between crystals require subtraction of the reference contribution in quadrature.
+\end{itemize}
+\sources{\rectpaper{17}{Fig.~11, Fig.~13 and Sec.~3.10}.}
+
+\subsection{Results}
+\begin{itemize}
+  \item Longitudinal nonuniformity below \(4\%\). At \(70\) MeV, the fitted energy width \(\sigma/\mu=(1.52\pm0.03)\%\) with the NaI veto. The alternative FWHM-based width gives \(1.71\%\), and including NaI energy instead of vetoing gives \(1.75\%\).
+  \item Single-crystal timing resolution was \(880\) ps at \(1\) MeV deposited and \(110\) ps at \(30\) MeV, after removing the reference contribution.
+  \item At \(70\) MeV the position resolution was about \(6.0\) mm per coordinate with the neural network and \(6.4\) mm with the center-of-mass method.
+  \item A separate \(17.6\) MeV photon measurement using optimized PMT dividers gave \(2.6\%\) energy resolution. That result uses a different particle source and operating condition.
+\end{itemize}
+\sources{\rectpaper{22}{Fig.~13}, \rectpaper{24}{Secs.~3.9--3.10}, \rectpaper{31}{Sec.~5}.}
+
+\section{Tapered LYSO Array}
+\subsection{Experimental Setup}
+\begin{itemize}
+  \item August--September 2025, PSI \(\pi\)M1. A central pentagonal crystal and five hexagonal neighbors formed a six-crystal sector. The narrow ends faced upstream. Eight NaI(Tl) detectors caught lateral leakage.
+  \item The beam covered \(20\)--\(80\) MeV. T0 and a veto aperture selected incoming particles. A double-sided silicon hodoscope with \(1\) mm pitch measured the transverse position.
+  \item At \(70\) MeV the beam spot had \(\sigma\simeq10.3\) mm after the veto selection. The gate limited trigger rates to about \(1.5\) kHz.
+\end{itemize}
+\sources{\taperpaper{9}{Secs.~2 and 4.1--4.2, Fig.~4}.}
+
+\subsection{Measurements and Analysis}
+\begin{itemize}
+  \item The integration interval was \([t_{\max}-20,t_{\max}+200]\) ns. Intrinsic LYSO activity and a cobalt-60 source set initial gains. The \(511\) keV annihilation peak and an in-beam minimization refined the calibration.
+  \item RF phase rejected beam muons and pions. Multiple T0 pulses and small veto signals tagged pileup. A \(7\) mm radius cut selected impacts near the pentagon center for the containment study.
+  \item Per-channel templates from aligned pulses gave fitted amplitudes and time offsets. The reference timing variance came from a three-detector method.
+  \item A logarithmic energy-weighted centroid used \(w_0=2.6\) from a simulation scan at \(70\) MeV. Hodoscope bins separated local position bias from residual spread.
+\end{itemize}
+\sources{\taperpaper{10}{Secs.~4.3--4.5 and 5.2--5.3, Appendix B}.}
+
+\subsection{Results}
+\begin{itemize}
+  \item Longitudinal nonuniformity below \(7\%\). Energy resolution below \(2\%\) above \(40\) MeV and \(1.75\%\) at \(70\) MeV. The fitted constant term was \(1.59\pm0.03\) percent.
+  \item At \(70\) MeV the fraction below \(56\) MeV relative to entries from \(0\) to \(100\) MeV was \((2.2\pm0.1)\%\), statistical error only. Simulation attributes most of this tail to lateral leakage.
+  \item Timing resolution below \(140\) ps for \(30\) MeV deposits. At \(70\) MeV incident energy the raw position residual RMS was \(5.43\) mm in \(x\) and \(5.69\) mm in \(y\). Removing local biases gave \(5.06\) and \(5.20\) mm within the hodoscope coverage.
+\end{itemize}
+\sources{\taperpaper{14}{tail fraction}, \taperpaper{17}{Fig.~10 and Sec.~5.3}, \taperpaper{19}{Sec.~6}.}
+
+\section{Comparison with Calorimeter Requirements}
+\begin{itemize}
+  \item The tapered array meets the \(50\) MeV resolution criterion within the measured range. Both arrays achieved timing below \(200\) ps for \(30\) MeV deposits. The timing comparison uses deposited energy, whereas the energy-resolution comparison uses incident beam energy.
+  \item The \(70\) MeV widths of \(1.52\%\) and \(1.75\%\) differ by \(0.23\) percentage points. Event selection, leakage, PMTs and geometry also changed. The difference alone cannot isolate the effect of tapering.
+  \item The six-crystal tail of \(2.2\%\) exceeds the full-detector goal. Full-geometry simulation predicts less lateral leakage. Containment and in situ tail calibration remain separate from the demonstrated peak resolution.
+\end{itemize}
+\sources{\rectpaper{25}{Sec.~3.10}, \taperpaper{14}{Secs.~5.1 and 6}.}
+

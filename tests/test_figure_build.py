@@ -16,6 +16,8 @@ def test_make_figures_from_empty_output(tmp_path):
         tmp_path / "scripts/figures",
         ignore=shutil.ignore_patterns("__pycache__"),
     )
+    scans = Path("resources/figures/chapters/01_introduction/history")
+    shutil.copytree(root / scans, tmp_path / scans)
     subprocess.run(
         ["make", "figures"],
         cwd=tmp_path,
@@ -30,7 +32,9 @@ def test_make_figures_from_empty_output(tmp_path):
         match
         for tex in (root / "src").rglob("*.tex")
         for match in re.findall(
-            r"\\includegraphics(?:\[[^]]*\])?\{\.\./resources/figures/generated/([^}]+)\}",
+            # Match literal paths and the reading copy's \diagram arguments.
+            r"(?:\\includegraphics(?:\[[^]]*\])?\{\.\./resources/figures/generated/"
+            r"|\\diagram\{)([^#}]+)\}",
             tex.read_text(),
         )
     }

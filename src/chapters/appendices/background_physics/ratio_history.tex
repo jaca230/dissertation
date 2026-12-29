@@ -1,0 +1,223 @@
+\section{Historical Development of the Pion Decay Ratio}
+\label{sec:remu-history}
+\label{subsec:remu-history}
+
+The 1947 observations established that a pion could decay into a
+muon (\secref{subsec:measurement-history}). Why did this channel
+dominate when the lighter electron had more phase space available?
+Even with equal couplings to electrons and muons, the answer depended
+on the form of the weak interaction \cite{ruderman_finkelstein}.
+The relative decay rates could therefore distinguish between
+competing forms of the weak vertex.
+
+\subsection{Pseudoscalar and axial-vector couplings}
+
+In 1949, Ruderman and Finkelstein compared weak couplings through a
+virtual nucleon pair (\figref{fig:history-nucleons})
+\cite{ruderman_finkelstein,fidecaro_history}.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[font=\small]
+    \foreach \x/\kind/\vertex in {0/Pseudoscalar/P,7.8/Axial vector/A}{
+      \begin{scope}[xshift=\x cm]
+        \node at (0,1.7) {\textbf{\kind}};
+        \draw[thick] (-2.9,0) node[left] {\(\pi^-\)} -- (-1.65,0);
+        \draw[/tikzfeynman/fermion] (-1.65,0) .. controls (-1,1.25) and (.3,1.25) .. (1,0);
+        \draw[/tikzfeynman/anti fermion] (-1.65,0) .. controls (-1,-1.25) and (.3,-1.25) .. (1,0);
+        \node at (-.32,1.23) {\(n\)};
+        \node at (-.32,-1.28) {\(\bar p\)};
+        \fill (-1.65,0) circle (2pt);
+        \fill (1,0) circle (2pt);
+        \node at (.59,0) {\(\vertex\)};
+        \draw[/tikzfeynman/fermion] (1,0) -- (2.9,.94) node[right] {\(\ell^-\)};
+        \draw[/tikzfeynman/anti fermion] (1,0) -- (2.9,-.94) node[right] {\(\bar\nu_\ell\)};
+      \end{scope}
+    }
+  \end{tikzpicture}
+  \caption{The virtual neutron--antiproton pair couples to leptons
+  through a pseudoscalar (\(P\)) or axial-vector (\(A\)) vertex.
+  The pion is pseudoscalar in both cases.}
+  \label{fig:history-nucleons}
+\end{figure}
+
+For a spin-zero pion, the only four-vector available to the axial
+current is the pion momentum. Let \(C_P\) and \(C_A\) include the
+nucleon loop and weak coupling, each common to both lepton flavors.
+With the spinors of Appendix~\ref{subsec:pion-matrix-element-appendix},
+\begin{align}
+ \mathcal M_P &=
+ \underbrace{C_P}_{\text{pion factor}}\,
+ \underbrace{\bar u(p_\ell)\gamma^5 v_\uparrow(p_\nu)}_{\text{pseudoscalar vertex}},
+ \label{eq:history-mp}\\
+ \mathcal M_A &=
+ \underbrace{C_A p_\pi^\alpha}_{\text{pion factor}}\,
+ \underbrace{\bar u(p_\ell)\gamma_\alpha\gamma^5 v_\uparrow(p_\nu)}_{\text{axial-vector vertex}} .
+ \label{eq:history-ma}
+\end{align}
+In the pion rest frame, the spatial components of the pion four-momentum 
+vanish, leaving only the time component. Using
+\begin{equation}
+ p_\pi^\alpha=(m_\pi,\mathbf 0),\qquad
+ \bar u=u^\dagger\gamma^0,\qquad
+ \gamma^5 v_\uparrow=-v_\uparrow ,
+ \label{eq:history-dirac}
+\end{equation}
+we obtain
+\begin{align}
+ \mathcal M_P &=-C_P\,u^\dagger(p_\ell)\gamma^0 v_\uparrow(p_\nu),\\
+ \mathcal M_A &=-C_A m_\pi\,u^\dagger(p_\ell)v_\uparrow(p_\nu).
+ \label{eq:history-contraction}
+\end{align}
+The two \(\gamma^0\) factors cancel in the axial amplitude.
+In the pseudoscalar amplitude the remaining \(\gamma^0\) changes
+the sign of the lower spinor components.
+\begin{equation}
+ v_\uparrow(p_\nu)=\sqrt p
+ \begin{pmatrix}1\\0\\-1\\0\end{pmatrix},
+ \qquad
+ \gamma^0v_\uparrow(p_\nu)=\sqrt p
+ \begin{pmatrix}1\\0\\1\\0\end{pmatrix}.
+ \label{eq:history-spinors}
+\end{equation}
+For a charged lepton moving along \(+z\), only \(u_\uparrow\) contributes.
+\begin{align}
+ \mathcal M_P &=-C_P\sqrt{(E_\ell+m_\ell)p}
+ \left(1+\frac{p}{E_\ell+m_\ell}\right),\\
+ \mathcal M_A &=-C_A m_\pi\sqrt{(E_\ell+m_\ell)p}
+ \left(1-\frac{p}{E_\ell+m_\ell}\right).
+ \label{eq:history-products}
+\end{align}
+Substituting the two-body kinematics gives
+\begin{align}
+ \mathcal M_P &=-C_P\sqrt{m_\pi^2-m_\ell^2},\\
+ \mathcal M_A &=-C_A m_\ell\sqrt{m_\pi^2-m_\ell^2}.
+ \label{eq:history-amplitudes}
+\end{align}
+For this helicity, the decay rates follow from Appendix~\ref{subsec:tree-level-remu-appendix}.
+\begin{align}
+ \Gamma_P^{(\uparrow)} &= \frac{|C_P|^2}{16\pi m_\pi^3}(m_\pi^2-m_\ell^2)^2 ,
+ &\Gamma_A^{(\uparrow)} &= \frac{|C_A|^2m_\ell^2}{16\pi m_\pi^3}(m_\pi^2-m_\ell^2)^2 .
+ \label{eq:history-widths}
+\end{align}
+Summing both helicities doubles each decay rate for these pure couplings.
+The common factors cancel in the ratios \cite[pp.~399--400]{fidecaro_history}.
+\begin{align}
+ R_{e/\mu}^{\rm pseudoscalar}
+ &=\left(\frac{m_\pi^2-m_e^2}{m_\pi^2-m_\mu^2}\right)^2
+ \simeq 5.49, \label{eq:history-pseudo}\\
+ R_{e/\mu}^{\rm axial}
+ &=\frac{m_e^2}{m_\mu^2}
+ \left(\frac{m_\pi^2-m_e^2}{m_\pi^2-m_\mu^2}\right)^2
+ \simeq 1.28\times10^{-4}.
+ \label{eq:history-axial}
+\end{align}
+The predominance of muons disfavored a pure pseudoscalar coupling.
+Testing the axial prediction required finding roughly one electronic
+decay per \(8{,}000\) muonic decays.
+
+\FloatBarrier
+\subsection{Sensitivity of the first searches}
+
+Friedman and Rainwater found at most one electronic candidate for
+1,419 muonic decays in 1951 \cite{friedman_rainwater}. The axial
+prediction gives fewer than one expected event even at full acceptance.
+\begin{equation}
+ 1{,}419 \times 1.28\times10^{-4}\simeq 0.18 .
+ \label{eq:history-emulsion}
+\end{equation}
+
+The 1955 range telescope and 1957 magnetic spectrometer selected
+positrons by penetration depth and momentum, respectively
+(\figref{fig:history-searches}). After background subtraction,
+Lokanathan and Steinberger obtained \cite{lokanathan_steinberger}
+\begin{equation}
+ R_{e/\mu}^{\rm estimate}=(-0.3\pm0.9)\times10^{-4}.
+ \label{eq:history-nevis}
+\end{equation}
+Anderson and Lattes assigned a \(1\%\) probability to a ratio above
+the following limit \cite{anderson_lattes,fidecaro_history}.
+\begin{equation}
+ R_{e/\mu}^{\rm limit}=2.1\times10^{-5},\qquad
+ \frac{R_{e/\mu}^{\rm axial}}{R_{e/\mu}^{\rm limit}}\simeq 6.1 .
+ \label{eq:history-limit}
+\end{equation}
+The discrepancy with later measurements (\figref{fig:remu-early})
+may reflect an unaccounted systematic effect.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.84\linewidth]{../resources/figures/generated/history/early_results.pdf}
+  \caption{Electronic decay searches
+  \cite{lokanathan_steinberger,anderson_lattes,fazzini_1958,impeduglia_1958,ashkin_pion,fidecaro_history}.
+  Arrows point toward allowed values. Bars show reported uncertainties. The line marks the axial prediction.}
+  \label{fig:remu-early}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.94\linewidth]{../resources/figures/generated/history/early_searches.pdf}
+  \caption{Top, the polyethylene range telescope at Columbia
+  University's Nevis Cyclotron Laboratories \cite{lokanathan_steinberger}.
+  Bottom, the University of Chicago magnetic spectrometer
+  \cite{anderson_lattes}. Left, original apparatus drawings reproduced
+  from Fidecaro \cite[Figs.~1 and 2]{fidecaro_history}. Right, schematic
+  positron paths.}
+  \label{fig:history-searches}
+\end{figure}
+
+\FloatBarrier
+\subsection{A test of the universal weak current}
+
+\begingroup
+\setlength{\intextsep}{7pt}
+Wu et al.\ found that polarized \(^{60}\mathrm{Co}\) emitted more electrons
+opposite the nuclear spin (\figref{fig:history-cobalt}) \cite{wu_parity}.
+This violates parity because reflection reverses momentum but preserves spin.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.84\linewidth]{../resources/figures/generated/history/cobalt_parity.pdf}
+  \caption{Wu et al.\ (1957) \cite[Figs.~1--2]{wu_parity}.
+  Anthracene detected electrons and sodium iodide counters monitored
+  nuclear polarization. The count asymmetry vanished as the source warmed.}
+  \label{fig:history-cobalt}
+\end{figure}
+
+In 1957--1958, Sudarshan and Marshak and, independently, Feynman
+and Gell-Mann proposed a universal \(V-A\) interaction
+\cite{sudarshan_marshak,feynman_gellmann,fidecaro_history}.
+Its left-chiral lepton current is
+\begin{equation}
+ J^\alpha_\ell =
+ \bar u_\ell \bigl(\gamma^\alpha-\gamma^\alpha\gamma^5\bigr)v_\nu
+ =2\bar u_\ell\gamma^\alpha P_L v_\nu,\qquad
+ P_L=\frac{1-\gamma^5}{2}.
+ \label{eq:history-va}
+\end{equation}
+In the dominant \(5^+\to4^+\) decay, the electron spin aligns with
+the fully polarized parent (\figref{fig:history-spin}).
+The left-chiral current favors negative helicity, so electrons preferentially
+travel opposite the nuclear spin \cite{wauters_cobalt}.
+Wu's result supported \(V-A\) without uniquely identifying it.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/history/cobalt_spin.pdf}
+  \caption{For zero orbital angular momentum the leptons share the missing
+  unit of spin. The electron mass allows both directions along the spin axis.}
+  \label{fig:history-spin}
+\end{figure}
+
+Pion decay tested a separate consequence of universality.
+Only the axial part of the hadronic current contributes, so the
+universal \(V-A\) theory recovered the 1949 axial
+prediction (\eqnref{eq:history-axial}), in apparent conflict with the
+1957 upper limit. CERN and Columbia observed the electronic mode in
+1958 (\secref{subsec:measurement-history})
+\cite{fazzini_1958,impeduglia_1958}. CERN's 1959 measurement confirmed
+the suppression predicted by the axial coupling
+(\figref{fig:remu-early}) \cite{ashkin_pion}.
+
+\FloatBarrier
+\endgroup

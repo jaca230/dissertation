@@ -1,0 +1,34 @@
+\chapter{ATAR Digitization and Readout}
+\section{ATAR Signals and Readout Requirements}
+\begin{itemize}
+  \item The same strip can record a large stopping pulse followed by a small positron signal. Timing jitter, recovery after saturation and the separation of two pulses affect different aspects of reconstruction.
+  \item The proposal specifies roughly \(1.5\) ns pulse-pair resolution. The later ATAR study discusses \(2\) ns separation and \(200\) ps single-hit timing. These values refer to different specifications and revisions.
+  \item The FAST3 front end amplifies 16 channels per chip. Roughly \(15\) cm of flex carries the signals upstream so the amplifiers and cooling stay outside the positron acceptance.
+  \item The 2026 readout concept spans about \(-200\) to \(+800\) ns relative to the pion stop, a \(1\,\mu\mathrm{s}\) interval.
+\end{itemize}
+\sources{\proposal{22}{ATAR requirements}, \atarpaper{3}{Secs.~3.2 and 5}.}
+
+\section{HDSoC Digitization and Readout}
+\begin{itemize}
+  \item The Nalu Scientific HDSoC version discussed by Rohe has 32 channels, \(1\)--\(2\) GS/s sampling and up to 2048 samples per channel. The full buffer spans \(2.048\,\mu\mathrm{s}\) at \(1\) GS/s or \(1.024\,\mu\mathrm{s}\) at \(2\) GS/s.
+  \item The concept samples the full trigger window and retains the relevant waveform segments. In the documented test setup a Nexys Video Artix-7 board handles firmware and 1 GbE communication.
+  \item Rohe reports good linearity at \(1\) GS/s and an estimated \(8\%\) chance of failing to resolve two pulses within \(2\) ns on the evaluation board. This is specific to that test and separation.
+\end{itemize}
+\sources{\atarpaper{5}{Sec.~5, pp.~5--6}, \repo{hdsoc_daq_manual/blob/25f237074e60de0010956111d997db50c1c79fdc/docs/hardware.md}{HDSoC hardware overview}.}
+
+\section{SAMPIC Digitization and Readout}
+\begin{itemize}
+  \item SAMPIC samples at \(1.6\)--\(10\) GS/s with a 64-sample buffer per channel. The corresponding record spans \(40\) to \(6.4\) ns, depending on sampling rate.
+  \item Two or four channels can serve one input in succession. A later pulse can trigger another buffer while the first is occupied. This trades physical channels for additional short records.
+  \item The dead-time analysis compares observed rates with the pulser frequency. Rates near one or two records per pulser cycle correspond to single or double responses. Intermediate rates indicate mixed behavior.
+\end{itemize}
+\sources{\atarpaper{5}{Sec.~5}, \repo{sampic_deadtime_tests/blob/226990919f05e4998b6b9bdc1bc605ddfc0939bc/README.md}{Dead-time analysis, event classification}.}
+
+\section{Comparison of HDSoC and SAMPIC}
+\begin{itemize}
+  \item At \(1\) GS/s the HDSoC record covers the full \(1\,\mu\mathrm{s}\) window with margin. At \(10\) GS/s SAMPIC places ten samples per ns within a short record. Dense sampling and long time coverage address different failure modes.
+  \item Two pulses in one record test waveform separation. Two separate records test retrigger efficiency and dead time. A missing second record and an unresolved second peak can both remove a muon tag.
+  \item The quoted HDSoC close-pair result and SAMPIC buffer specifications use different denominators. They do not establish a measured ranking at matched pulse amplitudes and separations.
+\end{itemize}
+\sources{\atarpaper{5}{Sec.~5}. Buffer durations are sample count divided by sampling frequency.}
+

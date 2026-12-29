@@ -1,0 +1,226 @@
+\chapter{Introduction and Physics Motivation}
+\section{Physics Motivation}
+\subsection{Lepton Flavor Universality}
+\begin{itemize}
+  \item Lepton flavor universality (LFU) in charged currents means equal \(W\) couplings, \(g_e=g_\mu=g_\tau\). Different lepton masses still give unequal partial widths.
+  \item \(R_{e/\mu}=\Gamma(\pi^+\to e^+\nu_e(\gamma))/\Gamma(\pi^+\to\mu^+\nu_\mu(\gamma))\). Both channels include radiative photons under the stated convention.
+  \item The common pion decay constant and CKM factor cancel at tree level. The remaining factors are the coupling ratio, helicity suppression and two-body phase space.
+  \item \(R^{(0)}_{e/\mu}=(g_e/g_\mu)^2(m_e/m_\mu)^2[(m_\pi^2-m_e^2)/(m_\pi^2-m_\mu^2)]^2\). Radiative corrections enter the precision prediction.
+\end{itemize}
+\sources{\proposal{7}{Eqs.~1--4}, \paper{2111.05338}{Bryman et al., LFU review}.}
+
+\subsection{Helicity Suppression in Pion Decay}
+\begin{itemize}
+  \item A spin-zero pion produces a back-to-back neutrino and antilepton through a virtual \(W^+\). The neutrino helicity and angular momentum conservation fix the required antilepton helicity.
+  \item In the massless limit the weak current cannot produce that antilepton state. For a massive lepton the allowed amplitude carries a factor of \(m_\ell\).
+  \item The pion matrix element contributes \(f_\pi p_\pi^\alpha\). Contracting with the leptonic current and using the Dirac equations gives \(\mathcal M\propto f_\pi m_\ell\) for negligible neutrino mass.
+  \item \(\Gamma_\ell\propto m_\ell^2(1-m_\ell^2/m_\pi^2)^2\). The electron's larger phase space cannot compensate for the mass-squared suppression.
+\end{itemize}
+\sources{\paper{2111.05338}{LFU review}. Full algebra in the manuscript, Appendix A.}
+
+\subsection{\texorpdfstring{$R_{e/\mu}$ as a Precision Probe of New Physics}{Re/mu as a Precision Probe of New Physics}}
+\begin{itemize}
+  \item A new pseudoscalar charged-current interaction can evade the Standard Model helicity suppression. A small extra amplitude can therefore have a large relative effect in the electron channel.
+  \item Radiatively corrected SM value used in the proposal, \(1.23524(15)\times10^{-4}\). Experimental average used there, \(1.2327(23)\times10^{-4}\). Their difference is about \(1.1\) combined standard deviations.
+  \item With only a coupling rescaling, \(R/R_{\rm SM}=(g_e/g_\mu)^2\). A small fractional shift in \(g_e/g_\mu\) gives twice that fractional shift in \(R\). The proposal quotes the inverse ratio \(g_\mu/g_e=1.0010(9)\).
+\end{itemize}
+\sources{\proposal{7}{Eqs.~1--4}, \doiLink{10.1103/PhysRevLett.99.231801}{Cirigliano and Rosell}, \paper{2203.05505v1}{PIONEER physics case}.}
+
+\subsection{History of the \texorpdfstring{\(R_{e/\mu}\)}{Re/mu} Measurement}
+\begin{itemize}
+  \item \textbf{1958, CERN.} Counters 5--12 formed the electron telescope. The group varied the graphite between them to suppress lower-energy positrons from muon decay. A separate oscilloscope recorded the NaI crystal behind counter 12. A second stopping-counter pulse tagged an intermediate muon, unless the pion and muon pulses overlapped.
+  \item The 40 candidates supported a lower bound of \(4\times10^{-5}\). The telescope efficiency and effective solid angle were insufficiently known for an absolute ratio.
+  \item \textbf{1958, Columbia.} A hydrogen bubble chamber supplied positron momentum and visible tracks. A very short muon segment could escape recognition. Combining timing and spatial information addresses different failure modes.
+\end{itemize}
+\sources{\doiLink{10.1103/PhysRevLett.1.247}{Fazzini et al., pp.~247--248, Figs.~1--2}, \doiLink{10.1103/PhysRevLett.1.249}{Impeduglia et al., Figs.~1--2}.}
+\noindent\includegraphics[width=\linewidth]{../resources/figures/generated/history/discovery.pdf}
+\par{\small Left panels reproduced from Fig.~1 of each paper cited above.
+The right panels show illustrative events. Both CERN pulse examples on the
+left reached counter 12, unlike the lower-energy example on the right.\par}
+
+\begin{itemize}
+  \item \textbf{1992, TRIUMF.} The TINA NaI(Tl) telescope viewed the target perpendicular to the beam and accepted only a few percent of \(4\pi\). \(R=(1.2265\pm0.0034\pm0.0044)\times10^{-4}\).
+  \item \textbf{1993, Bern--PSI.} The surrounding BGO array increased acceptance. A positron and photon from radiative muon decay could both deposit energy and mimic the signal. \(R=(1.2346\pm0.0035\pm0.0036)\times10^{-4}\).
+  \item Errors above are statistical then systematic. Both experiments reached relative uncertainties below \(0.5\%\) with different acceptance and background tradeoffs.
+\end{itemize}
+\sources{\doiLink{10.1103/PhysRevLett.68.3000}{Britton et al.}, \doiLink{10.1103/PhysRevLett.70.17}{Czapek et al.}, \paper{1407.2865}{Review, Sec.~2}.}
+\diagram{history/acceptance}
+
+\begin{itemize}
+  \item \textbf{PIENU, TRIUMF.} Pions stopped in plastic scintillator. An on-axis NaI(Tl) crystal increased acceptance relative to TINA. Surrounding CsI collected lateral leakage.
+  \item The simultaneous decay-time fit above and below \(52\) MeV gave \(R=(1.2344\pm0.0023_{\rm stat}\pm0.0019_{\rm syst})\times10^{-4}\) in 2015.
+  \item Signal below the cut required a factor \(1.0316\pm0.0012\). Its fractional uncertainty, \(0.0012/1.0316\simeq1.16\times10^{-3}\), alone exceeds the PIONEER relative goal by roughly a factor of twelve.
+  \item \textbf{PEN, PSI.} Segmented CsI covered about \(3\pi\) sr. The \(12X_0\) depth allowed leakage into the Michel region despite the broad coverage.
+\end{itemize}
+\sources{\pienu, \doiLink{10.1016/j.nima.2015.04.004}{PIENU detector}, \paper{1407.2865}{PEN, Sec.~2.3}, \proposal{54}{Appendix A}.}
+\diagram{history/containment}
+
+\begin{itemize}
+  \item \textbf{PIONEER.} The proposed \(19X_0\) calorimeter reduces rear leakage. Segmentation separates showers arriving from different directions.
+  \item The active target (ATAR) resolves the pion and muon stops in space and time. This gives a way to select low-energy signal independently of complete shower containment.
+\end{itemize}
+\sources{\strategy{5}{Fig.~3 and Secs.~3--4}.}
+\diagram{history/pioneer}
+
+\subsection{PIONEER Goals}
+\begin{itemize}
+  \item Phase I targets relative precision of order \(10^{-4}\) (\(0.01\%\)) on \(R_{e/\mu}\). The branching ratio itself is also of order \(10^{-4}\). The corresponding absolute error goal is about \(1.2\times10^{-8}\).
+  \item The proposal's experimental and theory errors differ by a factor \(0.0023/0.00015\simeq15.3\). The experimental average includes PIENU. The projected error bar represents a design goal.
+  \item The analysis needs control of background leakage, topology classification and relative efficiency in both channels. Pion beta decay belongs to the later program.
+\end{itemize}
+\sources{\proposal{6}{physics goals}, \paper{2203.05505v1}{Physics case, Eqs.~1--2}.}
+\diagram{pioneer_goal_comparison}
+
+\section{Measurement Strategy}
+\subsection{Energy and Timing Separation}
+\begin{itemize}
+  \item A stopped \(\pi^+\) gives a two-body positron near \(69.8\) MeV in the direct mode. Sequential decay gives a continuous Michel spectrum ending near \(52.8\) MeV for a stopped muon.
+  \item Direct decay follows the pion lifetime (\(\sim26\) ns). The sequential distribution folds pion decay with the much longer muon lifetime (\(\sim2.2\,\mu\mathrm{s}\)).
+  \item The manuscript illustrates a \(56\) MeV total-energy cut. The high and low samples are enriched in direct and sequential events, respectively. Fit both time spectra with direct, sequential, pileup, decay-in-flight and earlier-muon components.
+\end{itemize}
+\sources{\doiLink{10.1093/ptep/ptae076}{PDG 2024}, \taperpaper{14}{Sec.~5.1, energy cut}.}
+\diagram{measurement_strategy/ideal_positron_energy_spectra}
+
+\subsection{Corrections}
+\begin{itemize}
+  \item \(R_{e/\mu}=(N_H/N_L)\prod_i C_i\) schematically. The fitted high- and low-energy yields require corrections for migration and the relative probability of detecting and selecting each mode.
+  \item Finite resolution and incomplete shower containment move direct events below the energy cut. Prompt timing and rejection of the intermediate muon isolate the tail under the Michel spectrum.
+  \item Beam entrance material, polar angle, shower containment, thresholds and alternating strip views affect acceptance and classification. A single angle-independent efficiency can hide these differences.
+\end{itemize}
+\sources{\pienu, \proposal{14}{systematic uncertainties}. See the manuscript appendix on corrections.}
+\diagram{measurement_strategy/positron_tail_correction}
+
+\subsection{Active-Target Event Classification}
+\begin{itemize}
+  \item Direct decay has a pion stop and outgoing positron. Sequential decay adds a \(4.1\) MeV muon and a second stop. The sequential sample is about \(1/R\simeq8100\) times as large.
+  \item A pion can decay before stopping. A muon decaying in flight can boost a Michel positron above the at-rest endpoint. Both processes change the spatial and energy signatures.
+  \item The diagram assigns \(10^{-3}\) of incident pions to decay in flight and treats those decays as muonic. Split the remainder in proportions \(R/(1+R)\) and \(1/(1+R)\), then split each muon population into stopped and in-flight decays.
+  \item For muons from stopped pions the proposal gives about \(6\times10^{-6}\) decaying before stopping. For moving parents the corresponding conditional probability \(q\) is uncertain. The double-flight fraction is \(10^{-3}q\).
+  \item Setting \(q=6\times10^{-6}\) for illustration gives six per billion incident pions, or \(4.9\times10^{-5}\) per signal before selection. The bias also depends on relative selection efficiency and the actual stopping-time distribution.
+\end{itemize}
+\sources{\proposal{43}{p.~43}. Last two ratios are calculations using the diagram assumptions.}
+\diagram{atar/decay_topologies}
+
+\subsection{Beam and Rate Requirements}
+\begin{itemize}
+  \item Continuous beam design near \(55\) MeV/\(c\), momentum bite about \(\pm2\%\), focused onto the ATAR. The low momentum helps separate beam muons and positrons.
+  \item At \(300\) kHz the mean spacing between pion stops is \(3.3\,\mu\mathrm{s}\), comparable to a muon lifetime. Decays of earlier muons contribute accidental positrons.
+  \item The trigger menu reduces full waveform readout to order \(10\) kHz. PI monitors stops, CaloH enriches signal, TRACK supplies normalization and PROMPT samples the low-energy tail.
+\end{itemize}
+\sources{\proposal{15}{beam design}, \proposal{33}{Table III}.}
+
+\section{Detector Overview}
+\begin{itemize}
+  \item From the beam focus outward, the ATAR records the stop and decay topology, the proposed low-mass tracker measures the outgoing direction, and the electromagnetic calorimeter measures energy and time.
+  \item The calorimeter provides the main separation between channels. The inner detectors identify misleading topologies and constrain the correction for partial energy collection.
+\end{itemize}
+\sources{\strategy{5}{Fig.~3}.}
+
+\subsection{Calorimeter}
+\begin{itemize}
+  \item The relevant energy interval spans the Michel endpoint and signal peak, roughly \(50\)--\(70\) MeV. The tapered-array paper specifies better than \(2.5\%\) resolution at \(50\) MeV and timing better than \(200\) ps for pileup control.
+  \item Lutetium-yttrium oxyorthosilicate (LYSO) uses cerium scintillation centers. Density \(7.4\) g/cm\(^3\), decay time about \(40\) ns and light yield about \(32{,}000\) photons/MeV favor compact, fast readout.
+  \item Radiation length \(X_0=1.14\) cm sets the longitudinal scale. The simulated \(19X_0\) depth corresponds to about \(21.7\) cm. The \(2.07\) cm Molière radius sets the transverse shower scale.
+  \item The initial \((6,0)\) Goldberg geometry used 311 crystals after the beam opening, with one pentagonal and seven hexagonal shapes. The modified \((5,1)\) design reduces size variation for a common photomultiplier.
+  \item Pointing crystals require rear supports, small gaps and uniform light collection with depth. The rectilinear array tested the material and the tapered array tested a sector of the proposed geometry. Liquid xenon remains an alternative.
+\end{itemize}
+\sources{\taperpaper{3}{Secs.~1--2}, \strategy{8}{Sec.~4}, \atarpaper{3}{Sec.~3.1}.}
+
+\subsection{Tracker}
+\begin{itemize}
+  \item A track between the ATAR and calorimeter predicts the shower position and helps match each positron to a pion stop during pileup.
+  \item A charged-particle trigger independent of shower energy can sample low-energy positrons. The incremental gain depends on energy and polar angle because the ATAR already measures direction.
+  \item Additional tracker material increases the opportunity for scattering and energy loss. The bullet-shaped tracker drawing represents a proposed option.
+\end{itemize}
+\sources{\strategy{5}{Fig.~3}, \strategy{7}{Sec.~3}, \proposal{32}{Sec.~III F}.}
+
+\subsection{Active Target}
+\begin{itemize}
+  \item The \(4.1\) MeV muon travels roughly \(750\,\mu\mathrm{m}\) in silicon. Separating its stop from the pion stop requires position sensitivity well below that distance.
+  \item Low-gain avalanche diodes (LGADs) supply fast signals with internal gain. Alternating strip orientations provide two transverse views. AC coupling is one approach to reducing insensitive gaps.
+  \item The 2026 design has 48 planes of 100 strips, or 4800 channels. Pitch \(200\,\mu\mathrm{m}\), sensor thickness \(120\,\mu\mathrm{m}\), transverse size \(2\times2\) cm\(^2\). Active silicon totals \(5.76\) mm within a \(6.6\) mm stack.
+  \item An early goal was roughly \(150\,\mu\mathrm{m}\) and sub-ns timing. The later study targets \(60\,\mu\mathrm{m}\) and \(200\) ps. Single-hit timing and the minimum separation of two pulses are distinct specifications.
+  \item Deposits range from order \(30\) keV for crossing positrons to order \(4\) MeV near a stop. The readout must preserve both. Low-mass flex circuits carry signals out of the positron path.
+\end{itemize}
+\sources{\proposal{14}{ATAR requirements}, Mazza et al., PoS(Pixel2022)015, Fig.~2, \atarpaper{3}{Secs.~3.2, 4--5}, \strategy{7}{Sec.~3}.}
+
+\section{Simulation}
+\subsection{End-to-End Software Chain}
+\begin{itemize}
+  \item Configurable geometry, beam and particle generation support stopped pions and dedicated material studies. Geant4 transports particles and records identities, trajectories, interactions, deposits and decay vertices.
+  \item Gaudi response algorithms transform deposits into detector objects stored in ROOT. Reconstruction estimates the pion stop, topology and positron energy, time and direction.
+  \item The stages can be exchanged independently. A Docker environment and production configuration allow repeated comparisons after a geometry or algorithm change.
+\end{itemize}
+\sources{\proposal{41}{Sec.~IV}, \doiLink{10.1016/S0168-9002(03)01368-8}{Geant4}, \doiLink{10.1016/S0010-4655(01)00254-5}{Gaudi}.}
+
+\begin{itemize}
+  \item The two rows of \code{fig:simulation-chain} show one direct decay. The top row projects the ATAR along the strips. The lower row looks at the crystal faces on an independent scale. The outline groups adjacent crystals and the cross marks the illustrative energy-weighted centroid.
+\end{itemize}
+\diagram{simulation/chain}
+
+\subsection{Monte Carlo}
+\begin{itemize}
+  \item In the example production sequence, \code{geometry-build} converts the baseline geometry configuration into a GDML detector description. Geant4 loads it before initialization. A geometry change affects the material the particle crosses and the volumes that record its deposits.
+  \item The Gaussian beam macro starts particles at \(z=-500\) mm, specifies \(6\) mm waist widths in both transverse directions and sets the incoming muon and positron admixtures to zero. These are simulation inputs for this example.
+  \item The example \code{all.mac} requests \(10^6\) events. The configuration selects \code{QGSP_BERT_EM4}. Optical physics is commented out. The saved particle histories and energy deposits therefore need a separate model of detector response.
+  \item The initial conditions, decays and deposits in the ATAR, tracker and calorimeter go to the simulation ROOT file. A single particle can leave multiple deposits in one channel. Truth retains their origin for validation.
+\end{itemize}
+\sources{\href{https://github.com/PIONEER-Experiment/main/blob/c697b0a004284c3b4b1ad9c94ad05ccecc3b303f/prod/all.sh}{Production stages},
+\href{https://github.com/PIONEER-Experiment/main/blob/c697b0a004284c3b4b1ad9c94ad05ccecc3b303f/prod/all.mac}{event count},
+\href{https://github.com/PIONEER-Experiment/main/blob/c697b0a004284c3b4b1ad9c94ad05ccecc3b303f/prod/config.mac}{Geant4 options},
+\href{https://github.com/PIONEER-Experiment/main/blob/c697b0a004284c3b4b1ad9c94ad05ccecc3b303f/prod/config_beam_gaus.mac}{Gaussian beam}.}
+
+\subsection{Detector Response}
+\begin{itemize}
+  \item The selector supplies a time window of simulated activity. Multiple primaries in the window produce pileup. The fast response maps their deposits directly to hits without fitting sampled waveforms.
+  \item The ATAR algorithm groups deposits by strip, orders them in time and merges unresolved deposits. It evaluates dead time, removes deposits outside the window or below threshold, applies the configured response and sorts surviving hits by observed time.
+  \item LYSO deposits are grouped by crystal. The default pulse-pair separation is \(10\) ns. The position assigned to a crystal hit is its front-face center. Cluster reconstruction later estimates the shower position.
+  \item For true deposited energy \(E>0\) in MeV, the default relative Gaussian width is
+  \[
+    \frac{\sigma_E}{E} =
+      \min\!\left(0.10,\,0.01\sqrt{\frac{4^2}{E}+\frac{25^2}{E^2}+1.15^2}+0.001\right).
+  \]
+  \item Timing uses the observed energy \(E'\) in MeV with a lower bound of \(10^{-6}\).
+  The default width is
+  \[
+     \sigma_t = \sqrt{(300/E')^2+600^2/E'+75^2}\ \mathrm{ps}.
+  \]
+  \item These parameters describe individual simulated hits in the inspected revision. The measured array resolutions in Chapter 7 also depend on clustering, leakage and selection.
+\end{itemize}
+\sources{\href{https://github.com/PIONEER-Experiment/DetResponse/blob/570e192e517c5f0ceabd9b56215f7e60536e18f3/src/PIAFastResponseATAR.cpp}{ATAR hit formation},
+\href{https://github.com/PIONEER-Experiment/DetResponse/blob/570e192e517c5f0ceabd9b56215f7e60536e18f3/src/PIAFastResponseLYSO.cpp}{LYSO response},
+\href{https://github.com/PIONEER-Experiment/DetResponse/blob/570e192e517c5f0ceabd9b56215f7e60536e18f3/include/PIAFastResponseLYSO.h}{default parameters},
+\rectpaper{31}{Sec.~5}, \taperpaper{14}{Sec.~5}.}
+
+\subsection{Reconstruction}
+\begin{itemize}
+  \item The baseline schedules LYSO clustering and ATAR tracklet finding, pattern finding, pattern fitting and summary collection. The truth, truth-guided and observable-based paths have separate histogram outputs.
+  \item ATAR plane number measures depth. A strip parallel to \(y\) localizes \(x\), and vice versa. A reconstructed hit can use one or several waveforms. Pulse time and calibrated amplitude add time and energy to the strip position.
+  \item In the schematic, \(X_{17}\) contains two resolved pulses from the stopping muon and the later positron. Coincident pulses can merge. The drawing assumes sufficient time separation.
+  \item Grouping hits in space and time gives tracklets. Fits in the two projections estimate directions and endpoints. A short muon track connects the pion stop in plane 11 to the positron origin in plane 17. The separate track at smaller \(x\) shares neither vertex.
+  \item Truth-guided studies diagnose lost hits or incorrect associations. The data reconstruction uses measured quantities. Calorimeter clusters add shower position, energy and time, with optional tracker matching.
+\end{itemize}
+\sources{\proposal{41}{Sec.~IV}, \href{https://github.com/PIONEER-Experiment/main/blob/c697b0a004284c3b4b1ad9c94ad05ccecc3b303f/prod/baseline.py}{baseline scheduling, lines 139--222}. Plane numbers refer to the schematic.}
+\diagram{atar/reconstruction}
+
+\subsection{Machine-Learning Interface}
+\begin{itemize}
+  \item A Gaudi algorithm exports detector-response quantities to Parquet. Supervised training uses separate simulation truth targets so inference can use measured features.
+  \item The pioneerML plugin interface separates data loading and model choices. PURITY uses ATAR hit nodes carrying position, view, time and energy, with optional calorimeter information.
+\end{itemize}
+\sources{\repo{pioneerML_PURITY_plugin/blob/c4f9594073eac3e9b16ea635c5c4ec53daa7223f/README.md}{PURITY input specification}.}
+
+\subsection{Simulation Challenges}
+\begin{itemize}
+  \item At a sequential-to-direct ratio near 8100, a sequential misclassification probability of \(10^{-4}\) would yield roughly \(0.81\) false events per produced direct decay before further cuts.
+  \item Failure modes include scattering or annihilation, decays in flight, earlier muons, poorly constrained directions, pileup and showers crossing the energy cut.
+  \item Repeating the chain with a changed response or selection isolates its effect on \(R_{e/\mu}\). A better hit or track score can coexist with a biased event ratio.
+\end{itemize}
+\sources{\proposal{41}{Sec.~IV}. The \(0.81\) example illustrates the rate hierarchy.}
+\begin{itemize}
+  \item In \code{fig:simulation-difficult-topologies}, the endpoint and rise in deposited energy near the end of the pion range constrain the stop. The largest deposit alone can be misleading if several pulses overlap.
+  \item The strip views supply projected slopes in physical coordinates. For a forward track, \(\tan\theta=\sqrt{(dx/dz)^2+(dy/dz)^2}\). Plane spacing and strip pitch convert the indices to lengths before the fit.
+  \item A second localized stopping deposit after a short muon track tags a sequential decay.
+\end{itemize}
+\sources{\proposal{14}{stopping signatures and Bragg peaks}, \proposal{15}{Fig.~4}.}
+\diagram{simulation/challenges}
