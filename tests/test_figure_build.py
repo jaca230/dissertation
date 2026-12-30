@@ -18,6 +18,9 @@ def test_make_figures_from_empty_output(tmp_path):
     )
     scans = Path("resources/figures/chapters/01_introduction/history")
     shutil.copytree(root / scans, tmp_path / scans)
+    event = Path("resources/figures/chapters/01_introduction/simulation/event141.json")
+    (tmp_path / event.parent).mkdir(parents=True)
+    shutil.copy(root / event, tmp_path / event)
     subprocess.run(
         ["make", "figures"],
         cwd=tmp_path,

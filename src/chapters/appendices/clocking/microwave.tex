@@ -1,0 +1,355 @@
+\subsection{Microwave absorption and stimulated emission}
+\label{sec:clock-microwave}
+
+\paragraph{The ground-state hyperfine splitting of rubidium-87.}
+The microwave transition connects two sublevels of the electronic ground
+state. The nuclear spin \(I\) and electronic angular momentum \(J\)
+combine to give total angular momentum \(F\). In units of \(\hbar\),
+\begin{align}
+ \mathbf F&=\mathbf I+\mathbf J,\notag\\
+ I&=\tfrac32,\qquad J=\tfrac12,\notag\\
+ F&\in\{\abs{I-J},I+J\}=\{1,2\}.
+ \label{eq:clock-spin}
+\end{align}
+A weak static field defines the axis for the projection \(m_F\).
+The two states with zero projection have no first-order magnetic
+shift~\cite{clock_steck}. We label the lower state 0 and the upper state 1.
+\begin{align}
+ |\psi_0\rangle&\equiv|5S_{1/2},F=1,m_F=0\rangle,\notag\\
+ |\psi_1\rangle&\equiv|5S_{1/2},F=2,m_F=0\rangle .
+ \label{eq:clock-states}
+\end{align}
+The magnetic interaction between the nucleus and the electron sets
+the gap. With hyperfine constant \(A_{\rm hf}\),
+\begin{align}
+ H_{\rm hf}&=A_{\rm hf}\,\mathbf I\cdot\mathbf J
+ =\tfrac12 A_{\rm hf}(\mathbf F^2-\mathbf I^2-\mathbf J^2),\notag\\
+ E_F&=\tfrac12 A_{\rm hf}[F(F+1)-I(I+1)-J(J+1)],
+ \label{eq:clock-hyperfine}\\
+ E_{F=2}-E_{F=1}&=\tfrac12 A_{\rm hf}(6-2)=2A_{\rm hf}.
+ \label{eq:clock-gap}
+\end{align}
+Equating the photon energy to the gap gives the unperturbed
+clock frequency~\cite[Table~5]{clock_steck}.
+\begin{align}
+ A_{\rm hf}/h&\simeq\withunit{3.41734130545}{\giga\hertz},\\
+ f_{\rm Rb}&=\frac{2A_{\rm hf}}{h}\simeq\withunit{6.834682611}{\giga\hertz},\\
+ \omega_0&\equiv 2\pi f_{\rm Rb}.
+ \label{eq:clock-rb}
+\end{align}
+
+\paragraph{Modeling the atom in the microwave field.}
+Subtracting the midpoint energy from both levels makes their energies
+equal in magnitude and opposite in sign (\figref{fig:clock-exchange-photon}).
+The transition still requires the full gap.
+\begin{align}
+ E_{\rm mid}&\equiv\tfrac12(E_{F=1}+E_{F=2}),\notag\\
+ \varepsilon_0&\equiv E_{F=1}-E_{\rm mid}=-\tfrac12\hbar\omega_0,\notag\\
+ \varepsilon_1&\equiv E_{F=2}-E_{\rm mid}=+\tfrac12\hbar\omega_0,\notag\\
+ \varepsilon_1-\varepsilon_0&=E_{F=2}-E_{F=1}=\hbar\omega_0 .
+ \label{eq:clock-midpoint}
+\end{align}
+Consider one cavity mode of angular frequency \(\omega\) and one atom
+at \(\mathbf r_0\). Over a short interaction we neglect atomic motion,
+collisions and optical pumping. A microwave magnetic field parallel
+to the static field preserves \(m_F\), so we keep only the two states
+in \eqnref{eq:clock-states}.
+
+The operators \(a^\dagger\) and \(a\) add and remove a photon.
+The number operator \(N\) counts photons in this mode.
+\begin{align}
+ [a,a^\dagger]&=1,\notag\\
+ N&\equiv a^\dagger a,\notag\\
+ N|n\rangle&=n|n\rangle .
+ \label{eq:clock-number}
+\end{align}
+\begin{figure}[!htb]
+ \centering
+ \includegraphics[width=.94\linewidth]{../resources/figures/generated/clocking/exchange_photon.pdf}
+ \caption{The dashed line marks the zero of atomic energy. At resonance
+ one photon carries the full gap between the two levels. The photon
+ count \(n\) refers to the microwave mode before the transition.}
+ \label{fig:clock-exchange-photon}
+\end{figure}
+
+In the absence of an interaction the atomic and field energies add.
+\begin{align}
+ H&=H_0+H_{\rm int},\notag\\
+ H_0&\equiv H_{\rm atom}+H_{\rm field},\notag\\
+ H_{\rm atom}&=\tfrac12\hbar\omega_0
+ (|\psi_1\rangle\langle\psi_1|-|\psi_0\rangle\langle\psi_0|),\notag\\
+ H_{\rm field}&=\hbar\omega(N+\tfrac12).
+ \label{eq:clock-field}
+\end{align}
+For either atomic state \(|\psi_s\rangle\) and \(n\) photons,
+\begin{align}
+ |\psi_s,n\rangle&\equiv|\psi_s\rangle\otimes|n\rangle,\notag\\
+ H_0|\psi_s,n\rangle&=[\varepsilon_s+\hbar\omega(n+\tfrac12)]|\psi_s,n\rangle .
+ \label{eq:clock-product}
+\end{align}
+
+\paragraph{Why the magnetic field drives the transition.}
+Both states have the same \(5S\) electron configuration. The closed
+shells have even parity and the valence electron has orbital angular
+momentum \(\ell=0\). Under spatial inversion \(\Pi\), the states are
+unchanged while the electric dipole \(\mathbf d\) reverses sign.
+\begin{align}
+ \Pi|\psi_s\rangle&=(-1)^\ell|\psi_s\rangle=|\psi_s\rangle,\notag\\
+ \Pi^\dagger\mathbf d\Pi&=-\mathbf d,\notag\\
+ \langle\psi_1|\mathbf d|\psi_0\rangle
+ &=\langle\psi_1|\Pi^\dagger\mathbf d\Pi|\psi_0\rangle\notag\\
+ &=-\langle\psi_1|\mathbf d|\psi_0\rangle=0.
+ \label{eq:clock-parity}
+\end{align}
+The magnetic moment \(\boldsymbol\mu\) is unchanged by inversion, so
+this cancellation does not apply. Even across a distance of one
+nanometer the microwave phase changes negligibly.
+\begin{align}
+ \lambda&=\frac{c}{f_{\rm Rb}}\simeq\withunit{4.39}{\centi\meter},\notag\\
+ \frac{2\pi\,(\withunit{1}{\nano\meter})}{\lambda}
+ &\simeq 1.43\times10^{-7}\ll1 .
+ \label{eq:clock-wavelength}
+\end{align}
+We can therefore evaluate the field at the atomic center and keep
+the magnetic dipole interaction~\cite[Eq.~5]{clock_magnetic}.
+\begin{equation}
+ H_{\rm int}=-\boldsymbol\mu\cdot\widehat{\mathbf B}(\mathbf r_0).
+ \label{eq:clock-magnetic}
+\end{equation}
+
+\paragraph{Transition probability after time \(t\).}
+For the two processes in \figref{fig:clock-exchange-photon},
+\begin{align*}
+ \text{Absorption}\quad & |i\rangle=|\psi_0,n\rangle
+ \ \longrightarrow\ |f\rangle=|\psi_1,n-1\rangle,\\
+ \text{Emission}\quad & |i\rangle=|\psi_1,n\rangle
+ \ \longrightarrow\ |f\rangle=|\psi_0,n+1\rangle .
+\end{align*}
+In either case the initial and final energies include the field.
+\begin{align*}
+ H_0|i\rangle&=E_i|i\rangle,\\
+ H_0|f\rangle&=E_f|f\rangle,\\
+ \langle f|i\rangle&=0 .
+\end{align*}
+Since \(H_0\) is time independent, its evolution operator is an
+exponential. Multiplying the full state by its inverse removes the
+free evolution~\cite[Sec.~4.1.1]{clock_perturbation}.
+\begin{align}
+ U_0(t)&\equiv\ee^{-\ii H_0t/\hbar},\notag\\
+ |\Psi_I(t)\rangle&\equiv U_0^\dagger(t)|\Psi(t)\rangle,\notag\\
+ \ii\hbar\frac{\dd}{\dd t}|\Psi_I(t)\rangle
+ &=-U_0^\dagger H_0|\Psi(t)\rangle+
+ U_0^\dagger(H_0+H_{\rm int})|\Psi(t)\rangle\notag\\
+ &=U_0^\dagger H_{\rm int}U_0|\Psi_I(t)\rangle
+ =H_I(t)|\Psi_I(t)\rangle,\notag\\
+ H_I(t)&\equiv\ee^{\ii H_0t/\hbar}H_{\rm int}\ee^{-\ii H_0t/\hbar}.
+ \label{eq:clock-interaction}
+\end{align}
+Integrate between zero and \(t\), then substitute the integral for
+the state at the earlier time \(t_1\).
+\begin{align*}
+ |\Psi_I(0)\rangle&=|i\rangle,\\
+ |\Psi_I(t)\rangle-|i\rangle
+ &=-\frac{\ii}{\hbar}\int_0^t\!\dd t_1\,H_I(t_1)|\Psi_I(t_1)\rangle,\\
+ |\Psi_I(t)\rangle
+ &=|i\rangle-\frac{\ii}{\hbar}\int_0^t\!\dd t_1\,H_I(t_1)|i\rangle\\
+ &\quad-\frac{1}{\hbar^2}\int_0^t\!\dd t_1\int_0^{t_1}\!\dd t_2\,
+ H_I(t_1)H_I(t_2)|\Psi_I(t_2)\rangle .
+\end{align*}
+Let \(M\) be the characteristic magnitude of the interaction matrix
+elements between states connected by the microwave field. Each
+interaction contributes a factor of order \(M/\hbar\). The first
+two time integrals give
+\[
+ \frac{M}{\hbar}\int_0^t\!\dd t_1=\frac{Mt}{\hbar},
+ \qquad
+ \frac{M^2}{\hbar^2}\int_0^t\!\dd t_1\int_0^{t_1}\!\dd t_2
+ =\frac12\left(\frac{Mt}{\hbar}\right)^2 .
+\]
+We restrict the interaction time to \(Mt/\hbar\ll1\) so that
+successive interactions give smaller contributions. Keeping only
+the first interaction gives
+\begin{equation}
+ |\Psi_I(t)\rangle
+ =|i\rangle-\frac{\ii}{\hbar}\int_0^t\!\dd t_1\,H_I(t_1)|i\rangle
+ +\mathcal O\!\left(\left(\frac{Mt}{\hbar}\right)^2\right).
+ \label{eq:clock-dyson}
+\end{equation}
+Projecting onto \(|f\rangle\) eliminates the initial state.
+\begin{align}
+ M_{fi}&\equiv\langle f|H_{\rm int}|i\rangle,\notag\\
+ \Delta E&\equiv E_f-E_i,\\
+ \langle f|H_I(t')|i\rangle
+ &=\ee^{\ii E_f t'/\hbar}M_{fi}\ee^{-\ii E_i t'/\hbar}
+ =M_{fi}\ee^{\ii\Delta E t'/\hbar},\notag\\
+ c_f^{(1)}(t)&=-\frac{\ii}{\hbar}\int_0^t\!\dd t'\langle f|H_I(t')|i\rangle\notag\\
+ &=-\frac{\ii M_{fi}}{\hbar}\int_0^t\!\dd t'\ee^{\ii\Delta E t'/\hbar}
+ =M_{fi}\frac{1-\ee^{\ii\Delta E t/\hbar}}{\Delta E},
+\end{align}
+\begin{equation}
+ \boxed{P_{i\to f}(t)\simeq |c_f^{(1)}(t)|^2
+ =4|M_{fi}|^2\frac{\sin^2(\Delta E t/2\hbar)}{(\Delta E)^2}}
+ \label{eq:clock-probability}
+\end{equation}
+
+\paragraph{Constructing the interaction.}
+To calculate \(M_{fi}\), we adapt Bina's electric dipole treatment
+\cite[Sec.~2.1]{clock_bina} to \eqnref{eq:clock-magnetic}. For linear
+polarization, choose the mode phase so the vacuum magnetic field
+amplitude \(\mathbf B_0\) at the atom is real.
+\begin{align}
+ \widehat{\mathbf B}(\mathbf r_0)&=\mathbf B_0(a+a^\dagger),\notag\\
+ H_{\rm int}&=-(\boldsymbol\mu\cdot\mathbf B_0)(a+a^\dagger).
+ \label{eq:clock-mode}
+\end{align}
+Expand the magnetic moment in the two atomic states.
+\begin{align}
+ \boldsymbol\mu_{rs}&\equiv\langle\psi_r|\boldsymbol\mu|\psi_s\rangle,\notag\\
+ \boldsymbol\mu&=\sum_{r,s=0}^1\boldsymbol\mu_{rs}|\psi_r\rangle\langle\psi_s|.
+ \label{eq:clock-projection}
+\end{align}
+For absorption the atom changes from state 0 to state 1. Orthogonality
+selects one term in the sum.
+\begin{align*}
+ \langle\psi_1|\boldsymbol\mu|\psi_0\rangle
+ &=\sum_{r,s=0}^1\boldsymbol\mu_{rs}
+ \underbrace{\langle\psi_1|\psi_r\rangle}_{\delta_{1r}}
+ \underbrace{\langle\psi_s|\psi_0\rangle}_{\delta_{s0}}
+ =\boldsymbol\mu_{10}.
+\end{align*}
+Emission selects the conjugate because the magnetic moment is Hermitian.
+\begin{equation*}
+ \boldsymbol\mu_{01}
+ =\langle\psi_0|\boldsymbol\mu^\dagger|\psi_1\rangle
+ =\langle\psi_1|\boldsymbol\mu|\psi_0\rangle^*
+ =\boldsymbol\mu_{10}^* .
+\end{equation*}
+Define the coupling \(g\) and write its phase as \(\phi\).
+\begin{equation}
+ \hbar g\equiv-\boldsymbol\mu_{10}\cdot\mathbf B_0
+ =\hbar |g|\ee^{\ii\phi}.
+ \label{eq:clock-coupling}
+\end{equation}
+Keep \(|\psi_0\rangle\) fixed and change the phase of the upper state.
+\begin{align*}
+ |\psi_1'\rangle&\equiv\ee^{\ii\phi}|\psi_1\rangle,\\
+ \boldsymbol\mu_{10}'&=\ee^{-\ii\phi}\boldsymbol\mu_{10},\\
+ g'&=\ee^{-\ii\phi}g=|g| .
+\end{align*}
+This leaves \(|M_{fi}|^2\) unchanged. Dropping the primes, the two
+atomic matrix elements are now equal.
+\begin{align}
+ \langle\psi_1|H_{\rm int}|\psi_0\rangle
+ &=-\boldsymbol\mu_{10}\cdot\mathbf B_0(a+a^\dagger)
+ =\hbar g(a+a^\dagger),\notag\\
+ \langle\psi_0|H_{\rm int}|\psi_1\rangle
+ &=-\boldsymbol\mu_{01}\cdot\mathbf B_0(a+a^\dagger)
+ =\hbar g(a+a^\dagger).
+ \label{eq:clock-four}
+\end{align}
+
+\paragraph{Absorption and emission amplitudes.}
+The commutator in \eqnref{eq:clock-number} fixes the photon count
+after each transition and the normalization of each state.
+\begin{align}
+ N a|n\rangle&=a(N-1)|n\rangle=(n-1)a|n\rangle,\notag\\
+ N a^\dagger|n\rangle&=a^\dagger(N+1)|n\rangle=(n+1)a^\dagger|n\rangle,\\
+ \|a|n\rangle\|^2&=\langle n|a^\dagger a|n\rangle=n,\notag\\
+ \|a^\dagger|n\rangle\|^2&=\langle n|aa^\dagger|n\rangle
+ =\langle n|a^\dagger a+1|n\rangle=n+1,
+ \label{eq:clock-ladder-norms}\\
+ a|n\rangle&=\sqrt n\,|n-1\rangle\quad(n\ge1),\notag\\
+ a^\dagger|n\rangle&=\sqrt{n+1}\,|n+1\rangle\quad(n\ge0).
+ \label{eq:clock-ladder}
+\end{align}
+Projecting \eqnref{eq:clock-four} onto the final photon state selects
+\(a\) for absorption and \(a^\dagger\) for emission.
+\begin{align*}
+ M_{fi}^{(\mathrm{abs})}
+ &=\langle\psi_1,n-1|H_{\rm int}|\psi_0,n\rangle\\
+ &=\hbar g\langle n-1|(a+a^\dagger)|n\rangle,\\
+ M_{fi}^{(\mathrm{em})}
+ &=\langle\psi_0,n+1|H_{\rm int}|\psi_1,n\rangle\\
+ &=\hbar g\langle n+1|(a+a^\dagger)|n\rangle .
+\end{align*}
+Using \eqnref{eq:clock-ladder} gives
+\begin{equation}
+ \boxed{\begin{aligned}
+ M_{fi}^{(\mathrm{abs})}&=\hbar g\sqrt n,\\
+ M_{fi}^{(\mathrm{em})}&=\hbar g\sqrt{n+1}.
+ \end{aligned}}
+ \label{eq:clock-matrix}
+\end{equation}
+
+Using the larger of these two matrix elements in the first-order
+condition of \eqnref{eq:clock-dyson} gives
+\[
+ \frac{Mt}{\hbar}
+ =\frac{|M_{fi}^{(\mathrm{em})}|t}{\hbar}
+ =g\sqrt{n+1}\,t\ll1 .
+\]
+
+\paragraph{Transition probabilities near resonance.}
+The atom and field exchange energy. From \eqnref{eq:clock-product},
+\begin{align}
+ \Delta E_{\rm abs}&=(\varepsilon_1-\varepsilon_0)+[(n-1)-n]\hbar\omega
+ =\hbar(\omega_0-\omega),\notag\\
+ \Delta E_{\rm em}&=(\varepsilon_0-\varepsilon_1)+[(n+1)-n]\hbar\omega
+ =-\hbar(\omega_0-\omega).
+ \label{eq:clock-mismatch}
+\end{align}
+At exact resonance the photon energy cancels the atomic energy change,
+so the total energy is the same in both states. Substituting
+\eqnref{eq:clock-matrix} and \eqnref{eq:clock-mismatch} into
+\eqnref{eq:clock-probability} gives
+\begin{align}
+ P_{\rm abs}&\simeq 4|\hbar g\sqrt n|^2
+ \frac{\sin^2[(\omega_0-\omega)t/2]}{[\hbar(\omega_0-\omega)]^2}\notag\\
+ &=4g^2n\,\frac{\sin^2[(\omega_0-\omega)t/2]}{(\omega_0-\omega)^2},\notag\\
+ P_{\rm em}&\simeq 4|\hbar g\sqrt{n+1}|^2
+ \frac{\sin^2[-(\omega_0-\omega)t/2]}{[-\hbar(\omega_0-\omega)]^2}\notag\\
+ &=4g^2(n+1)\,\frac{\sin^2[(\omega_0-\omega)t/2]}{(\omega_0-\omega)^2}.
+ \label{eq:clock-detuned}
+\end{align}
+Near resonance, the microwave field and the atomic transition
+accumulate little relative phase during \(t\). Replacing the sine
+in \eqnref{eq:clock-detuned} by its argument gives
+\begin{equation}
+ \frac{\sin^2[(\omega_0-\omega)t/2]}{(\omega_0-\omega)^2}
+ \xrightarrow{|\omega_0-\omega|\,t\ll1}
+ \frac{[(\omega_0-\omega)t/2]^2}{(\omega_0-\omega)^2}
+ =\frac{t^2}{4}.
+ \label{eq:clock-near}
+\end{equation}
+
+\begin{samepage}
+\paragraph{Spontaneous and stimulated emission.}
+The first-order expansion (\eqnref{eq:clock-dyson}) and the
+near-resonance approximation (\eqnref{eq:clock-near}) require,
+respectively,
+\[
+ g\sqrt{n+1}\,t\ll1
+ \qquad\text{and}\qquad
+ |\omega_0-\omega|\,t\ll1 .
+\]
+Under these conditions, \eqnref{eq:clock-detuned} reduces to
+\begin{equation}
+ \boxed{\begin{aligned}
+ P_{\rm abs}&\simeq g^2nt^2,\\
+ P_{\rm em}&\simeq g^2(n+1)t^2
+ =\underbrace{g^2t^2}_{\text{spontaneous}}+
+  \underbrace{g^2nt^2}_{\text{stimulated}} .
+ \end{aligned}}
+ \label{eq:clock-stimulated}
+\end{equation}
+\end{samepage}
+An atom can emit into an empty mode. Each photon already present
+increases the probability of emission into that mode. Absorption
+increases by the same amount. Both processes peak at the same
+frequency, which gives an atomic clock its reference.
+
+In the rubidium example, the laser prepares more atoms in
+\(|\psi_1\rangle\) than in \(|\psi_0\rangle\). Near resonance,
+stimulated emission then returns more atoms to the lower state
+than absorption removes. These atoms absorb more laser light,
+reducing the photodiode signal.

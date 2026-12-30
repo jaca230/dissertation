@@ -92,6 +92,18 @@ calculation that establishes each result. Cut repeated explanations first.
 
 ## Style and scope
 
+- Write for a reader who has only the manuscript. In prose, figures and
+  captions, avoid references that depend on chat history or undocumented
+  production steps. Keep run-specific details such as local event numbers
+  in reproduction notes unless the manuscript defines them and explains
+  why they matter.
+
+- Prefer one displayed equation per line. Share a line only when the
+  relations form a closely related pair that is easier to read together.
+- Use `\equiv` for a quantity defined by the author, `=` for equality and
+  `\simeq` for an approximation. Show the small dimensionless parameter
+  above an approximation arrow when it clarifies the regime of validity.
+
 - State a concrete physical or technical claim. Replace metaphors such as
   “the bridge between hardware and analysis” with the operation performed,
   the input and the output. Cut sentences that only announce what a section omits.

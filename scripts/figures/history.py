@@ -5,11 +5,12 @@ and trajectories are schematic. See measurement_history.tex for citations.
 """
 
 import numpy as np
+import matplotlib.patheffects as pe
 from matplotlib import rc_context
 from matplotlib.figure import Figure
 from matplotlib.image import imread
 from matplotlib.lines import Line2D
-from matplotlib.patches import Rectangle, Wedge
+from matplotlib.patches import Circle, Rectangle, Wedge
 
 if __package__:
     from .common import ROOT, save, style
@@ -92,6 +93,8 @@ def apparatus_rows(name, rows, *, native_size=False):
         # No resampling of the journal artwork in the vector PDF.
         original = panel(0, y - h - 10, 210, h)
         original.imshow(imread(scans / f"{source}.png"), interpolation="none")
+        if source == "impeduglia1958-fig1":
+            columbia_details(original)
         ax = panel(226, y - h - 10, 234, h)
         w_draw, h_draw = (234, h) if native_size else (198, 121)
         ax.set(xlim=(0, w_draw), ylim=(0, h_draw), aspect="equal")
@@ -123,63 +126,77 @@ def calorimeter_comparisons():
         ("(b)  Bern–PSI, 1993", "pocanic2014-fig2", bern, 165),
     ])
     apparatus_rows("containment", [
-        ("(a)  PIENU at TRIUMF, 2009–2012", "pienu2015-fig1", pienu, 176),
-        ("(b)  PEN at PSI, 2008–2010", "pocanic2014-fig3", pen, 144),
+        ("(a)  PIENU at TRIUMF, 2009–2012", "pienu2015-fig1", pienu, 158),
+        ("(b)  PEN at PSI, 2008–2010", "pocanic2014-fig3", pen, 138),
     ])
 
 
+def decay_event(ax, entry, stop, pion_label, positron_end, *, mu_stop=None):
+    """Draw one incoming pion and its charged daughters, exaggerating the muon range."""
+    path(ax, entry, stop, PION)
+    label(ax, *pion_label, r"$\pi^+$", PION, 10)
+    ax.plot(*stop, "o", ms=3.4, color=PION, zorder=5)
+    if mu_stop is not None:
+        ax.plot(*zip(stop, mu_stop), color=MU, lw=2, zorder=4)
+        ax.plot(*mu_stop, "o", ms=3.4, color=MU, zorder=5)
+    path(ax, mu_stop or stop, positron_end, POS)
+
+
 def cern(ax):
-    # Fazzini et al., pp. 247–248. Beam down, electron telescope to the left.
-    # The two paths illustrate one thick-absorber setting, not measured ranges.
-    for y, direct in [(134, True), (42, False)]:
-        label(
-            ax, 28, y + 43, "Direct" if direct else "Sequential", size=9, weight="bold"
-        )
-        label(
-            ax,
-            108,
-            y + 43,
-            "No muon pulse" if direct else "Extra muon pulse",
-            MU if not direct else INK,
-        )
-        block(ax, 2, y - 15, 29, 30)
-        label(ax, 16, y + 7, "NaI", size=8)
-        for i in range(8):
-            x = 34 + 15 * i
-            block(ax, x, y - 13, 4, 26, TRACKER)
-            if i < 7:
-                block(ax, x + 5, y - 14, 9, 28, style.PLANE)
-        for x, text in [(36, "12"), (141, "5")]:
-            label(ax, x, y + 21, text)
-        label(ax, 90, y + 21, "Graphite", size=8)
-        ax.plot(
-            [34, 34, 143, 143], [y - 17, y - 21, y - 21, y - 17], color=EDGE, lw=0.7
-        )
-        label(ax, 89, y - 30, "Electron telescope", size=8.5)
-        block(ax, 151, y - 11, 49, 24, TARGET)
-        label(ax, 190, y - 21, "Stopping counter 3", size=8)
-        path(ax, (182, y + 48), (182, y + 3), PION)
-        label(ax, 198, y + 36, r"$\pi^+$", PION, 11)
-        ax.plot(182, y + 3, "o", ms=3.7, color=PION)
-        start = (182, y + 3)
-        if not direct:
-            start = (164, y - 5)
-            ax.plot([182, 164], [y + 3, y - 5], lw=2, color=MU)
-            ax.plot(*start, "o", ms=3.7, color=MU)
-            label(ax, 164, y + 6, r"$\mu^+$", MU, 10)
-        end = (14, y - 5) if direct else (87, y - 5)
-        path(ax, start, end, POS)
-        label(
-            ax,
-            118,
-            y + 7,
-            r"$e^+$",
-            POS,
-            10,
-            bbox={"fc": style.PAPER, "ec": "none", "pad": 0.15},
-        )
-        if not direct:
-            ax.plot(*end, "o", ms=4, color=POS)
+    # Fazzini et al., pp. 247–248. One illustrative graphite thickness.
+    block(ax, 2, 63, 29, 66)
+    label(ax, 16, 79, "NaI")
+    for i in range(8):
+        x = 34 + 15 * i
+        block(ax, x, 66, 4, 60, TRACKER)
+        if i < 7:
+            block(ax, x + 5, 64, 9, 64, style.PLANE)
+    for x, text in [(36, "12"), (89, "Graphite"), (141, "5")]:
+        label(ax, x, 137, text)
+    ax.plot([34, 34, 143, 143], [60, 55, 55, 60], color=EDGE, lw=0.7)
+    label(ax, 73, 45, "Electron telescope")
+    block(ax, 154, 74, 61, 45, TARGET)
+    label(ax, 187, 62, "Stopping counter 3", size=8)
+    decay_event(ax, (169, 183), (169, 108), (159, 165), (13, 115))
+    decay_event(ax, (203, 183), (203, 94), (215, 165), (86, 76), mu_stop=(183, 84))
+    label(ax, 181, 96, r"$\mu^+$", MU, 11)
+    callout(ax, (13, 116), (45, 164), r"Direct $e^+$ reaches NaI")
+    callout(ax, (86, 76), (148, 17), r"$e^+$ from $\mu^+$ decay stops in graphite")
+
+
+def columbia_details(ax):
+    """Enlarge the two circles in Impeduglia et al., Fig. 1, without retracing tracks."""
+    # Coordinates refer to the original 1850 x 2355 scan, measured from top left.
+    scan = ax.images[0].get_array()
+    for letter, center, left, color, title in [
+        ("A", (422, 2112), 25, POS, "Direct decay"),
+        ("B", (1504, 1758), 948, MU, "Sequential decay"),
+    ]:
+        x, y = center
+        ax.add_patch(Circle(center, 121, fill=False, ec=color, lw=1.35))
+        ax.text(x + 160, y + 118, letter, color=color, ha="center", va="center",
+                weight="bold", fontsize=9, bbox=dict(fc="white", ec="none", pad=.6))
+        # Preserve the aspect ratio of the archival detail in each inset.
+        detail = ax.inset_axes([left/1850, 1-685/2355, 875/1850, 660/2355])
+        detail.imshow(scan, interpolation="none")
+        detail.set(xlim=(x-175, x+175), ylim=(y+132, y-132), xticks=[], yticks=[])
+        for spine in detail.spines.values():
+            spine.set_color(color)
+            spine.set_linewidth(1)
+        detail.text(.5, .96, f"{letter}  {title}", ha="center", va="top",
+                    transform=detail.transAxes, color=color, weight="bold",
+                    fontsize=7.1, bbox=dict(fc="white", ec="none", pad=1))
+        if letter == "A":
+            anchor, text = (430, 2123), r"$\pi^+$ stop"
+        else:
+            anchor, text = (1485, 1748), r"Short $\mu^+$ track"
+        pointer = detail.annotate(
+            text, anchor, (.5, .10), textcoords="axes fraction",
+            ha="center", va="center", color=color, fontsize=8,
+            bbox=dict(fc="white", ec="none", pad=1),
+            arrowprops=dict(arrowstyle="-|>", color=color, lw=1, shrinkB=2,
+                            relpos=(.15 if letter == "B" else .5, 1)))
+        pointer.arrow_patch.set_path_effects([pe.withStroke(linewidth=2.4, foreground="white")])
 
 
 def columbia(ax):
@@ -215,23 +232,24 @@ def columbia(ax):
 def tina(ax):
     # Počanić et al., arXiv:1407.2865, Fig. 1.
     block(ax, 3, 17, 47, 87)
-    label(ax, 26, 40, "TINA\nNaI(Tl)")
+    label(ax, 26, 27, "TINA")
     for x in (54, 59, 64):
         block(ax, x, 36, 2, 49, TRACKER)
     for x in (78, 88):
         block(ax, x, 31, 3, 59, TRACKER)
     for y in (70, 82):
         block(ax, 118, y, 26, 2, TRACKER)
-    block(ax, 123, 49, 16, 12, TARGET)
-    path(ax, (131, 117), (131, 55), PION)
-    label(ax, 143, 106, r"$\pi^+$", PION, 10)
-    for y in (36, 85):
-        ax.plot([131, 55], [55, y], color=EDGE, lw=0.6, ls="--")
-    path(ax, (131, 55), (21, 74), POS)
-    label(ax, 29, 83, r"$e^+$", POS, 10)
-    callout(ax, (139, 55), (168, 55), "Target")
+    block(ax, 120, 46, 22, 19, TARGET)
+    for y, edge in [(36, 48), (85, 63)]:
+        ax.plot([120, 55], [edge, y], color=EDGE, lw=0.6, ls="--")
+    decay_event(ax, (125, 117), (125, 59), (116, 106), (21, 74))
+    decay_event(ax, (138, 117), (138, 54), (147, 106), (32, 41), mu_stop=(130, 49))
+    label(ax, 26, 87, r"Direct $e^+$", POS)
+    label(ax, 27, 54, r"$e^+$ from $\mu^+$", POS)
+    label(ax, 131, 38, r"$\mu^+$", MU, 10)
+    callout(ax, (142, 55), (168, 55), "Target")
     callout(ax, (60, 36), (65, 14), "Trigger")
-    callout(ax, (89, 90), (84, 106), "Wire chambers")
+    callout(ax, (89, 90), (72, 106), "Wire chambers")
 
 
 def bern(ax):
@@ -242,17 +260,18 @@ def bern(ax):
                 continue
             block(ax, x, y, 62, 11.5)
     block(ax, 92, 53, 14, 11, TARGET)
-    path(ax, (3, 58), (98, 58), PION)
-    label(ax, 13, 68, r"$\pi^+$", PION, 10)
-    path(ax, (99, 58), (145, 85), POS)
-    label(ax, 151, 93, r"$e^+$", POS, 11)
+    decay_event(ax, (3, 62), (98, 62), (13, 70), (147, 87))
+    decay_event(ax, (3, 56), (97, 56), (13, 47), (137, 33), mu_stop=(103, 54))
+    label(ax, 143, 106, r"Direct $e^+$", POS)
+    label(ax, 140, 23, r"$e^+$ from $\mu^+$", POS)
+    label(ax, 95, 39, r"$\mu^+$", MU, 10)
     t = np.linspace(0, 1, 180)
     ax.plot(
-        99 - 45 * t, 58 - 26 * t + 1.6 * np.sin(t * 12 * np.pi), color=PHOTON, lw=1.1
+        103 - 49 * t, 54 - 21 * t + 1.6 * np.sin(t * 12 * np.pi), color=PHOTON, lw=1.1
     )
-    label(ax, 45, 34, r"$\gamma$", PHOTON, 12)
+    label(ax, 44, 34, r"$\gamma$", PHOTON, 12)
     label(ax, 56, 94, "BGO")
-    callout(ax, (99, 53), (99, 6), "Active target")
+    callout(ax, (105, 53), (105, 6), "Active target")
 
 
 def pienu(ax):
@@ -264,14 +283,15 @@ def pienu(ax):
             block(ax, x, y, 35, 6.5)
     for x in [22, 36, 52, 74, 86, 98]:
         block(ax, x, 46 if x < 86 else 38, 2, 31 if x < 86 else 47, TRACKER)
-    block(ax, 60, 50, 7, 23, TARGET)
-    path(ax, (2, 61), (63, 61), PION)
-    label(ax, 12, 70, r"$\pi^+$", PION, 10)
-    path(ax, (64, 61), (123, 78), POS)
-    label(ax, 78, 82, r"$e^+$", POS, 10)
+    block(ax, 59, 50, 10, 23, TARGET)
+    decay_event(ax, (2, 67), (63, 67), (12, 76), (123, 78))
+    decay_event(ax, (2, 58), (62, 58), (12, 49), (125, 46), mu_stop=(67, 53))
+    label(ax, 82, 89, r"Direct $e^+$", POS)
+    label(ax, 84, 30, r"$e^+$ from $\mu^+$", POS)
+    label(ax, 64, 44, r"$\mu^+$", MU, 10)
     for end in [(135, 95), (146, 84), (139, 73)]:
         path(ax, (123, 78), end, POS)
-    callout(ax, (65, 51), (49, 27), "Target")
+    callout(ax, (59, 51), (42, 27), "Target")
     callout(ax, (53, 77), (45, 101), "Tracking")
     callout(ax, (148, 103), (148, 112), "CsI surround")
 
@@ -295,15 +315,16 @@ def pen(ax):
     for r in [14, 19, 24]:
         for sign in [-1, 1]:
             block(ax, 70, 60 + sign * r, 58, 1.3, TRACKER)
-    block(ax, 94, 55, 10, 10, TARGET)
+    block(ax, 93, 53, 13, 14, TARGET)
     block(ax, 62, 53, 3, 14, TRACKER)
-    path(ax, (6, 60), (98, 60), PION)
-    label(ax, 21, 69, r"$\pi^+$", PION, 10)
-    path(ax, (99, 60), (126, 92), POS)
+    decay_event(ax, (6, 64), (98, 64), (21, 73), (126, 92))
+    decay_event(ax, (6, 58), (97, 58), (21, 49), (132, 32), mu_stop=(103, 55))
+    label(ax, 92, 51, r"$\mu^+$", MU, 10)
     for end in [(135, 101), (132, 115), (155, 104)]:
         path(ax, (126, 92), end, POS)
-    label(ax, 159, 88, r"$e^+$", POS, 10)
-    callout(ax, (102, 57), (166, 54), "Target")
+    label(ax, 172, 88, r"Direct $e^+$", POS)
+    label(ax, 171, 35, r"$e^+$ from $\mu^+$", POS)
+    callout(ax, (106, 61), (166, 61), "Target")
     callout(ax, (128, 25), (167, 18), "CsI array")
     callout(ax, (71, 84), (31, 100), "Tracking")
 
@@ -326,10 +347,10 @@ def pioneer(ax):
     ax.plot(xs, ys, color=TRACKER, lw=1.8, solid_capstyle="butt")
     for x in range(94, 105, 2):
         block(ax, x, 54, 1.9, 12, TARGET)
-    path(ax, (6, 60), center, PION)
-    label(ax, 22, 69, r"$\pi^+$", PION, 10)
-    path(ax, center, (124, 96), POS)
-    label(ax, 151, 101, r"$e^+$", POS, 10)
+    decay_event(ax, (6, 64), (99, 64), (22, 73), (124, 96))
+    decay_event(ax, (6, 58), (97, 58), (22, 49), (129, 36), mu_stop=(103, 55))
+    label(ax, 166, 101, r"Direct $e^+$", POS)
+    label(ax, 175, 44, "$e^+$ from\n$\\mu^+$ decay", POS)
     callout(ax, (94, 65), (54, 80), "ATAR")
     callout(ax, (86, 47), (42, 31), "Tracker")
     callout(ax, (128, 32), (170, 18), "LYSO\ncrystals")

@@ -17,9 +17,12 @@ pi = np.pi
 
 
 class Drawing:
-    def __init__(self, h):
-        self.fig = Figure(figsize=(460 / 72, h / 72))
-        self.ax = self.fig.add_axes([0, 0, 1, 1], xlim=(0, 460), ylim=(h, 0))
+    def __init__(self, h, *, parent=None, top=0):
+        self.fig = parent.fig if parent else Figure(figsize=(460 / 72, h / 72))
+        height = parent.ax.get_ylim()[0] if parent else h
+        self.ax = self.fig.add_axes(
+            [0, 1 - (top + h) / height, 1, h / height], xlim=(0, 460), ylim=(h, 0)
+        )
         self.ax.axis("off")
 
     def label(self, x, y, t, c=I, z=9, a="center"):
@@ -365,25 +368,36 @@ def circuit(d, x, y, mode="full"):
         d.label(*p(u, v), t, c)
 
     dc = mode == "dc"
-    d.wire(p(10, 8), p(145, 8))
-    d.wire(p(10, 166), p(187, 166))
+    simple = mode == "simple"
     d.ground(*p(105, 166))
-    branch(10, 8, 10, 166, "V", "$V_{CC}$", 19, 65)
-    branch(51, 8, 51, 84, "R", r"$R_1$", 63, 46)
-    branch(51, 84, 51, 166, "R", r"$R_2$", 39, 125)
+    if simple:
+        d.arrow(p(-65, 8), p(9, 8), c=B)
+        d.label(*p(-28, -3), r"DC input  $V_{CC}$", B, 10)
+        d.wire(p(9, 8), p(105, 8))
+        d.wire(p(105, 166), p(187, 166))
+        branch(51, 8, 51, 84, "R", r"$R_B$", 36, 46)
+        d.dot(*p(51, 8))
+    else:
+        d.wire(p(10, 8), p(145, 8))
+        d.wire(p(10, 166), p(187, 166))
+        branch(10, 8, 10, 166, "V", "$V_{CC}$", 19, 65)
+        branch(51, 8, 51, 84, "R", r"$R_1$", 63, 46)
+        branch(51, 84, 51, 166, "R", r"$R_2$", 39, 125)
     d.wire(p(51, 84), p(87, 84))
     d.npn(*p(105, 84))
     d.wire(p(105, 48), p(105, 64))
     d.wire(p(105, 104), p(105, 119))
-    d.dot(*p(51, 84))
-    if not dc:
+    if not simple:
+        d.dot(*p(51, 84))
+    if mode == "full":
         branch(76, 84, 76, 166, "C", r"$C_B$", 87, 138)
         d.dot(*p(76, 84))
         branch(31, 8, 31, 166, "C", r"$C_D$", 21, 105)
         branch(187, 48, 220, 48, "C", r"$C_o$", 205, 35)
         d.label(*p(212, 61), "out", z=8)
-    d.label(*p(71, 74), "B", P)
-    d.label(*p(69, 17), "Supply", z=8)
+    if not simple:
+        d.label(*p(71, 74), "B", P)
+        d.label(*p(69, 17), "Supply", z=8)
     if dc:
         d.wire(p(105, 8), p(105, 48))
         d.label(*p(143, 32), r"$\bar V_C=V_{CC}$")
@@ -398,17 +412,36 @@ def circuit(d, x, y, mode="full"):
         d.arrow(p(43, 97), p(43, 113))
     else:
         branch(105, 8, 105, 48, "L", "L", 93, 27)
-        branch(145, 8, 145, 48, "R", "R", 160, 28)
+        if simple:
+            d.arrow(p(187, 48), p(239, 48), c=O)
+            d.label(*p(213, 37), r"$V_{\rm out}$", O, 10)
+        else:
+            branch(145, 8, 145, 48, "R", "R", 160, 28)
+            d.dot(*p(145, 48))
         d.wire(p(105, 48), p(187, 48))
         branch(187, 48, 187, 119, "C", "$C_1$", 172, 83, B)
         branch(187, 119, 187, 166, "C", "$C_2$", 172, 144, B)
         d.wire(p(105, 119), p(187, 119), c=B, w=1.6)
-        for u, v in [(105, 8), (105, 48), (145, 48), (187, 48), (187, 119), (105, 119)]:
+        for u, v in [(105, 8), (105, 48), (187, 48), (187, 119), (105, 119)]:
             d.dot(*p(u, v))
-        d.label(*p(147, 107), "tap", B, 8)
+        d.label(*p(147, 107), "Feedback" if simple else "tap", B, 8)
     branch(105, 119, 105, 166, "R", "$R_E$", 91, 151)
-    d.label(*p(95, 55), "C", O)
-    d.label(*p(95, 113), "E", B)
+    if not simple:
+        d.label(*p(95, 55), "C", O)
+        d.label(*p(95, 113), "E", B)
+
+
+def simple_colpitts():
+    d = Drawing(202)
+    circuit(d, 80, 21, "simple")
+    # Show the collector voltage before any output coupling capacitor.
+    d.label(391, 18, r"Output at $f_0$", O, 10)
+    d.ax.plot([339, 445], [69, 69], color=s.EDGE, lw=0.7, ls="--")
+    phase = np.linspace(0, 5 * pi, 240)
+    d.wire(*zip(np.linspace(339, 445, len(phase)), 69 - 23 * np.sin(phase)), c=O, w=1.4)
+    d.arrow((339, 108), (448, 108), c=I)
+    d.label(393, 120, "Time")
+    d.finish("simple_colpitts")
 
 
 def colpitts():
@@ -833,11 +866,20 @@ def quartz():
     d.finish("quartz")
 
 
-def electronics():
-    d = Drawing(300)
-    d.label(114, 10, "Phase and frequency detector", B, 10)
-    d.label(288, 10, "Charge pump", B, 10)
-    d.label(397, 10, "Loop filter", B, 10)
+def comparison_circuit(d, late):
+    """Draw the switch state between rising edges and nearby signal histories."""
+    sign = 1 if late else -1
+    title = ("Late return   •   Charge the filter" if late
+             else "Early return   •   Discharge the filter")
+    d.label(5, 9, title, B, 11, "left")
+    d.label(455, 9, "Higher bias, faster VCO" if late else "Lower bias, slower VCO",
+            O, 10, "right")
+
+    def signal(x, y, points, color):
+        # All traces use the same time scale. The two edges occur at 12 and 36.
+        d.ax.add_patch(Rectangle((x + 12, y - 9), 24, 18, fc=s.GRID, ec="none"))
+        d.wire(*[(x + t, y - 5 * v) for t, v in points], c=color, w=1.3)
+
     # Positive-edge D flip-flops, active-high asynchronous clear.
     for j, (name, y, col) in enumerate([("Reference", 57, B), ("Return", 165, I)]):
         d.box(101, y, 52, 52, "", s.PAPER)
@@ -845,15 +887,21 @@ def electronics():
         d.label(117, y - 11, "Q")
         d.label(101, y + (18 if not j else -18), "CLR", z=7)
         d.wire((75, y + 7), (81, y + 12), (75, y + 17))
-        d.wire((61, y - 11), (75, y - 11))
-        d.label(52, y - 11, "1")
-        d.label(33, y + 3, name, col, z=8)
-        d.wire((7, y + 12), (75, y + 12), c=col)
+        d.wire((67, y - 11), (75, y - 11))
+        d.label(61, y - 11, "1")
+        active = late if j == 0 else not late
+        edge = 12 if active else 36
+        signal(3, y - 4, [(0, -1), (edge, -1), (edge, 1), (48, 1)], col)
+        d.label(31, y + 23, name, col, z=8.5)
+        d.arrow((6, y + 12), (74, y + 12), c=col)
         d.wire((127, y - 11), (190, y - 11))
         d.dot(190, y - 11)
         d.wire((190, y - 11), (190, 103 + j * 16), (169, 103 + j * 16))
-        d.label(222, y - 20, ["Charge", "Discharge"][j], P, 8)
-        d.arrow((190, y - 11), (251, y - 11), (269, 69 + j * 84), c=P)
+        level = 1 if active else -1
+        signal(196, y - 26, [(0, -1), (12, -1), (12, level),
+                             (36, level), (36, -1), (48, -1)], P)
+        d.label(222, y, ["Charge", "Discharge"][j], P, 8.5)
+        d.arrow((190, y - 11), (251, y - 11), (271, 71 + j * 80), c=P)
     # Left-facing AND.
     angle = np.linspace(-pi / 2, pi / 2, 81)
     d.wire((169, 96), (169, 126), (154, 126))
@@ -871,19 +919,25 @@ def electronics():
         d.arrow((x, y - 6), (x, y + 6), c=I)
         d.label(x + 22, y, "$I_p$")
     d.wire((x, 32), (x, 37))
-    for y in (65, 143):
+    for y, closed in [(65, late), (143, not late)]:
         for pos in (y, y + 15):
             d.ax.add_patch(Circle((x, pos), 1.7, fill=False, ec=I))
-        d.wire((x, y + 13), (x - 10, y + 1))
+        if closed:
+            d.wire((x, y + 13), (x, y + 2), c=P, w=2)
+        else:
+            d.wire((x, y + 13), (x - 10, y + 1))
     d.wire((x, 57), (x, 63))
     d.wire((x, 82), (x, 141))
     d.wire((x, 160), (x, 168))
     d.wire((x, 188), (x, 199))
     d.ground(x, 199)
     d.dot(x, 111)
-    d.arrow((x, 111), (453, 111), c=P)
-    d.label(398, 86, r"$V_{\rm tune}$", P, 10)
-    d.label(398, 99, "To varactor", P)
+    d.arrow((x, 111), (453, 111), c=O)
+    signal(297, 94, [(0, 0), (12, 0), (12, sign), (36, sign), (36, 0), (48, 0)], I)
+    d.label(321, 77, "$+I_p$" if late else "$-I_p$", z=9)
+    d.label(404, 47, r"$V_{\rm tune}$", O, 10)
+    d.label(404, 98, "To varactor", O)
+    signal(380, 73, [(0, -sign), (12, -sign), (36, sign), (48, sign)], O)
     d.part(351, 111, 351, 199, "C")
     d.label(367, 155, "$C_f$")
     d.part(413, 111, 413, 155, "R")
@@ -893,22 +947,32 @@ def electronics():
         d.ground(u, 199)
     d.label(433, 133, "$R_d$")
     d.label(433, 177, "$C_d$")
-    d.label(400, 45, "Right branch\nadds damping", z=8.5)
-    d.wire((5, 212), (455, 212), c=s.GRID)
-    d.label(84, 232, "Example divider", B, 10)
-    d.label(83, 252, "Two rising edges in", z=9)
-    d.label(83, 267, "One rising edge out", z=9)
-    d.box(263, 255, 54, 46, "", s.PAPER)
-    d.label(246, 245, "D")
-    d.label(280, 245, r"$\overline{Q}$")
-    d.label(280, 266, "Q")
-    d.wire((236, 261), (242, 266), (236, 271))
-    d.wire((290, 245), (309, 245), (309, 221), (218, 221), (218, 245), (236, 245))
-    d.arrow((171, 266), (236, 266))
-    d.label(197, 256, "VCO", B)
-    d.arrow((290, 266), (357, 266), c=I)
-    d.label(401, 266, "Return", I)
-    d.label(269, 291, "Each edge copies the inverse of Q, toggling the output.", z=8.5)
+
+
+def electronics():
+    d = Drawing(560)
+    for x, label in [(119, "Phase and frequency detector"), (287, "Charge pump"),
+                     (400, "Loop filter")]:
+        d.label(x, 10, label, z=10)
+    for top, late in [(24, True), (248, False)]:
+        d.wire((5, top - 4), (455, top - 4), c=s.RULE, w=0.65)
+        panel = Drawing(212, parent=d, top=top)
+        comparison_circuit(panel, late)
+    d.wire((5, 468), (455, 468), c=s.RULE, w=0.65)
+    d.label(230, 481, "Feedback divider   •   Two VCO cycles per return cycle", B, 10)
+    d.box(230, 525, 54, 46, "", s.PAPER)
+    d.label(213, 515, "D")
+    d.label(247, 515, r"$\overline{Q}$")
+    d.label(247, 536, "Q")
+    d.wire((203, 531), (209, 536), (203, 541))
+    d.wire((257, 515), (276, 515), (276, 493), (185, 493), (185, 515), (203, 515))
+    d.arrow((152, 536), (203, 536), c=O)
+    d.arrow((257, 536), (308, 536), c=I)
+    for x, period, label, c in [(13, 32, "VCO", O), (319, 64, "Return", I)]:
+        d.label(x + 64, 509, label, c)
+        t = np.arange(129)
+        v = (t - 8) % period < period / 2
+        d.ax.step(x + t, 542 - 15 * v, where="post", color=c, lw=1.3)
     d.finish("logic")
 
 
@@ -1074,86 +1138,129 @@ def synthesis():
     d.finish("ripple")
 
 
-def atoms():
-    d = Drawing(275)
-    d.label(104, 12, "Two distinct drives", B, 10)
-    for y, t in [
-        (53, r"$5P_{1/2},\, F'=2$"),
-        (155, r"$5S_{1/2},\, F=2$"),
-        (233, r"$5S_{1/2},\, F=1$"),
+def microwave_exchange():
+    d = Drawing(174)
+    for x, title, start, end, factor, sign in [
+        (111, "Absorption", r"\psi_0,n", r"\psi_1,n-1", r"\sqrt{n}", 1),
+        (349, "Emission", r"\psi_1,n", r"\psi_0,n+1", r"\sqrt{n+1}", -1),
     ]:
-        d.wire((6, y), (202, y))
-        d.label(49, y - 11, t)
-    d.arrow((11, 232), (11, 54))
-    d.label(55, 92, "Pump laser\n377 THz", B, 8.5)
-    for x, y in [(126, 155), (188, 233)]:
-        t = np.linspace(0, 1, 240)
-        d.arrow(
-            *zip(110 + t * (x - 110) + 3 * np.sin(14 * pi * t), 54 + (y - 63) * t),
-            (x, y),
-            c=G,
-        )
-    d.label(160, 66, "Decay", G)
-    d.arrow((85, 232), (85, 156), c=O)
-    d.arrow((93, 156), (93, 232), c=O)
-    d.label(135, 193, "Microwaves\n6.835 GHz", O, 8.5)
-    d.label(101, 254, "Level gaps drawn out of scale", z=8)
+        d.label(x, 10, title, B, 11)
+        d.label(x, 29, rf"$|{start}\rangle\ \longrightarrow\ |{end}\rangle$", z=11)
+        for y, state, polarity in [(52, 1, "+"), (121, 0, "-")]:
+            d.wire((x - 70, y), (x + 60, y))
+            d.label(x - 88, y, rf"$|\psi_{state}\rangle$", z=11)
+            d.label(x + 83, y, "$" + polarity + r"\hbar\omega_0/2$", z=10)
+        d.ax.plot([x - 70, x + 60], [86.5, 86.5], ls="--", lw=0.8, color=s.EDGE)
+        d.label(x + 83, 86.5, "0", z=10)
+        d.arrow((x - 21, 86.5 + 33 * sign), (x - 21, 86.5 - 33 * sign), c=O)
+        d.label(x + 4, 72, r"$\hbar\omega_0$", O, 11)
+        d.label(x, 139, "Mode loses one photon" if sign > 0 else "Mode gains one photon")
+        d.label(x, 159, "Amplitude factor   $" + factor + "$", B, 10)
+    d.wire((230, 4), (230, 170), c=s.RULE, w=0.6)
+    d.finish("exchange_photon")
 
-    # Atoms are represented on the actual two ground levels.
-    d.label(337, 12, "Ground levels occupied by six example atoms", B, 9)
-    for j, (title, n) in enumerate(
-        [("Before pumping", 3), ("Laser on", 1), ("Laser and resonant microwaves", 3)]
-    ):
-        y = 35 + 77 * j
-        d.label(337, y, title, I, 9)
-        for k, m in enumerate([6 - n, n]):
-            yy = y + 24 + k * 23
-            d.label(254, yy, ["F = 2   dark", "F = 1   absorbs"][k], z=8.3)
-            d.wire((294, yy), (446, yy), c=s.EDGE)
-            for index in range(m):
-                xx = 309 + index * 27
-                d.ax.add_patch(Circle((xx, yy - 6), 5.8, fc=s.CRYSTAL, ec=B, lw=0.7))
-                d.label(xx, yy - 6, "Rb", B, 6.5)
-        if j > 0:
-            d.arrow(
-                (435, y + 44 if j == 1 else y + 27),
-                (435, y + 27 if j == 1 else y + 44),
-                c=O,
-            )
-    d.label(335, 262, "Vertical position denotes energy", z=8)
+
+def rubidium_atom(d, x, y):
+    d.ax.add_patch(Circle((x, y), 7, fc=s.CRYSTAL, ec=B, lw=0.7, zorder=2.5))
+    d.label(x, y, "Rb", B, 7.5)
+
+
+def clock_cell():
+    """Laser passes through the cavity apertures and the sealed vapor cell."""
+    d = Drawing(169)
+    d.label(230, 10, "Microwave cavity", I, 10)
+    for y, edge in [(23, 60), (125, 89)]:
+        d.wire((119, edge), (119, y), (341, y), (341, edge), c=s.EDGE, w=3)
+    d.ax.add_patch(mpl.patches.FancyBboxPatch(
+        (142, 37), 176, 74, boxstyle="round,pad=0,rounding_size=12",
+        fc=s.PANEL, ec=B, lw=0.8))
+    d.label(230, 48, r"Glass cell with $^{87}$Rb vapor", B)
+    d.box(41, 74, 78, 37, "Pump laser\n795 nm", s.CRYSTAL)
+    d.box(418, 74, 80, 37, "Photodiode", s.CRYSTAL)
+    d.label(418, 43, "Transmitted light", B, 8.5)
+    for y, end in [(66, 200), (74, 378), (82, 266)]:
+        d.arrow((80, y), (end, y))
+    for x, y in [(168, 91), (207, 66), (230, 98), (273, 82), (291, 60), (193, 97)]:
+        rubidium_atom(d, x, y)
+    d.label(68, 147, "Microwave source\nVariable frequency", O, 9)
+    d.wire((117, 147), (215, 147), (215, 118), c=O, w=1.2)
+    # Coupling loop connects the microwave feed to the cavity wall.
+    d.wire((215, 118), (234, 118), (234, 125), c=O, w=1.2)
+    t = np.linspace(0, 1, 160)
+    d.wire(*zip(136 + 60*t, 137 + 4*np.sin(8*pi*t)), c=O)
+    d.label(291, 144, "Coupling loop", O)
+    d.wire((256, 139), (242, 132), (228, 118), c=O, w=0.6)
+    d.finish("vapor_cell")
+
+
+def atoms():
+    clock_cell()
+    microwave_exchange()
+    d = Drawing(238)
+    for j, title in enumerate(["Microwaves off resonance", "Microwaves on resonance"]):
+        x = 5 + j * 235
+        d.label(x + 108, 10, title, B, 10)
+        for y, state in [(43, r"$5P_{1/2},\ F'=2$"), (119, r"$5S_{1/2},\ F=2$"),
+                         (184, r"$5S_{1/2},\ F=1$")]:
+            d.wire((x + (16 if y == 119 else 4), y), (x + 211, y))
+            d.label(x + (71 if y == 184 else 43), y - 10, state, z=9)
+        d.arrow((x + 9, 183), (x + 9, 44), c=B)
+        d.label(x + 42, 72, "Pump laser\n795 nm", B)
+        for start, end, y in [(85, 82, 119), (113, 119, 184)]:
+            t = np.linspace(0, 1, 240)
+            d.arrow(*zip(x + start + t * (end - start) + 3 * np.sin(14*pi*t),
+                         44 + (y - 53) * t), (x + end, y - 1), c=G)
+        d.label(x + 165, 66, "Spontaneous\ndecay", G, 8.5)
+        if j:
+            d.arrow((x + 22, 183), (x + 22, 120), c=O)
+            d.arrow((x + 31, 120), (x + 31, 183), c=O)
+            d.label(x + 74, 145, "6.835 GHz\n"+r"$m_F=0$ states", O, 8.5)
+        # Keep six atoms in both snapshots. The counts are illustrative.
+        for y, count in [(119, 4 if j else 5), (184, 2 if j else 1)]:
+            for i in range(count):
+                rubidium_atom(d, x + 135 + 17*i, y - 8)
+        d.label(x + 108, 203, ("Less" if j else "More") + " light at the photodiode", B, 9)
+    d.wire((230, 0), (230, 212), c=s.RULE, w=0.65)
+    d.label(230, 226, "Six illustrative atoms per panel. Energy gaps are schematic.", z=8.5)
     d.finish("pumping")
 
-    d = Drawing(340)
-    for j, (name, absorbed) in enumerate(
-        [
-            ("Below resonance", [2]),
-            ("On resonance", [0, 1, 2, 4]),
-            ("Above resonance", [2]),
-        ]
-    ):
+    d = Drawing(357)
+
+    def atom(x, y, absorbs):
+        color = O if absorbs else P
+        d.ax.add_patch(Circle((x, y), 5.1, ec=color, lw=1.1,
+                              fc=color if absorbs else "none", zorder=4))
+
+    # Accumulated scattering events, not a snapshot of level populations.
+    fluorescence = {0: (-12, -18), 1: (17, -35), 2: (-13, -52),
+                    3: (17, 45), 5: (-22, 21)}
+    for j, name in enumerate(["Below resonance", "On resonance", "Above resonance"]):
         x = 153 * j
         d.label(x + 76, 12, name, B, 9.4)
         d.label(x + 77, 28, "Rb vapor", P, 8.5)
         d.box(x + 76, 90, 83, 101, "", s.PANEL)
-        d.box(x + 14, 90, 15, 75, "", s.CRYSTAL)
-        d.box(x + 139, 90, 15, 75, "", s.TARGET)
-        for n in range(5):
-            y = 58 + n * 16
-            xx = x + [64, 95, 54, 83, 91][n]
-            if n not in absorbed:
-                d.arrow((x + 22, y), (x + 131, y), c=B)
-                continue
-            d.arrow((x + 22, y), (xx, y), c=B)
-            d.ax.add_patch(Circle((xx, y), 3.3, color=O, zorder=4))
-            # A spontaneously emitted photon exits at an arbitrary angle.
-            dx, dy = [(-20, -26), (19, -35), (-16, 44), (14, 28), (-19, 23)][n]
-            t = np.linspace(0, 0.87, 120)
-            pts = list(zip(xx + dx * t + 2.6 * np.sin(8 * pi * t), y + dy * t))
-            d.arrow(*pts, (xx + dx, y + dy), c=O)
+        d.box(x + 14, 90, 15, 86, "", s.CRYSTAL)
+        d.box(x + 139, 90, 15, 86, "", s.TARGET)
+        for n, offset in enumerate([75, 97, 56, 83, 63, 77]):
+            y = 52.5 + n * 15
+            xx = x + offset
+            absorbs = n == 2 or (j == 1 and n in fluorescence)
+            atom(xx, y, absorbs)
+            d.arrow((x + 22, y), (xx - 5 if absorbs else x + 131, y), c=B)
+            if absorbs:
+                # Show fluorescence leaving the direct beam in either direction.
+                dx, dy = fluorescence[n]
+                t = np.linspace(0.09, 0.87, 120)
+                pts = list(zip(xx + dx * t + 2.6 * np.sin(8 * pi * t), y + dy * t))
+                d.arrow(*pts, (xx + dx, y + dy), c=O)
         d.label(x + 16, 149, "Laser", B, 8)
         d.label(x + 126, 149, "Photodiode", O, 8)
-        d.label(x + 77, 171, "Less light" if j == 1 else "More light", B)
-    a = plot_area(d, 76, 200, 306, 99)
+        d.label(x + 77, 165, "Less light" if j == 1 else "More light", B)
+    atom(57, 188, True)
+    d.label(69, 188, "Absorbed and re-emitted light", a="left")
+    atom(245, 188, False)
+    d.label(257, 188, "No absorption shown", a="left")
+    a = plot_area(d, 76, 217, 306, 99)
     x = np.linspace(-2, 2, 501)
     a.plot(x, transmission(x), c=B)
     for u in [-1.5, 0, 1.5]:
@@ -1223,7 +1330,7 @@ def reference():
     d.arrow((115, 214), (45, 214), (45, 100), c=P)
     d.label(65, 169, "$V_q$", P, 10)
     d.arrow((237, 200), (237, 146), c=I)
-    d.label(229, 175, "Alternate low and high probes", I, 8, "right")
+    d.label(229, 175, "Alternate microwave frequencies", I, 8, "right")
     d.finish("standard")
 
     d = Drawing(116)
@@ -1286,6 +1393,7 @@ if __name__ == "__main__":
     with mpl.rc_context(s.RC):
         passive()
         transistor()
+        simple_colpitts()
         colpitts()
         response_plots()
         phases()

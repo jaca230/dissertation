@@ -1,13 +1,43 @@
-\section{Building a Colpitts Oscillator}
+\section{The Common-Base Colpitts Oscillator}
 \label{sec:clock-colpitts}
 
-\subsection{Set the average current}
+\subsection{How feedback sustains the oscillation}
+\label{sec:clock-simple-colpitts}
 
-The positive supply voltage measured from ground is conventionally
-called \(V_{CC}\). The supply provides energy. The inductor \(L\)
-connects the supply to the collector. It conducts steady current with
-no voltage drop in the ideal model, yet allows the collector voltage
-to oscillate as its current changes.
+The Colpitts oscillator in \figref{fig:clock-simple-colpitts} uses a DC
+supply \(V_{CC}\) to sustain an oscillating collector voltage.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/simple_colpitts.pdf}
+  \caption{Simplified Colpitts oscillator. The output oscillates about
+  the supply voltage (dashed line). The blue wire feeds part of this
+  oscillation back to the emitter.}
+  \label{fig:clock-simple-colpitts}
+\end{figure}
+
+The ideal supply fixes the voltage at the top of \(L\) (AC ground).
+For the oscillating signal, \(L\) is therefore in parallel with the
+capacitor pair. Neglecting current drawn from their midpoint, we
+substitute the series capacitance into \eqnref{eq:clock-lc}.
+\begin{align}
+ C_{\rm eff}&=\left(\frac{1}{C_1}+\frac{1}{C_2}\right)^{-1}
+ =\frac{C_1C_2}{C_1+C_2},\label{eq:clock-tank-capacitance}\\
+ f_0&\simeq\frac{1}{2\pi\sqrt{LC_{\rm eff}}}.
+ \label{eq:clock-tank-frequency}
+\end{align}
+
+Assume the base voltage stays fixed. As the collector voltage rises,
+the capacitive divider raises the emitter voltage. This lowers \(V_{BE}\)
+and reduces the collector current (\eqnref{eq:clock-current}), reinforcing
+the rise. The reverse occurs as the voltage falls. At steady amplitude,
+the supply replaces the energy lost each cycle.
+
+\subsection{Setting the average emitter current}
+
+In the practical circuit we replace \(R_B\) with a voltage divider
+\(R_1\), \(R_2\) to make the base voltage less sensitive to changes
+in base current.
 
 Use an overbar for the average over one local oscillation period
 \(T\) and lowercase for the deviation from that average. For example,
@@ -53,7 +83,7 @@ The transistor takes the rest of the supply drop.
 If the current rises, the emitter voltage rises. At fixed base
 voltage this reduces injection and opposes the change.
 
-\subsection{Feed part of the oscillation back to the emitter}
+\subsection{How much voltage returns to the emitter?}
 
 Two capacitors in series provide a connection between them, called
 the tap. With this connection open, both capacitors receive the same
@@ -61,8 +91,6 @@ increment of charge. The voltage change across each is that charge
 divided by its capacitance. Adding the voltages and taking the fraction
 across the lower capacitor gives
 \begin{equation}
- C_{\rm eff}=\left(\frac{1}{C_1}+\frac{1}{C_2}\right)^{-1},
- \qquad
  \frac{v_{\rm tap}}{v_C}=
  \frac{1/C_2}{1/C_1+1/C_2}=\frac{C_1}{C_1+C_2}.
  \label{eq:clock-divider}
@@ -75,14 +103,13 @@ across the lower capacitor gives
   \label{fig:clock-tap}
 \end{figure}
 
-Connect the midpoint to the emitter as in \figref{fig:clock-tap}.
-A rising collector voltage now lifts the emitter. If the base stays
-steady, the transistor draws less current from the collector, reinforcing
-the rise. On the falling swing the transistor draws more current.
-The connected midpoint also carries emitter current, so the open-circuit
-fraction is now only an estimate.
+Connecting the midpoint to the emitter (\figref{fig:clock-tap})
+allows current to flow between the divider and the emitter circuit.
+The two capacitors can now receive different increments of charge,
+so \eqnref{eq:clock-divider} gives only an estimate of the feedback
+fraction.
 
-\subsection{How a capacitor separates steady and changing voltages}
+\subsection{Bypass capacitors and DC offset removal}
 
 A charged capacitor carries no steady current. For a sinusoidal voltage
 the current grows with frequency, directly from \eqnref{eq:clock-elements}.
@@ -98,7 +125,7 @@ A large capacitance therefore needs little voltage change to carry a
 given alternating current. Its location determines which voltage it
 holds steady.
 
-\paragraph{Across the supply and across the base divider.}
+\paragraph{Supply and base bypass.}
 Supply leads have inductance. When the transistor draws a short pulse
 of current, \(C_D\) can supply charge locally while the lead current
 adjusts. Similarly, \(C_B\) supplies changing base current that would
@@ -106,7 +133,8 @@ otherwise change the voltage across \(R_2\). Each capacitor charges
 to a different DC voltage. Both nodes act as AC grounds because
 their voltages change little within a cycle.
 
-\paragraph{In series with the output.}
+\paragraph{Output coupling.}
+We now take \(V_{\rm out}\) after the coupling capacitor \(C_o\).
 The next stage has an input resistance \(R_{\rm in}\) to ground.
 The capacitor \(C_o\) charges to the difference in DC bias between
 the two stages. At the oscillation frequency, choose its voltage
@@ -134,7 +162,7 @@ while the load resistor sets the mean output voltage to zero.
 \end{figure}
 
 \FloatBarrier
-\subsection{Complete the circuit}
+\subsection{How the collector current responds to feedback}
 
 \begin{figure}[!htb]
   \centering
@@ -155,7 +183,7 @@ current. The last step keeps the linear term for small swings.
 Here the DC operating current approximates the cycle average to first
 order. A positive emitter swing reduces the collector current even though the total current can remain positive.
 
-\subsection{Follow one cycle from the inductor to the output}
+\subsection{Voltages and currents over one cycle}
 
 Follow the current arrows in \figref{fig:clock-phases}.
 Positive inductor current runs from the supply to the collector.
@@ -197,7 +225,7 @@ passes down through zero.
 \end{figure}
 
 \FloatBarrier
-\subsection{How much energy must the supply replace?}
+\subsection{Why the oscillation grows and then levels off}
 
 Multiply the collector balance by \(v_C\) and average over one
 period. The ideal inductor returns all the energy it stores, so its
@@ -217,7 +245,7 @@ in this model.
   \label{fig:clock-power}
 \end{figure}
 
-\paragraph{How the oscillation starts.}
+\paragraph{Startup from electrical noise.}
 Switching on the supply disturbs the capacitor voltages. Even after
 a gradual turn-on, electrical noise excites the resonator. The
 midpoint feeds part of this small voltage back to the emitter.
@@ -252,10 +280,10 @@ though the supply continues to deliver power.
 \end{figure}
 
 \FloatBarrier
-\section{Voltage-Controlled Oscillators}
+\section{Tuning the Colpitts Oscillator with a Varactor}
 \label{sec:clock-vco}
 
-\subsection{A capacitor with an adjustable gap}
+\subsection{How reverse bias changes the capacitance}
 
 Reverse bias raises the electron barrier in \figref{fig:clock-depletion}.
 Mobile charge retreats from the junction, leaving a wider layer of
@@ -282,7 +310,7 @@ with reverse voltage \(V_R\)~\cite{clock_hu}.
  \label{eq:clock-varactor}
 \end{equation}
 
-\subsection{Keep the tuning voltage separate from the oscillation}
+\subsection{Isolating the tuning supply from the oscillation}
 
 \begin{figure}[!htb]
   \centering
@@ -293,7 +321,7 @@ with reverse voltage \(V_R\)~\cite{clock_hu}.
 
 Trace two paths in \figref{fig:clock-varactor}.
 
-\paragraph{Steady bias.}
+\paragraph{DC bias.}
 The inductor connects the collector to the DC supply. A direct wire
 from the tuning source to the collector would connect two voltage
 sources through the inductor. The series capacitor \(C_s\) breaks

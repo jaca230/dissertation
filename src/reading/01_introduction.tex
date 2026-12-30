@@ -27,34 +27,222 @@
 \sources{\proposal{7}{Eqs.~1--4}, \doiLink{10.1103/PhysRevLett.99.231801}{Cirigliano and Rosell}, \paper{2203.05505v1}{PIONEER physics case}.}
 
 \subsection{History of the \texorpdfstring{\(R_{e/\mu}\)}{Re/mu} Measurement}
-\begin{itemize}
-  \item \textbf{1958, CERN.} Counters 5--12 formed the electron telescope. The group varied the graphite between them to suppress lower-energy positrons from muon decay. A separate oscilloscope recorded the NaI crystal behind counter 12. A second stopping-counter pulse tagged an intermediate muon, unless the pion and muon pulses overlapped.
-  \item The 40 candidates supported a lower bound of \(4\times10^{-5}\). The telescope efficiency and effective solid angle were insufficiently known for an absolute ratio.
-  \item \textbf{1958, Columbia.} A hydrogen bubble chamber supplied positron momentum and visible tracks. A very short muon segment could escape recognition. Combining timing and spatial information addresses different failure modes.
-\end{itemize}
-\sources{\doiLink{10.1103/PhysRevLett.1.247}{Fazzini et al., pp.~247--248, Figs.~1--2}, \doiLink{10.1103/PhysRevLett.1.249}{Impeduglia et al., Figs.~1--2}.}
-\noindent\includegraphics[width=\linewidth]{../resources/figures/generated/history/discovery.pdf}
-\par{\small Left panels reproduced from Fig.~1 of each paper cited above.
-The right panels show illustrative events. Both CERN pulse examples on the
-left reached counter 12, unlike the lower-energy example on the right.\par}
+\noindent\textbf{What limited each measurement?}
+The 1947 emulsion tracks established the pion--muon decay sequence.
+The subsequent searches asked how often a pion decays directly to a
+positron. A null result, an upper limit and a precision measurement
+answer different questions.
+\sources{\doiLink{10.1038/160453a0}{Lattes et al., Fig.~1}.}
 
+\subsubsection*{1951--1957 \quad Searches without a clear signal}
 \begin{itemize}
-  \item \textbf{1992, TRIUMF.} The TINA NaI(Tl) telescope viewed the target perpendicular to the beam and accepted only a few percent of \(4\pi\). \(R=(1.2265\pm0.0034\pm0.0044)\times10^{-4}\).
-  \item \textbf{1993, Bern--PSI.} The surrounding BGO array increased acceptance. A positron and photon from radiative muon decay could both deposit energy and mimic the signal. \(R=(1.2346\pm0.0035\pm0.0036)\times10^{-4}\).
-  \item Errors above are statistical then systematic. Both experiments reached relative uncertainties below \(0.5\%\) with different acceptance and background tradeoffs.
+  \item \textbf{1951, Friedman and Rainwater. Counting statistics.}
+  At most one candidate among 1,419 muonic decays. Even at full efficiency,
+  \(1{,}419\times1.28\times10^{-4}\simeq0.18\) direct decays were expected.
+  Seeing none would be unsurprising.
+  \item \textbf{1955, Lokanathan and Steinberger. Background subtraction.}
+  The range telescope gave \(R_{e/\mu}=(-0.3\pm0.9)\times10^{-4}\).
+  The error includes counting statistics and the subtraction of background
+  from inverse photomeson production. No separate ranking is available
+  from the quoted error. A negative estimate can result from subtracting
+  background from a small sample.
+  \item \textbf{1957, Anderson and Lattes. Unresolved discrepancy.}
+  The magnetic spectrometer gave \((-4\pm9)\times10^{-6}\).
+  The axial prediction was about six times the reported upper limit
+  of \(2.1\times10^{-5}\). The discrepancy alone cannot identify a
+  missed systematic or establish a Gaussian significance.
+  \item \textbf{For PIONEER.} Estimate the accepted signal yield first.
+  Check signal efficiency and background subtraction with independent
+  samples before interpreting a deficit.
 \end{itemize}
-\sources{\doiLink{10.1103/PhysRevLett.68.3000}{Britton et al.}, \doiLink{10.1103/PhysRevLett.70.17}{Czapek et al.}, \paper{1407.2865}{Review, Sec.~2}.}
+\sources{\doiLink{10.1103/PhysRev.84.684}{Friedman and Rainwater},
+\href{https://www.osti.gov/servlets/purl/4389857\#page=15}{Lokanathan and Steinberger, error estimate},
+\doiLink{10.1007/BF02785491}{Anderson and Lattes},
+\href{https://indico.cern.ch/event/1233143/contributions/5188217/attachments/2569372/4430234/Fidecar_The_dicoveries_of_rare_pion_decays.pdf\#page=4}{Fidecaro, pp.~400--401}.}
+
+\clearpage
+\subsubsection*{1958--1959 \quad Two ways to identify a direct decay}
+\begin{itemize}
+  \item \textbf{CERN, 1958. Efficiency limited the result.} Graphite
+  selected penetrating positrons. With 40 candidates, the unknown
+  effective solid angle and telescope efficiency limited the result to
+  \(R_{e/\mu}>4\times10^{-5}\). Overlapping pion and muon pulses could
+  also hide a sequential decay. Both pulse examples below reached counter 12.
+  \item \textbf{Columbia, 1958. Statistics dominated.} Six candidates in
+  65,000 stops gave a quoted \(40\%\) uncertainty, close to
+  \(1/\sqrt{6}\simeq41\%\). A short muon track could be missed.
+  Positron momentum provided a second check on the bubble chamber tracks.
+  \item \textbf{CERN, 1959.} A Monte Carlo calculation of the positron
+  detection efficiency enabled an absolute measurement,
+  \((1.22\pm0.30)\times10^{-4}\), about \(25\%\) relative uncertainty.
+  The total alone gives no statistical/systematic split.
+\end{itemize}
+\sources{\doiLink{10.1103/PhysRevLett.1.247}{Fazzini et al., Figs.~1--2},
+\doiLink{10.1103/PhysRevLett.1.249}{Impeduglia et al., Figs.~1--3},
+\doiLink{10.1007/BF02725130}{Ashkin et al.},
+\href{https://indico.cern.ch/event/1233143/contributions/5188217/attachments/2569372/4430234/Fidecar_The_dicoveries_of_rare_pion_decays.pdf\#page=13}{Fidecaro, p.~409}.}
+
+\noindent\textbf{For PIONEER.} Compare calorimeter energy with the ATAR
+track and pulse history in the same event. A resolved muon track can
+identify a sequential decay even when the pulses overlap.
+\sources{\proposal{14}{pp.~14--15, active target}.}
+\diagram{history/discovery}
+
+\clearpage
+\subsubsection*{1960--1986 \quad From counting events to measuring lost energy}
+\begin{itemize}
+  \item \textbf{1960, Chicago.} The magnetic spectrometer recorded 1,346
+  events. Accidental coincidences accounted for \(6\%\) and contamination
+  for \(5\%\). These are fractions of the sample. The relative uncertainty
+  on the final ratio was \(0.07/1.21\simeq5.8\%\). The background fractions
+  alone do not rank their uncertainties.
+  \item \textbf{1964, Columbia--Nevis.} The NaI(Tl) calorimeter missed
+  part of some showers. Radiative pion decays also lost energy when a
+  photon escaped detection. The correction for signal below the muon
+  endpoint was \(9.1\%\) with about \(0.7\) percentage points of combined
+  uncertainty. The overall relative uncertainty was about \(2.3\%\).
+  \item \textbf{1986, TRIUMF.} A larger NaI(Tl) crystal improved the
+  energy resolution. With about 32,000 direct decays, the low-energy
+  tail still gave the largest individual uncertainty (\(0.75\%\)
+  relative, compared with \(1.2\%\) overall).
+  \item \textbf{For PIONEER.} Peak width alone misses the issue.
+  Measure the fraction of direct events reconstructed below the cut,
+  including events far from the peak.
+\end{itemize}
+\sources{\doiLink{10.1103/PhysRev.119.2050}{Anderson et al.},
+\doiLink{10.1103/PhysRev.133.B1333}{Di Capua et al.},
+\doiLink{10.1103/PhysRevD.33.1211}{Bryman et al.},
+\paper{1407.2865\#page=5}{Review, pp.~5--7 and Table~1}.}
+
+\subsubsection*{Which uncertainty was larger?}
+\noindent Relative uncertainties on \(R_{e/\mu}\), calculated by dividing
+each published error by the central value. The final row gives PEN's
+projected statistical precision and overall goal.
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Experiment & Statistical & Systematic & Combined\\
+\hline
+TRIUMF (1992) & \(0.28\%\) & \(\mathbf{0.36\%}\) & \(0.45\%\)\\
+Bern--PSI (1993) & \(0.28\%\) & \(0.29\%\) & \(0.41\%\)\\
+PIENU (2015) & \(\mathbf{0.19\%}\) & \(0.15\%\) & \(0.24\%\)\\
+PEN (projection) & \(0.03\%\) & --- & \(0.05\%\) goal\\
+\hline
+\end{tabular}
+\end{center}
+\noindent TRIUMF was more limited by systematics, Bern--PSI by both
+almost equally, and PIENU by statistics in its 2015 sample.
+\sources{\doiLink{10.1103/PhysRevLett.68.3000}{Britton et al.},
+\doiLink{10.1103/PhysRevLett.70.17}{Czapek et al.}, \pienu,
+\href{https://inspirehep.net/files/814321d99267f0b8a86d241a14b8dae0\#page=5}{PEN, Table~25.1}.}
+
+\clearpage
+\subsubsection*{1992 \quad TRIUMF vs. the low-energy tail}
+\begin{itemize}
+  \item \textbf{Result.} TINA accepted \(2.9\%\) of \(4\pi\).
+  \(R_{e/\mu}=(1.2265\pm0.0034\pm0.0044)\times10^{-4}\).
+  Here and below the statistical error comes first.
+  \item \textbf{Ranked correction uncertainties.} The PIENU proposal
+  lists the following contributions for the earlier TRIUMF experiment.
+  \begin{enumerate}
+    \item \textbf{Low-energy tail, \(0.25\%\).} Direct positrons below
+    \(56.4\) MeV required a \(1.93\%\) correction. The analysis used decay
+    time and the extra \(4\) MeV muon pulse in the target to suppress
+    sequential decays. The selected sample limited the precision.
+    \item \textbf{Tie, \(0.11\%\) each.} Simulated effects included
+    annihilation in flight, scattering and trigger losses. Other corrections
+    together contributed another \(0.11\%\) uncertainty.
+    \item \textbf{Pion lifetime, \(0.09\%\).} The time fit depends on the
+    assumed decay law.
+  \end{enumerate}
+  \item \textbf{For PIONEER.} Use ATAR timing and tracks to select direct
+  decays independently of the calorimeter cut. Count how often those
+  positrons fall below it. A larger sample improves this correction too.
+\end{itemize}
+\sources{\doiLink{10.1103/PhysRevLett.68.3000}{Britton et al.},
+\href{https://pienu.triumf.ca/publications/PIENU-proposal.pdf/at_download/file\#page=8}{PIENU proposal, pp.~8--10, Fig.~3 and Table~2},
+\proposal{14}{pp.~14--15, tail measurement}.}
+
+\subsubsection*{1993 \quad Bern--PSI and nearly complete coverage}
+\noindent The 132 BGO crystals surrounded the target.
+\(R_{e/\mu}=(1.2346\pm0.0035\pm0.0036)\times10^{-4}\).
+The review identifies three leading corrections without ranking them.
+\begin{itemize}
+  \item \textbf{Photonuclear reactions.} Shower photons can eject neutrons.
+  Escaping neutrons leave less energy visible in the calorimeter.
+  \item \textbf{Electromagnetic losses.} Energy escaping the detector can
+  move a direct decay below the signal cut.
+  \item \textbf{Radiative muon decay.} The array can record both the
+  positron and photon. Their summed energy can move background into the
+  signal peak.
+  \item \textbf{For PIONEER.} Test energy losses with positron data.
+  Check high-energy candidates for a preceding muon in the ATAR.
+\end{itemize}
+\sources{\doiLink{10.1103/PhysRevLett.70.17}{Czapek et al.},
+\paper{1407.2865\#page=7}{Review, Sec.~2.2, p.~7},
+\proposal{44}{p.~44, photonuclear losses}.}
+
+\clearpage
+\subsubsection*{Comparing the calorimeters}
+\noindent\textbf{Angular coverage.} TINA sampled a small solid angle.
+Bern--PSI collected more particles from the same decay, including photons
+that could raise the summed energy.
 \diagram{history/acceptance}
 
-\begin{itemize}
-  \item \textbf{PIENU, TRIUMF.} Pions stopped in plastic scintillator. An on-axis NaI(Tl) crystal increased acceptance relative to TINA. Surrounding CsI collected lateral leakage.
-  \item The simultaneous decay-time fit above and below \(52\) MeV gave \(R=(1.2344\pm0.0023_{\rm stat}\pm0.0019_{\rm syst})\times10^{-4}\) in 2015.
-  \item Signal below the cut required a factor \(1.0316\pm0.0012\). Its fractional uncertainty, \(0.0012/1.0316\simeq1.16\times10^{-3}\), alone exceeds the PIONEER relative goal by roughly a factor of twelve.
-  \item \textbf{PEN, PSI.} Segmented CsI covered about \(3\pi\) sr. The \(12X_0\) depth allowed leakage into the Michel region despite the broad coverage.
-\end{itemize}
-\sources{\pienu, \doiLink{10.1016/j.nima.2015.04.004}{PIENU detector}, \paper{1407.2865}{PEN, Sec.~2.3}, \proposal{54}{Appendix A}.}
+\noindent\textbf{Shower containment.} PIENU added CsI around NaI(Tl)
+to intercept lateral leakage. PEN covered about \(3\pi\) sr, but a depth
+of \(12X_0\) allowed energy to escape through the back.
 \diagram{history/containment}
+\sources{\paper{1407.2865}{Apparatus drawings, Figs.~1--3},
+\doiLink{10.1016/j.nima.2015.04.004}{PIENU detector},
+\proposal{54}{Appendix A}.}
 
+\clearpage
+\subsubsection*{2015 \quad PIENU at TRIUMF}
+\noindent PIENU fit the time distributions above and below \(52\) MeV
+together. The result was
+\(R_{e/\mu}=(1.2344\pm0.0023\pm0.0019)\times10^{-4}\).
+The statistical error was largest. The systematic contributions below
+are ranked by relative uncertainty, rounded from Table~I.
+\begin{enumerate}
+  \item \textbf{Low-energy tail, \(0.116\%\).} The correction factor was
+  \(1.0316\pm0.0012\). Dividing its uncertainty by the factor gives
+  \(0.0012/1.0316\), about twelve times PIONEER's total \(0.01\%\) goal.
+  \item \textbf{Other corrections, \(0.080\%\).} The fitted time origin
+  could depend on energy. Trigger inefficiency, pileup and selection cuts
+  could also change the ratio.
+  \item \textbf{Raw time fit, \(0.042\%\).} Varying the lifetimes, other
+  fit parameters and omitted background components tested the stability
+  of the extracted yields.
+  \item \textbf{Acceptance, \(0.030\%\).} High- and low-energy positrons
+  scatter and lose energy differently before reaching the calorimeter.
+\end{enumerate}
+\noindent\textbf{For PIONEER.} More accepted decays reduce counting error.
+They also make an independent measurement of the tail increasingly important.
+\sources{\paper{1506.05845\#page=4}{PIENU, Table~I and Fig.~4},
+\proposal{14}{pp.~14--15}.}
+
+\subsubsection*{PEN at PSI \quad Projected uncertainties in 2021}
+\noindent The collaboration projected the following contributions for a
+\(117.5\) MeV invariant-mass cut. Bounds cannot be strictly ranked against
+point estimates.
+\begin{itemize}
+  \item \textbf{Largest experimental estimate, \(0.10\%\).} About \(3.8\%\)
+  of the signal lay in the tail. The simulation goal for the uncertainty
+  on its correction was \(0.02\%\).
+  \item \textbf{Selection and statistics.} The relative cut efficiency
+  contributed at most \(0.04\%\). Counting statistics contributed about
+  \(0.03\%\).
+  \item \textbf{Smaller terms.} Acceptance, tracking efficiency and
+  decay-time acceptance each contributed at most \(0.01\%\).
+  Each decay-in-flight contribution was at most \(0.001\%\).
+  \item \textbf{For PIONEER.} Broad coverage and adequate shower depth
+  address different losses. Check the residual tail with target information.
+\end{itemize}
+\sources{\href{https://inspirehep.net/files/814321d99267f0b8a86d241a14b8dae0\#page=5}{PEN Collaboration, Table~25.1},
+\proposal{54}{Appendix A}.}
+
+\clearpage
 \begin{itemize}
   \item \textbf{PIONEER.} The proposed \(19X_0\) calorimeter reduces rear leakage. Segmentation separates showers arriving from different directions.
   \item The active target (ATAR) resolves the pion and muon stops in space and time. This gives a way to select low-energy signal independently of complete shower containment.

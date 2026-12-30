@@ -1,7 +1,7 @@
 \section{Quartz Frequency References}
 \label{sec:clock-quartz}
 
-\subsection{What makes a crystal useful as a clock?}
+\subsection{Why quartz provides a stable frequency}
 
 An electric field displaces the positive and negative charges in
 quartz in opposite directions. Because of the symmetry of the crystal,
@@ -55,7 +55,7 @@ Temperature changes the dimensions and elastic constants. A temperature-compensa
 An oven-controlled oscillator holds the crystal near a temperature
 where the rate changes slowly. Aging can still shift the frequency.
 
-\subsection{Sustain and trim the crystal oscillation}
+\subsection{Tuning a crystal with a load capacitor}
 
 How can we adjust the rate without recutting the plate?
 Measure the ratio of applied voltage amplitude to current amplitude
@@ -99,10 +99,10 @@ this peak and uses a varactor to vary the load. The small ratio of
 motional to load capacitance limits the frequency adjustment to a fine trim.
 
 \FloatBarrier
-\section{Phase-Locked Loops}
+\section{Frequency Synthesis with Phase-Locked Loops}
 \label{sec:clock-pll}
 
-\subsection{Compare two clocks}
+\subsection{How a phase-locked loop multiplies frequency}
 
 The period \(T\) is the time between successive rising edges.
 For a steady sinusoid the phase is its argument in radians. We retain
@@ -149,24 +149,25 @@ path sends one edge after every \(N\) oscillator cycles
 \end{figure}
 
 \FloatBarrier
-\subsection{Use edge order to correct the frequency}
+\subsection{Converting edge timing into a tuning voltage}
 
 A phase and frequency detector compares the rising edges of the
 quartz reference and the divided oscillator output. The detector
 controls two switches in \figref{fig:clock-logic}.
 
-\begin{figure}[!htb]
+\begin{figure}[p]
   \centering
-  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/logic.pdf}
-  \caption{Top, the first edge closes one switch until both
-  flip-flops reset. The current arrows show conventional current.
-  The filter voltage controls the oscillator's varactor.
-  Bottom, a separate example of the divider that produces the
-  return signal for a count of two.}
+  \includegraphics[width=.94\linewidth]{../resources/figures/generated/clocking/logic.pdf}
+  \caption{From clock edges to varactor voltage. Time runs left to
+  right in each trace. Shading marks the interval between rising edges,
+  with the switches drawn as they are during that interval. A late return
+  sends current into the filter. An early return draws current out.
+  The voltage ramps assume \(C_f\) alone, omitting the damping branch
+  \(R_d,C_d\). Below, the divider toggles on each rising VCO edge.}
   \label{fig:clock-logic}
 \end{figure}
 
-\paragraph{Remember the first edge.}
+\paragraph{Edge detection.}
 At each rising edge a D flip-flop copies its input D to its output
 Q and holds that value. In the detector both D inputs are high.
 A reference edge sets the upper Q high, closing the charging switch.
@@ -175,7 +176,7 @@ Once both outputs are high the AND gate activates both clear inputs
 (CLR), opening the switches. The first switch thus conducts for the
 time between edges~\cite{clock_pll}.
 
-\paragraph{Convert that interval to voltage.}
+\paragraph{Charge pump.}
 The switches and current sources form the charge pump. With the
 upper switch closed, current flows from the supply into the filter.
 With the lower switch closed, current flows out to ground.
@@ -204,14 +205,14 @@ is still too slow, successive pulses raise the voltage further
 until the return edges catch up. An early return reverses
 the correction.
 
-\paragraph{Generate the next return edge.}
+\paragraph{Feedback divider.}
 In the lower circuit of \figref{fig:clock-logic}, D receives the
 inverse of Q. Each rising VCO edge therefore switches Q to the
 opposite state. Two input cycles give one rising edge at Q.
 For a larger integer \(N\), a counter emits a pulse and starts
 counting again each time it reaches \(N\).
 
-\paragraph{What the loop filter smooths.}
+\paragraph{Loop filter.}
 The filter receives current pulses from the charge pump. The clock
 edges go to the detector. For a fixed pulse current, a larger
 \(C_f\) gives a smaller voltage change during each brief pulse.
@@ -227,7 +228,7 @@ and capacitances together can damp repeated overshoots~\cite{clock_pll}.
 \eqnref{eq:clock-pump} describes the single-capacitor limit.
 
 \FloatBarrier
-\subsection{Generate a fractional multiple}
+\subsection{Fractional multiplication by alternating counts}
 
 Alternating counts of three and four gives two return intervals in
 seven input cycles (\figref{fig:clock-divider}). The mean frequency
@@ -261,20 +262,10 @@ steady oscillator, the possible intervals in this scheme are
 \end{equation}
 The divider sets the average ratio by counting cycles. Even at
 the correct average rate, a short count can give an early edge
-and a long count a late one. In steady operation (\figref{fig:clock-ripple}) the pump adds
-as much charge as it removes over a complete repeating pattern.
+and a long count a late one. As shown in \figref{fig:clock-logic},
+an early edge discharges the filter and a late edge charges it.
+In steady operation the pump adds as much charge as it removes
+over a complete repeating pattern.
 Any remaining ripple in the filter voltage varies the VCO frequency
 slightly. The alternating counts occur in the return path.
 The VCO supplies every cycle to the output.
-
-\begin{figure}[!htb]
-  \centering
-  \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/ripple.pdf}
-  \caption{The same alternating counts of three and four, with
-  equally early and late returns. Arrows mark rising edges. Each late edge charges the
-  capacitor for a quarter of a VCO period. Each early edge removes
-  the same charge. Doubling the capacitance halves the voltage
-  excursion for these prescribed pulses. The unit is the peak
-  rise with \(C_f\) alone.}
-  \label{fig:clock-ripple}
-\end{figure}

@@ -1,48 +1,30 @@
 \clearpage
-\section{Atomic Frequency References}
+\section{Atomic Clocks and the Rubidium-87 Transition}
 \label{sec:clock-atoms}
 
-\subsection{A frequency set by an energy difference}
+An atomic clock uses the frequency of an atomic transition to correct
+a local oscillator. In our example, a microwave field drives the
+transition in rubidium-87 vapor. A laser and photodiode reveal when
+the microwave frequency matches the atomic resonance
+(\figref{fig:clock-vapor-cell}).
 
-The ground state of rubidium-87 has two closely spaced energy levels.
-The magnetic interaction between nuclear spin \(I\) and electronic
-angular momentum \(J\) splits the allowed total angular momenta \(F\).
-In units of the reduced Planck constant, angular momentum addition gives
-\begin{equation}
- I=\tfrac32,\qquad J=\tfrac12,\qquad
- F\in\{\abs{I-J},I+J\}=\{1,2\}.
- \label{eq:clock-spin}
-\end{equation}
-The interaction energy is proportional to the scalar product of
-the two spins. Expanding the square of their vector sum gives the
-hyperfine energies in terms of the coupling energy \(A_{\rm hf}\).
-The splitting fixes the resonant microwave frequency~\cite{clock_steck}.
-\begin{align}
- E_F&=\tfrac12 A_{\rm hf}
- [F(F+1)-I(I+1)-J(J+1)],\label{eq:clock-hyperfine}\\
- f_{\rm Rb}&=\frac{E_2-E_1}{h}=\frac{2A_{\rm hf}}{h}
- \simeq\withunit{6.834682611}{\giga\hertz}.
- \label{eq:clock-rb}
-\end{align}
-A weak magnetic field defines the quantization axis. Choosing zero
-angular momentum projection in both levels cancels the first-order
-magnetic shift.
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=.96\linewidth]{../resources/figures/generated/clocking/vapor_cell.pdf}
+  \caption{A glass vapor cell sits inside a microwave cavity. A coupling
+  loop excites the cavity while the laser passes through openings in its
+  walls. The photodiode measures the transmitted light. This example
+  uses the rubidium D$_1$ line. Bandi et al.\ used a similar arrangement
+  with the D$_2$ line~\cite[Fig.~1]{clock_bandi}.}
+  \label{fig:clock-vapor-cell}
+\end{figure}
 
-The splitting sets the rate of relative phase evolution in a
-superposition. Populations remain constant without a drive. A resonant
-microwave field transfers population at a rate set by its strength,
-the angular Rabi frequency \(\Omega\). For an isolated pair initially
-in the lower state under a weak resonant drive,
-\begin{equation}
- \abs{\dot\phi_{\rm relative}}=2\pi f_{\rm Rb},\qquad
- P_{1\to2}(t)=\sin^2\left(\frac{\Omega t}{2}\right).
- \label{eq:clock-rabi}
-\end{equation}
+\input{chapters/appendices/clocking/microwave}
 
 \clearpage
-\subsection{Read out the transition with light}
+\subsection{How optical pumping reveals the atomic transition}
 
-Use a laser to measure how many atoms occupy the lower ground level.
+Laser absorption depends on how many atoms occupy the lower ground level.
 Hold its optical frequency on a selected rubidium D$_1$ transition
 while scanning the microwave frequency. In this example the laser
 excites atoms preferentially from the lower level~\cite{clock_steck}.
@@ -55,54 +37,62 @@ excites atoms preferentially from the lower level~\cite{clock_steck}.
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/pumping.pdf}
-  \caption{Read down the right panel. The same six example atoms
-redistribute between ground levels. After each laser excitation the
-atom can decay to either level (wavy arrows at left). The counts illustrate
-the direction of transfer, without specifying branching fractions.}
+  \caption{Optical readout of the microwave transition. The laser
+  pumps atoms out of \(F=1\). The circles illustrate how six atoms
+  might be distributed between the two levels. Only the \(m_F=0\)
+  states are connected by the microwave arrows.}
   \label{fig:clock-pumping}
 \end{figure}
 
-An atom returning to the lower level can absorb again. Atoms reaching
-the upper ground level absorb little of the selected light. They accumulate there and the beam brightens. Resonant microwaves
-refill the absorbing level and the transmitted beam dims. A filtered lamp can provide the selected light in other designs.
-The pumping rates depend on the spectrum and polarization
-\cite{clock_steck,clock_lewis,clock_prs}.
+Spontaneous optical decay returns atoms to either ground level.
+Atoms in \(F=1\) can absorb again. Those in \(F=2\) absorb little
+of the selected light, so they accumulate there and transmission rises
+(\figref{fig:clock-pumping}).
+
+At microwave resonance the population transfer in
+\eqnref{eq:clock-stimulated} restores absorption and the transmitted
+light reaches a minimum. The clock uses this minimum to
+correct the quartz frequency (\secref{sec:clock-standard}).
+
+The population imbalance depends on laser polarization, pumping and
+relaxation among the magnetic sublevels. A filtered lamp can also
+select the absorbing level~\cite{clock_steck,clock_lewis,clock_prs}.
 
 \FloatBarrier
 \clearpage
-\subsection{Find the middle of the dip}
+\subsection{Finding microwave resonance from transmitted light}
 
-The photodiode intercepts the laser beam but collects little of
-the light emitted in other directions. As we sweep the microwave
-frequency through resonance, the transmitted signal reaches a minimum
+We hold the laser frequency fixed and sweep the microwave frequency.
+The photodiode measures the laser light transmitted through the cell.
+Transmission reaches a minimum at microwave resonance
 (\figref{fig:clock-cell}).
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{../resources/figures/generated/clocking/cell.pdf}
-  \caption{At fixed laser frequency, the transmitted beam (blue)
-is weakest when the microwave drive is resonant. Absorption followed by
-spontaneous emission redirects light (orange) away from the photodiode.
-The three markers correspond to the three drawings. The contrast is
-exaggerated and the photon counts are schematic.}
+  \caption{The same six rubidium atoms appear in each panel. At microwave
+  resonance, more atoms return to \(F=1\), absorb laser light (blue) and
+  re-emit it in other directions (orange). Less light reaches the photodiode.
+  The panels show scattering over a measurement interval. The contrast is
+  exaggerated for clarity.}
   \label{fig:clock-cell}
 \end{figure}
 
-A single reading on either side of the dip cannot tell us which way to tune. Alternate the drive
-between two frequencies equally spaced about the trial frequency.
-Let \(f_c\) be the cell resonance and \(f_\mu\) the trial frequency.
-For a probe step \(d\) and transmission \(\mathcal T\) as a function
-of detuning \(\delta\), subtract the lower-frequency reading from the
-upper one.
+A single transmission reading cannot tell us which side of the
+minimum we are on. We alternate the microwave frequency between
+two settings, one step \(d\) below the trial frequency \(f_\mu\)
+and one step above it. Let \(f_c\) be the cell resonance and
+\(\mathcal T\) the transmission as a function of detuning \(\delta\).
+Subtracting the two readings gives the error signal
 \begin{equation}
  \delta=f_\mu-f_c,\qquad
  e(\delta)=\mathcal T(\delta+d)-\mathcal T(\delta-d).
  \label{eq:clock-error}
 \end{equation}
-When the trial frequency is too high, the upper probe is farther
-from the dip and transmits more light. A positive error therefore
-calls for a lower frequency. Synchronizing the subtraction with the
-probe switching and averaging many pairs rejects a constant background.
+If the trial frequency is too high, the higher microwave setting
+lies farther from resonance and the photodiode receives more light
+at that setting. A positive difference therefore calls for a lower
+microwave frequency. Subtraction cancels a constant background.
 
 For a symmetric dip, equal readings near the minimum identify its
 center. The difference changes sign there (\figref{fig:clock-error}).
@@ -129,10 +119,10 @@ width. A shift of the entire resonance still biases the result.
 
 \FloatBarrier
 \clearpage
-\section{Rubidium Frequency Standards}
+\section{Frequency Control in an Atomic Clock}
 \label{sec:clock-standard}
 
-\subsection{Connect the electronic and atomic feedback loops}
+\subsection{Locking a quartz oscillator to rubidium}
 
 The clock output comes directly from the tunable quartz oscillator.
 Two circuits adjust two different voltages (\figref{fig:clock-standard}).
@@ -181,24 +171,24 @@ the direction indicated below each microwave offset.}
   \label{fig:clock-correction}
 \end{figure}
 
-\paragraph{Test the quartz rate against the atoms.}
+\paragraph{Quartz frequency correction.}
 The controller alternates the programmed multiplier slightly below
 and above \(K\). This deliberate variation, called frequency dither,
-produces the two microwave probes of \eqnref{eq:clock-error}. After
+gives the two microwave frequencies in \eqnref{eq:clock-error}. After
 the PLL settles at each setting, the photodiode measures the light
 transmitted through the cell.
 
-Suppose the quartz runs fast. Near the dip, the higher probe
-transmits more light than the lower one, so the difference is
+Suppose the quartz runs fast. Near resonance the photodiode reads
+more light at the higher microwave frequency, so the difference is
 positive. For a crystal oscillator whose frequency rises with
 \(V_q\), the controller lowers \(V_q\) (\figref{fig:clock-correction}).
-One possible update after averaging several probe pairs is
+One possible update after averaging several pairs of readings is
 \begin{equation}
  V_q^{\rm new}=V_q^{\rm old}-g\,\bar e,\qquad g>0 .
  \label{eq:clock-servo}
 \end{equation}
 Here \(g\) sets the voltage change per unit transmission difference.
-The lower quartz rate moves both microwave probes down in frequency
+Slowing the quartz oscillator lowers both microwave frequencies
 on the next comparison. If the quartz runs slow, the sign reverses.
 Equal readings near the dip leave the quartz voltage unchanged.
 When the carrier reaches the cell center,
@@ -211,10 +201,10 @@ Buffer-gas pressure, temperature, magnetic fields and pump intensity can
 shift the cell resonance~\cite{clock_lewis}.
 
 \FloatBarrier
-\subsection{Which clock sets the rate?}
+\subsection{Quartz noise and long-term frequency drift}
 
 The PLL must settle before each optical reading. The atomic loop waits
-for the population to respond and averages several probe pairs. Between
+for the population to respond and averages several pairs of readings. Between
 corrections, quartz phase noise sets the short-term fluctuations. Over
 longer intervals the atomic loop corrects quartz drift within its tuning
 range. Aging can exhaust that range or shift the optical reference.
@@ -242,7 +232,7 @@ Sharing a reference arrests drift but leaves a fixed offset.}
   \label{fig:clock-distribution}
 \end{figure}
 
-\paragraph{Match rates and edges.}
+\paragraph{Aligning clock edges after a delay.}
 A cable with propagation time \(\tau\) shifts the phase
 of a signal of frequency \(f\).
 \begin{equation}
@@ -252,7 +242,7 @@ of a signal of frequency \(f\).
 For repeatable alignment after restart, compensate fixed delays and
 initialize the locked dividers on a specified reference edge~\cite{clock_sync}.
 
-\paragraph{Agree on cycle zero.}
+\paragraph{Setting a common time origin.}
 Latch each counter at a common marker. Subtract this reading
 from the event count and correct for the excess channel delay \(d_i\).
 \begin{equation}

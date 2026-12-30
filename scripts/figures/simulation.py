@@ -1,17 +1,182 @@
-"""Schematic simulation and ATAR event displays. All hits are illustrative."""
+"""Simulation schematics and a Geant4 event display."""
+
+import json
 
 import matplotlib as mpl
+import matplotlib.patheffects as pe
+from matplotlib.figure import Figure
 import numpy as np
 from matplotlib.patches import RegularPolygon
 
 if __package__:
     from .atar import STRIPS, arrow, canvas, strip_planes
-    from .common import save
+    from .common import ROOT, save
     from .common import style as s
 else:
     from atar import STRIPS, arrow, canvas, strip_planes
-    from common import save
+    from common import ROOT, save
     from common import style as s
+
+
+def camera(view):
+    """Orthographic basis with vertical y and beam z pointing right."""
+    normal = np.array(view) / np.linalg.norm(view)
+    right = np.cross([0, 1, 0], normal)
+    right /= np.linalg.norm(right)
+    return np.column_stack([right, np.cross(normal, right), normal])
+
+
+def shell(ax, crystals, energy, basis, shades):
+    """Cut away the negative-x half and draw struck crystals in front."""
+    blocks = [(key, ends @ basis) for key, ends in crystals.items()]
+    for key, ends in sorted(blocks, key=lambda item: (item[0] in energy, item[1][:, :, 2].mean())):
+        center = ends.mean(axis=(0, 1))
+        if crystals[key][:, :, 0].mean() < 0:
+            assert key not in energy
+            continue
+        front, back = ends
+        surfaces = [front, back]
+        for i in range(len(front)):
+            surfaces.append(np.array([front[i-1], front[i], back[i], back[i-1]]))
+        for face in surfaces:
+            normal = np.cross(face[1] - face[0], face[2] - face[0])
+            normal *= np.sign(normal @ (face.mean(axis=0) - center))
+            if normal[2] <= 0:
+                continue
+            normal /= np.linalg.norm(normal)
+            light = normal @ [-.35, .5, .75]
+            color = shades(energy[key] / max(energy.values())) if key in energy else s.PLANE
+            rgb = np.array(mpl.colors.to_rgb(color)) * (.87 + .15 * light)
+            ax.fill(*face[:, :2].T, fc=rgb, ec=s.EDGE, lw=.32, alpha=.86 if key in energy else 1)
+
+
+def tracker(ax, dimensions, basis):
+    """Silhouette and rings of the tracker envelope from the ROOT volumes."""
+    r, length = dimensions["radius"], dimensions["length"]
+    angle = np.linspace(0, 2 * np.pi, 100)
+    for z in [-length, 0, .5*r, .85*r]:
+        radius = np.sqrt(r*r - max(z, 0)**2)
+        ring = np.column_stack([radius*np.cos(angle), radius*np.sin(angle),
+                                np.full_like(angle, z)]) @ basis
+        ax.plot(*ring[:, :2].T, color=s.MUON, lw=.45)
+    axis = basis[2, :2] / np.linalg.norm(basis[2, :2])
+    perp = np.array([-axis[1], axis[0]])
+    cap = np.linspace(-np.pi/2, np.pi/2, 60)
+    rim = -length*basis[2, :2]
+    outline = np.vstack([rim - r*perp,
+                         r*np.outer(np.cos(cap), axis) + r*np.outer(np.sin(cap), perp),
+                         rim + r*perp])
+    ax.fill(*outline.T, color=s.TRACKER, alpha=.7)
+    ax.plot(*outline.T, color=s.MUON, lw=.7)
+
+
+def overviews(stack, detector, event, paths, crystals, shades, halo):
+    for ax, title, span, length, unit in (
+        (stack, "(a)  Full ATAR", 17, 5, "mm"),
+        (detector, "(b)  Detector cutaway", 440, 200, "cm"),
+    ):
+        ax.set_aspect("equal")
+        ax.axis("off")
+        ax.set_title(title, fontsize=10, weight="bold", pad=2)
+        ax.set(xlim=(-span, span), ylim=(-.85*span, .85*span))
+        start = .92*span - length
+        ax.plot([start, start+length], [-.78*span]*2, color=s.INK, lw=1.2, marker="|")
+        value = length if unit == "mm" else length // 10
+        label(ax, start+length/2, -.68*span, f"{value} {unit}", path_effects=halo)
+
+    for ax, basis, offset in ((stack, camera([-1, .35, .57]), [3, 0]),
+                              (detector, camera([-1, -.26, -.43]), [0, 0])):
+        if ax is detector:
+            shell(ax, crystals, event["edep_MeV"], basis, shades)
+            tracker(ax, event["tracker_mm"], basis)
+        corners = np.array([[-1, -1, 0], [1, -1, 0], [1, 1, 0], [-1, 1, 0]])
+        for x, y, z, half in event["sensors_mm"]:
+            points = (corners*half + [x, y, z]) @ basis[:, :2] - offset
+            ax.fill(*points.T, fc=s.PLANE, ec=s.EDGE, lw=.3, alpha=.48)
+        for name, color in (("pion", s.PION), ("muon", s.MUON), ("positron", s.POSITRON)):
+            xy = paths[name] @ basis[:, :2] - offset
+            ax.plot(*xy.T, color=color, lw=1.6, path_effects=halo)
+            if name != "positron" and ax is stack:
+                ax.scatter(*xy[-1], color=color, s=15, lw=.5, ec=s.PAPER, zorder=4)
+        if ax is detector:
+            ax.scatter(*xy[-1], fc=s.PAPER, ec=s.INK, s=15, zorder=4)
+    label(stack, -14, -4, r"$\pi^+$", s.PION, 12, path_effects=halo)
+    label(stack, 10, 7, r"$e^+$", s.POSITRON, 12, path_effects=halo)
+    label(detector, -380, 76, r"$\pi^+$", s.PION, 12, path_effects=halo)
+    label(detector, 235, 190, "LYSO", path_effects=halo)
+    for text, anchor, xy in (("ATAR", (0, 0), (100, -160)),
+                             ("Tracker", (-65, -65), (-210, -175))):
+        detector.annotate(text, anchor, xy, ha="center", va="center", path_effects=halo,
+                          arrowprops=dict(arrowstyle="-", color=s.INK, lw=.8))
+
+
+def simulated_event():
+    """Four views of the same Geant4 steps, with independent length scales."""
+    source = ROOT / "resources/figures/chapters/01_introduction/simulation/event141.json"
+    event = json.loads(source.read_text())
+    paths = {k: np.array(v) for k, v in event["xyz_mm"].items()}
+    fig = Figure(figsize=(6.6, 6.3))
+    stack, detector = [fig.add_axes([x, .565, .46, .39]) for x in (.025, .535)]
+    target, calo = [fig.add_axes([x, .092, .395, .414]) for x in (.078, .59)]
+    halo = [pe.withStroke(linewidth=2.8, foreground=s.PAPER)]
+    for ax, title, unit, axis in (
+        (target, "(c)  ATAR side view", "mm", "z"),
+        (calo, "(d)  Downstream LYSO", "cm", "x"),
+    ):
+        ax.set_aspect("equal")
+        ax.set_title(title, fontsize=10, weight="bold", pad=8)
+        ax.set_xlabel(f"${axis}$ ({unit})", labelpad=1)
+        ax.set_ylabel(f"$y$ ({unit})", labelpad=1)
+        ax.tick_params(length=2.5, pad=3)
+
+    target.set(xlim=(-.6, 7.4), ylim=(-9, -1))
+    for z, width, pitch, first in event["planes_mm"]:
+        lo, hi = z - width / 2, z + width / 2
+        target.axvspan(lo, hi, facecolor=s.PLANE, edgecolor=s.RULE, lw=.25)
+        if pitch:
+            edges = first + (np.arange(99) + .5) * pitch
+            target.hlines(edges, lo, hi, colors=s.RULE, lw=.25)
+    for name, color in (("pion", s.PION), ("muon", s.MUON), ("positron", s.POSITRON)):
+        z, y = paths[name][:, [2, 1]].T
+        target.plot(z, y, color=color, lw=2, path_effects=halo)
+        if name != "positron":
+            target.scatter(z[-1], y[-1], s=26, color=color, ec=s.PAPER, lw=.6, zorder=4)
+    label(target, 1.4, -6.15, r"Incoming $\pi^+$", s.PION, path_effects=halo)
+    label(target, 5, -3.8, r"$e^+$", s.POSITRON, 12, path_effects=halo)
+    for name, text, xy, color in (
+        ("pion", r"$\pi^+$ stop", (2, -5.25), s.PION),
+        ("muon", r"$\mu^+$ stop", (5.6, -8.15), s.MUON),
+    ):
+        target.annotate(text, paths[name][-1, [2, 1]], xy, color=color, ha="center",
+                        va="center", path_effects=halo,
+                        arrowprops=dict(arrowstyle="-", color=color, shrinkB=4))
+
+    calo.set(xlim=(-2, 14), ylim=(-1.5, 14.5))
+    energy = event["edep_MeV"]
+    crystals = {k: np.array(v) for k, v in event["crystals_mm"].items()}
+    faces = {k: ends[0, :, :2] / 10 for k, ends in crystals.items()
+             if ends[0, :, 2].mean() > 0}
+    shades = mpl.colors.LinearSegmentedColormap.from_list("deposit", [s.CRYSTAL, s.BLUE])
+    overviews(stack, detector, event, paths, crystals, shades, halo)
+    for key, vertices in faces.items():
+        fill = shades(energy[key] / max(energy.values())) if key in energy else s.PANEL
+        calo.fill(*vertices.T, fc=fill, ec=s.EDGE if key in energy else s.RULE, lw=.5)
+    x, y = paths["positron"][:, :2].T / 10
+    calo.plot(x, y, color=s.POSITRON, lw=1.6, path_effects=halo)
+    calo.scatter(x[-1], y[-1], s=24, ec=s.INK, fc=s.PAPER, zorder=4)
+    calo.scatter(x[0], y[0], s=26, color=s.MUON, ec=s.PAPER, lw=.6, zorder=4)
+    label(calo, 1.3, 4.7, r"$e^+$", s.POSITRON, 12, path_effects=halo)
+    for key, xy in {"300075": (.6, 12.7), "300060": (11, 12),
+                    "300045": (.4, 9.5), "300023": (11, 7.5)}.items():
+        anchor = faces[key].mean(axis=0)
+        if key == "300045":  # Keep the leader clear of the positron.
+            anchor[0] -= .75
+        calo.annotate(f"{energy[key]:.2f}", anchor, xy,
+                      ha="center", va="center", path_effects=halo,
+                      arrowprops=dict(arrowstyle="-", color=s.INK, lw=.9))
+    label(calo, 9.6, 2, "Energy deposited\n" + f"{sum(energy.values()):.2f} MeV",
+          path_effects=halo)
+    save(fig, "simulation/event141")
 
 
 def label(ax, x, y, text, color=s.INK, size=8.5, **kwargs):
@@ -187,5 +352,6 @@ def challenges():
 
 if __name__ == "__main__":
     with mpl.rc_context(s.RC):
+        simulated_event()
         simulation_chain()
         challenges()

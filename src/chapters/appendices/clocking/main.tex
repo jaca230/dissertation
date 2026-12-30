@@ -10,7 +10,7 @@ oscillation and make its frequency tunable. Then we use quartz and
 rubidium to stabilize the rate. Finally we distribute the clock and
 synchronize the counters.
 
-\section{Electrical Resonators}
+\section{LC Resonance and Damping}
 \label{sec:clock-lc}
 
 Connect a charged capacitor across an inductor (a coil of wire) as in \figref{fig:clock-exchange}.
@@ -31,7 +31,7 @@ relates voltage to the rate of change of current~\cite{clock_lc}.
  \label{eq:clock-elements}
 \end{equation}
 
-\subsection{What sets the period?}
+\subsection{How an LC circuit sets the oscillation frequency}
 
 A finite current takes time to change the capacitor voltage. Likewise,
 the coil's back electromotive force opposes any change in current.
@@ -70,7 +70,7 @@ and magnetic energies plotted in \figref{fig:clock-cycle}.
 \end{figure}
 
 \FloatBarrier
-\subsection{Replacing lost energy}
+\subsection{Replacing energy lost to resistance}
 
 Near resonance one resistance \(R\) can represent losses in the
 winding and connected electronics. Placing it across the resonator
@@ -118,10 +118,10 @@ damping term cancels.
 Exact compensation maintains the amplitude. Startup requires extra power.
 
 \FloatBarrier
-\section{Semiconductor Electronics}
+\section{The NPN Bipolar Transistor}
 \label{sec:clock-bjt}
 
-\subsection{How a transistor controls current}
+\subsection{Charge flow through the transistor}
 
 We will use an NPN bipolar transistor as a voltage-controlled current
 path. In \figref{fig:clock-injection}A, electrons move from the emitter
@@ -144,7 +144,7 @@ Holes, or mobile vacancies in the valence band, dominate in acceptor-doped
 fixed positive donors and negative acceptors. The electric field of this
 depleted layer opposes further diffusion~\cite{clock_hu}.
 
-\subsection{How the base voltage changes the barrier}
+\subsection{How the base--emitter voltage controls current}
 
 Measure terminal voltages relative to ground. The emitter junction
 responds to the difference between base and emitter potentials.

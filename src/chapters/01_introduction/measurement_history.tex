@@ -1,13 +1,20 @@
 \subsection{History of the \texorpdfstring{\(R_{e/\mu}\)}{Re/mu} Measurement}
 \label{subsec:measurement-history}
 
-In May 1947, Lattes and collaborators reported the discovery of the
-charged pion in nuclear emulsions exposed to cosmic rays
-\cite{lattes_discovery}. Where one particle stopped, a second track
-began. \figref{fig:history-emulsion} shows an example published that
-October. The nearly uniform range of the secondary particles was
-evidence for the decay of a stopped pion into a muon and an unseen
-particle \cite{lattes_tracks}.
+In May 1947, Lattes et al. reported the discovery of the charged pion using nuclear emulsions 
+exposed to cosmic rays \cite{lattes_discovery}. These emulsions contained silver halide 
+crystals suspended in gelatin, which, upon chemical development, revealed the trajectories 
+of charged particles as tracks of metallic silver grains. The density of the grains
+along the particle tracks increases with particle mass. This provided evidence 
+for two distinct particles of different masses, both roughly 200 times heavier
+than the electron. In several events, a secondary track 
+originated at the stopping point of a heavier particle, as shown 
+in \figref{fig:history-emulsion}, published that October. The secondary particles were 
+consistent in mass with the previously known muon. Furthermore, the secondary particles (muons)
+traveled approximately the same distance in each of the observed events, which indicates
+the seconday particles (muons) were produced with approximately the same kinetic energy in each event.
+These observations provided evidence for the two-body decay of a stopped pion into 
+a muon and an unseen neutral particle \cite{lattes_tracks}.
 
 \begin{figure}[!htbp]
   \centering
@@ -38,53 +45,77 @@ particle \cite{lattes_tracks}.
   \label{fig:history-emulsion}
 \end{figure}
 
-Could a pion also decay directly into an electron or positron?
-If so, what determined how often it did so relative to decay into a muon?
+Around this time, the idea of a universal weak interaction in which electrons 
+and muons participated with equal coupling strengths was beginning to emerge. 
+This hypothesis suggested that the charged pion, which was observed to 
+decay into a muon, could also decay directly into an electron or positron. 
+The relative rates of these two decay channels would provide further insight 
+into the underlying structure of the weak interaction.
 
-Early searches appeared to exclude even the small electronic decay
-rate predicted for an axial-vector interaction. As the theory of the
-weak interaction developed, this discrepancy prompted new searches
-that established the electronic mode
-(Appendix~\ref{sec:remu-history}).
+In 1955, Lokanathan and Steinberger found no evidence for
+\(\pi^+\to e^+\nu_e\) \cite{lokanathan_steinberger}. In 1957, Anderson
+and Lattes also found no signal and proposed an upper limit on \(R_{e/\mu}\)
+\cite{anderson_lattes}. In the second half of 1957, Sudarshan and Marshak
+and, independently, Feynman and Gell-Mann proposed a universal \(V-A\)
+interaction \cite[p.~403]{fidecaro_history}. Both groups published their
+results in 1958 \cite{sudarshan_marshak,feynman_gellmann}. The theory
+predicted a ratio above the 1957 upper limit. Appendix~\ref{sec:remu-history}
+discusses the early experiments and theoretical developments in detail.
+This discrepancy between theory and experiment prompted renewed 
+searches for the electronic decay mode \cite{fazzini_1958,impeduglia_1958}. 
 
+\clearpage
 In 1958, Fazzini and collaborators at CERN and Impeduglia and
 collaborators from Columbia University independently reported evidence
 for \(\pi^+\to e^+\nu_e\) \cite{fazzini_1958,impeduglia_1958}.
 \figref{fig:history-discovery} shows two ways to distinguish this decay
-from the much more frequent \(\pi^+\to\mu^+\to e^+\) sequence.
-
-At CERN, the group varied the thickness of graphite in a range telescope
-to select positrons that could penetrate farther than those from muon
-decay at rest. They also examined the stopping counter pulse for evidence
-of an intermediate muon. If the pion decayed too soon after stopping,
-the muon pulse could overlap the pion pulse and a sequential decay could
-appear direct. The group recorded 40 candidates. Without a measurement
-of the telescope efficiency and effective solid angle, they could only
-place a lower bound of \(4\times10^{-5}\) on the ratio of electronic to
-muonic decays \cite{fazzini_1958}.
+from the more frequent sequence \(\pi^+\to\mu^+\nu_\mu\) followed by
+\(\mu^+\to e^+\nu_e\bar{\nu}_\mu\).
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{../resources/figures/generated/history/discovery.pdf}
+  \includegraphics[width=0.94\textwidth]{../resources/figures/generated/history/discovery.pdf}
   \caption{The 1958 experiments (left) and schematic events (right).
   (a) CERN apparatus and pulses reproduced from Fazzini et al.\ \cite[Fig.~1]{fazzini_1958}. Both inset events reached counter 12.
-  The sketches illustrate a thick graphite setting where a lower-energy
-  positron from muon decay stops short. The NaI crystal sits behind the
-  electron telescope. (b) Hydrogen bubble chamber photograph reproduced
-  from Impeduglia et al.\ \cite[Fig.~1]{impeduglia_1958}. The circles
-  identify a direct decay (A) and a sequential decay (B). The sketches
-  highlight the intermediate muon track in B.}
+  The sketch shows two separate pion decays at a thicker graphite
+  setting. Only the direct positron reaches the NaI crystal. (b) Hydrogen bubble chamber photograph from
+  Impeduglia et al.\ \cite[Fig.~1]{impeduglia_1958}, with annotations
+  and enlarged details added. In A, the positron track begins at the
+  pion stop. In B, a short muon track separates the two decay points.}
   \label{fig:history-discovery}
 \end{figure}
 
-The Columbia group photographed particle tracks in a hydrogen bubble
-chamber. They examined the positron momentum in events with no visible
-muon track \cite{impeduglia_1958}. PIONEER combines the timing information available
-from a stopping counter with spatial tracking in the active target. Even when the
-pion and muon pulses overlap in time, the spatial separation of the
-two stops can reveal the muon track.
+For decays at rest, the \(\withunit{69.8}{\mega\electronvolt}\) positron
+from \(\pi^+\to e^+\nu_e\) lies above the \(\withunit{52.8}{\mega\electronvolt}\)
+muon decay endpoint \cite{PDG2024}. This difference inspired
+some of the first measurement strategies. At CERN, the group varied the
+thickness of graphite in a range telescope (the ``electron telescope'')
+to select higher-energy positrons, which could penetrate farther into
+the graphite. They also examined the pulses in the stopping counter for
+evidence of an intermediate muon. If the pion decayed too soon after
+stopping, however, the muon pulse could overlap the pion pulse, making
+a sequential decay appear direct. The group recorded 40 candidates and
+set a lower bound of \(4\times10^{-5}\) on the ratio of electronic to
+muonic decays \cite{fazzini_1958}.
 
-By the early 1990s, two stopped-pion experiments had measured
+The direct decay \(\pi^+\to e^+\nu_e\) has no intermediate muon.
+In a detector that can resolve \(\pi^+\), \(\mu^+\), and \(e^+\) tracks,
+we can therefore search for positron tracks that begin at the pion stop
+with no visible muon track. A bubble chamber can do just that, so the 
+Columbia group used photographs of
+particle tracks in a hydrogen bubble chamber to identify these events
+and measure the positron momentum \cite{impeduglia_1958}.
+
+The Columbia and CERN groups reported the first observations of
+\(\pi^+\to e^+\nu_e\) \cite{impeduglia_1958,fazzini_1958}. Despite their
+small samples, the two groups demonstrated complementary ways to
+identify the same decay. CERN used positron range to select high-energy
+positrons, while Columbia examined the tracks at the pion stop.
+Subsequent calorimeter experiments relied primarily on positron energy
+to separate the two decay chains \cite[Sec.~2]{pocanic_rare_decays_2014}.
+
+Intense pion beams made high-statistics measurements of \(R_{e/\mu}\)
+possible. By the early 1990s, two stopped-pion experiments had measured
 \(R_{e/\mu}\) with relative uncertainties below \(0.5\%\).
 Britton and collaborators at TRIUMF obtained
 \((1.2265\pm0.0034\pm0.0044)\times10^{-4}\) in 1992
@@ -94,99 +125,193 @@ Institute (PSI) obtained
 \cite{czapek_1993}. The first uncertainty in each result is statistical
 and the second is systematic.
 
-The two experiments achieved similar precision with very different
-angular coverage, as shown in \figref{fig:history-acceptance}. At TRIUMF,
-the NaI(Tl) calorimeter (TINA) viewed the target at right angles to the
-beam. Its acceptance covered only a few percent of the full solid angle.
-The Bern--PSI experiment surrounded the target with bismuth germanate
-(BGO) crystals. The nearly complete angular coverage also increased the
-chance of detecting both the positron and the photon from a radiative
-muon decay. Their summed energy could fall under the direct decay peak
-\cite[Sec.~2]{pocanic_rare_decays_2014}.
+Both experiments used positron energy to identify direct pion decays.
+At rest, the two-body decay \(\pi^+\to e^+\nu_e\) produces a
+monoenergetic positron at \(\withunit{69.8}{\mega\electronvolt}\).
+Positrons from the sequential decay
+\(\pi^+\to\mu^+\nu_\mu\to e^+\nu_e\bar{\nu}_\mu\nu_\mu\) follow
+the Michel spectrum, which ends at \(\withunit{52.8}{\mega\electronvolt}\)
+for muon decay at rest \cite{PDG2024}.
 
+At TRIUMF, the NaI(Tl) calorimeter (TINA) measured positron energies
+for both decay chains. It viewed the target at right angles to the beam
+and covered \(2.9\%\) of the full solid angle, limiting the number
+of positrons detected in both channels (\figref{fig:history-acceptance}). The group simultaneously fit the
+decay-time distributions for positrons above and below an energy cut
+of \(\withunit{56.4}{\mega\electronvolt}\). Dividing the fitted yield
+of direct decays by that of sequential decays gave the raw
+\(R_{e/\mu}\) \cite{britton_1992}. When part of a positron shower
+escaped TINA, the measured energy of a direct decay could fall below
+the cut. To measure this low-energy tail, the group used decay time
+and stopping-counter pulses to suppress sequential decays. Pion decays
+in flight near the target accounted for most of the remaining background
+\cite[p.~12]{pienu_proposal}. The small sample left after these cuts limited the precision of the \((1.93\pm0.25)\%\)
+tail correction, the largest source of systematic uncertainty
+\cite[pp.~8--10, Table~2]{pienu_proposal}.
+
+\clearpage
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{../resources/figures/generated/history/acceptance.pdf}
+  \includegraphics[width=0.94\textwidth]{../resources/figures/generated/history/acceptance.pdf}
   \caption{Calorimeter acceptance. Left, apparatus drawings from
   Po{\v{c}}ani{\'c} et al.\ \cite[Figs.~1 and~2]{pocanic_rare_decays_2014}.
   (a) Dashed lines bound TINA's positron acceptance \cite{britton_1992}.
-  (b) With the Bern--PSI BGO walls in place, a positron and photon from
-  one radiative muon decay can strike opposite walls \cite{czapek_1993}.}
+  At right, the upper path shows a direct decay and the lower path a
+  sequential decay. (b) At Bern--PSI, the photon and positron from
+  radiative muon decay can strike opposite walls \cite{czapek_1993}.}
   \label{fig:history-acceptance}
 \end{figure}
 
-The PIENU experiment at TRIUMF used both positron energy and decay
-time to separate the two decay chains. Pions stopped in a
-plastic scintillator target. A NaI(Tl) crystal surrounded by CsI crystals
-measured the positron energy. Moving the calorimeter onto the beam
-axis increased the solid angle relative to TINA. The CsI crystals
-collected energy escaping through the sides of the NaI(Tl) crystal
-\cite[Sec.~2]{pocanic_rare_decays_2014}. PIENU divided the data at
-\(\withunit{52}{\mega\electronvolt}\) and fit the decay-time
-distributions above and below the cut simultaneously
-\cite{pienu_2015}. The 2015 result was
+The Bern--PSI group identified \(\pi^+\to e^+\nu_e\) decays by the
+high-energy positron in the bismuth germanate (BGO) calorimeter and
+\(\pi^+\to\mu^+\nu_\mu\) decays by the \(\withunit{4.1}{\mega\electronvolt}\)
+deposited by the muon as it stopped in the active target. They obtained
+\(R_{e/\mu}\) by dividing the corrected positron yield by the corrected
+muon yield, both measured between \(\withunit{7.5}{\nano\second}\)
+and \(\withunit{200}{\nano\second}\) after the pion stop
+\cite{czapek_1993,pienu_proposal}. As at TRIUMF, shower leakage could
+shift direct decays below the energy cut. Photonuclear reactions could
+also reduce the visible energy. Bern--PSI estimated the low-energy tail
+using Monte Carlo simulations \cite[p.~8]{pienu_proposal}.
+The group also corrected for radiative muon decays,
+\(\mu^+\to e^+\nu_e\bar{\nu}_\mu\gamma\), following
+\(\pi^+\to\mu^+\nu_\mu\). The nearly complete angular coverage of the
+BGO array made it more likely than at TRIUMF that both the positron
+and the photon would be detected. Their combined energy could mimic
+that of a positron from \(\pi^+\to e^+\nu_e\). Corrections for this
+background, photonuclear reactions, and shower leakage accounted for
+most of Bern--PSI's systematic uncertainty
+\cite[Sec.~2.2]{pocanic_rare_decays_2014}.
+
+\clearpage
+The next two experiments, PIENU at TRIUMF and PEN at PSI, used the
+calorimeters shown in \figref{fig:history-containment}. In 2015, PIENU
+measured \(R_{e/\mu}\) with a relative uncertainty of \(0.24\%\),
+obtaining \cite{pienu_2015}
 \begin{equation}
   R_{e/\mu}^{\mathrm{PIENU}} =
   (1.2344 \pm 0.0023_{\mathrm{stat}} \pm 0.0019_{\mathrm{syst}})
   \times 10^{-4}.
   \label{eq:remu-pienu}
 \end{equation}
+With about \(2.3\times10^7\) direct decays recorded in 2008--2010, PEN
+projected a relative precision of \(0.05\%\) in its 2021 report
+\cite[Sec.~25.2 and Table~25.1]{pen_status_2021}.
 
-\begin{figure}[!bp]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{../resources/figures/generated/history/containment.pdf}
-  \caption{Positron showers (blue). (a) PIENU's CsI rings catch lateral
-  leakage from the NaI(Tl) crystal. (b) In PEN, part of the shower can
-  escape through the back of the CsI array. Drawings at left from
+  \includegraphics[width=0.94\textwidth]{../resources/figures/generated/history/containment.pdf}
+  \caption{Direct (upper) and sequential (lower) decays.
+  (a) PIENU's CsI rings catch lateral shower leakage.
+  (b) In PEN, the shower can escape through the back of the CsI array.
+  Drawings at left from
   Aguilar-Arevalo et al.\ \cite[Fig.~1]{pienu_detector_2015} and
   Po{\v{c}}ani{\'c} et al.\ \cite[Fig.~3, 2009 configuration]{pocanic_rare_decays_2014},
   respectively.}
   \label{fig:history-containment}
 \end{figure}
 
-The largest systematic uncertainty came from the low-energy tail of
-the direct decay. Although the \(\withunit{69.8}{\mega\electronvolt}\)
-signal lies well above the \(\withunit{52.8}{\mega\electronvolt}\)
-endpoint of the muon decay spectrum, some signal positrons deposit
-only part of their energy in the calorimeter. PIENU applied a
-multiplicative correction of
-\(1.0316\pm0.0012\) for signal events below the cut
-\cite[Table~I]{pienu_2015}. The relative uncertainty from this correction
-alone was about \(1.2\times10^{-3}\), more than ten times the total
-relative uncertainty sought by PIONEER.
+PIENU increased the solid angle relative to TINA by moving the NaI(Tl)
+calorimeter onto the beam axis. Surrounding CsI crystals collected energy
+escaping through the sides \cite{pienu_detector_2015}. The 2015 result
+was limited primarily by statistics; a large, unsegmented NaI volume could only handle
+limited amounts of pileup, requiring the experiment to be run at lower rates. But the low-energy tail remained
+the largest systematic uncertainty. PIENU fit the decay-time distributions
+above and below \(\withunit{52}{\mega\electronvolt}\) simultaneously
+and applied a correction factor of \(1.0316\pm0.0012\) for direct decays
+below the cut \cite[Table~I]{pienu_2015}. 
 
-\figref{fig:history-containment} compares PIENU with the PEN experiment
-at PSI. PEN used a segmented CsI calorimeter covering about \(3\pi\)
-steradians. This geometry accepted positrons over a larger solid angle
-than PIENU, but the crystals were only 12 radiation lengths deep.
-Shower leakage extended the low-energy tail well into the muon decay
-spectrum \cite[Appendix~A]{pioneer_proposal_2022}.
+\newpage
+PEN's segmented CsI calorimeter covered about \(3\pi\) steradians, but
+the crystals were only 12 radiation lengths deep. Shower leakage through
+the back of the array extended the low-energy tail into the muon decay
+spectrum \cite[Appendix~A]{pioneer_proposal_2022}. PEN estimated that
+the uncertainty in the tail measured from data would contribute
+\(0.10\%\) to the relative uncertainty in \(R_{e/\mu}\), twice PEN's
+total uncertainty goal. The group therefore aimed to reduce this
+contribution to \(0.02\%\) using Monte Carlo simulations
+\cite[Sec.~25.3 and Table~25.1]{pen_status_2021}.
 
-Like PEN, the proposed PIONEER calorimeter surrounds the stopping
-target and covers about \(3\pi\) steradians. The design shown in
-\figref{fig:history-pioneer} uses tapered lutetium-yttrium
-oxyorthosilicate (LYSO) crystals. A depth of 19 radiation lengths
-reduces shower leakage, while segmentation helps distinguish energy
-deposits separated in angle \cite{pioneer_strategy_2025}.
+\FloatBarrier
+PIONEER plans to combine two ways of identifying the decay chain in
+each event. As previous experiments have shown, relying on calorimeter
+energy alone can bias the measurement when part of a shower escapes
+the detector. Relying on tracking alone presents its own challenges,
+particularly in reconstructing and identifying short muon tracks.
+By using both measurements together, we can better understand and
+correct for these effects.
+
+The proposed PIONEER calorimeter uses tapered lutetium-yttrium
+oxyorthosilicate (LYSO) crystals to measure the positron energy.
+Segmentation and fast timing help us separate overlapping events at
+high rates \cite{pioneer_strategy_2025,tapered_lyso_pioneer_2026}.
+In the active target (ATAR), we can look for a short muon track
+between the point where the pion stops and the point where the
+positron track begins (\figref{fig:history-pioneer}).
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{../resources/figures/generated/history/pioneer.pdf}
+  \includegraphics[width=0.94\textwidth]{../resources/figures/generated/history/pioneer.pdf}
   \caption{Proposed PIONEER detector with the LYSO calorimeter.
-  (a) A positron leaving the active target (ATAR) crosses the proposed
-  bullet-shaped gas tracker and enters the calorimeter
+  (a) Positrons from direct (upper) and sequential (lower) decays
+  cross the proposed bullet-shaped gas tracker and enter the calorimeter
   \cite[Fig.~3 and Sec.~3]{pioneer_strategy_2025}. (b) In a sequential
   decay, a short muon track connects the pion and muon stops.
   The panels are schematic and use different scales.}
   \label{fig:history-pioneer}
 \end{figure}
 
-The segmented target addresses the ambiguity that limited the early
-stopping counters. In a direct decay the positron emerges from the
-pion stop. In a sequential decay it emerges from the muon stop.
-Resolving these two positions gives PIONEER a way to reject muon
-decays even when the calorimeter records the same energy for both
-topologies. This separation is essential for measuring the low-energy
-signal tail beneath the Michel spectrum
-\cite{pioneer_proposal_2022,pioneer_strategy_2025}.
+This additional information is particularly useful below the calorimeter
+energy cut, where the Michel spectrum obscures the signal. We can use
+tracks, pulse energies, and decay times in the ATAR to select a smaller
+sample enriched in direct decays without applying the calorimeter
+energy cut \cite[p.~34]{pioneer_proposal_2022}. After subtracting
+residual backgrounds and accounting for selection bias, we can measure
+the fraction of direct decays that fall below the cut and use it to
+correct the measured \(R_{e/\mu}\) \cite{pioneer_strategy_2025}.
+\tabref{tab:history-lessons} summarizes how PIONEER applies these
+and other lessons from earlier experiments.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Selected lessons from earlier measurements of \(R_{e/\mu}\)
+  and their application to the proposed PIONEER detector
+  \cite{pioneer_proposal_2022,pioneer_strategy_2025,tapered_lyso_pioneer_2026}.}
+  \label{tab:history-lessons}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}p{.21\linewidth}p{.30\linewidth}p{\dimexpr.49\linewidth-4\tabcolsep\relax}@{}}
+    \toprule
+    \textbf{Experiment} & \textbf{Lesson learned} & \textbf{Application in PIONEER} \\
+    \midrule
+    CERN (1958) &
+    Higher-energy positrons penetrate farther. &
+    The calorimeter separates the direct decay peak from the Michel spectrum. \\
+    \addlinespace
+    Columbia (1958) &
+    A short muon track identifies a sequential decay. &
+    The ATAR can resolve a muon track even when the pulses overlap. \\
+    \addlinespace
+    TRIUMF (1992) &
+    Limited coverage reduces both positron yields. &
+    Coverage of about \(3\pi\) steradians increases statistics for both decay channels. \\
+    \addlinespace
+    Bern--PSI (1993) &
+    A positron and photon can mimic a single high-energy positron. &
+    Segmentation helps separate the showers. The ATAR can tag the
+    preceding muon. \\
+    \addlinespace
+    PIENU &
+    Direct decays can fall below the energy cut. &
+    ATAR timing and tracks help measure the tail without imposing that cut. \\
+    \addlinespace
+    PEN &
+    Wide coverage alone cannot prevent rear leakage. &
+    Increasing the calorimeter depth from \(12X_0\) to \(19X_0\)
+    improves shower containment. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
 \FloatBarrier

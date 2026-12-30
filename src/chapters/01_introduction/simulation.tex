@@ -54,48 +54,49 @@ or decays and transports particles through the detector material
 information, such as particle identities, trajectories, energy deposits, decay
 points, and interaction volumes.
 
+This setup allows us to simulate a variety of scenarios as the detector
+design evolves. For the example in \figref{fig:simulation-geometry-renders},
+we simulate a pure \(\pi^+\) beam. The momentum distribution is Gaussian,
+with a mean of \(\withunit{65}{\mega\electronvolt\per c}\) and a standard
+deviation of \(\withunit{1.4}{\mega\electronvolt\per c}\). We focus the beam
+near the entrance to the ATAR (\(z=0\)), where the simulated pion positions
+have a nominal standard deviation of \(\withunit{6}{\milli\meter}\) in
+both \(x\) and \(y\).
+The simulated ATAR consists of 48 silicon planes, each
+\(\withunit{120}{\micro\meter}\) thick. A gaseous tracker with copper
+and Kapton layers surrounds the target, and 311 tapered LYSO crystals
+form the calorimeter.
+
 \begin{figure}[!htbp]
   \centering
-  \begin{subfigure}{0.42\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{../resources/figures/chapters/01_introduction/atar_sim_render}
-    \caption{ATAR side view}
-  \end{subfigure}
-  \hfill
-  \begin{subfigure}{0.47\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{../resources/figures/chapters/01_introduction/lyso_sim_render}
-    \caption{LYSO top-down view}
-  \end{subfigure}
-\caption{
-Example simulated stopped-pion event displayed in the PIONEER detector
-geometry. Panel (a) shows a side view of the active-target region containing
-the incoming pion, short muon segment, and outgoing decay products near the
-pion stopping point. Panel (b) shows the same event projected onto the
-transverse plane of the LYSO calorimeter, illustrating the corresponding
-distribution of activity throughout the calorimeter array. Together, the two
-views demonstrate how particle trajectories and detector response are
-represented within the simulation framework.
-}
+  \includegraphics[width=.92\linewidth]{../resources/figures/generated/simulation/event141.pdf}
+  \caption{One simulated event in (a) the 48-plane ATAR and
+  (b) a detector cutaway highlighting the four struck LYSO crystals.
+  (c) The pion and muon decay at rest about \(728\,\mathrm{ns}\) apart.
+  (d) The positron enters the calorimeter at the open circle. Labels on
+  the projected crystal faces give the energy deposited by the positron
+  and its secondaries in MeV.}
   \label{fig:simulation-geometry-renders}
 \end{figure}
-
-\FloatBarrier
 
 \subsection{Detector Response}
 \label{subsec:simulation-detector-response}
 
 The detector-response stage converts idealized Monte Carlo information into
 observables limited by detector resolution, thresholds, timing, segmentation,
-inactive material, and pileup. These effects are essential because the
-experimental challenges are not set by two-body decay kinematics alone. For
-example, calorimeter response studies can include energy and timing
+inactive material, and pileup. This stage models detector-level effects
+that contribute to experimental uncertainties.
+For example, calorimeter response studies can include energy and timing
 resolution, shower leakage, low-energy response tails, and nearby-pulse
 separation. ATAR response studies can convert simulated energy deposits into
 strip-level hit information with modeled position, time, and energy
-resolution. For the calorimeter, measured energy and timing resolutions
-from the rectilinear and tapered LYSO arrays provide benchmarks for the
-response model \cite{beesley_lyso_threshold_2024,tapered_lyso_pioneer_2026}.
+resolution.
+
+As we measure detector performance during R\&D, the detector-response
+stage can evolve to incorporate new information. For example, the energy
+and timing resolutions measured with the rectilinear and tapered LYSO
+arrays provide benchmarks for the calorimeter response model
+\cite{beesley_lyso_threshold_2024,tapered_lyso_pioneer_2026}.
 
 \subsection{Reconstruction}
 \label{subsec:simulation-reconstruction}

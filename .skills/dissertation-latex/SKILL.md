@@ -10,6 +10,12 @@ directory to `src/` and compiles `main.tex` with pdfLaTeX, latexmk and BibTeX.
 
 ## Place changes
 
+- Prefer one displayed equation per line. Share a line only when the
+  relations form a closely related pair that is easier to read together.
+- Use `\equiv` for a quantity defined by the author, `=` for equality and
+  `\simeq` for an approximation. Show the small dimensionless parameter
+  above an approximation arrow when it clarifies the regime of validity.
+
 - For a new section, insert the relevant displayed equations directly in
   the main source before Jack writes. Check signs, dimensions, normalization
   and limiting assumptions against the source or derivation. Reuse existing
